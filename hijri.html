@@ -132,7 +132,7 @@
     var d = A.parseDateInput(document.getElementById('g').value);
     if (!d){ A.showError(out, 'اكتب تاريخ ميلادي صحيح.'); return; }
     var p = hparts(d);
-    A.showResult(out, '<div class="big">' + A.hijriAr(d) + ' هـ</div><ul>' +
+    A.showResult(out, '<div class="big">' + A.hijriAr(d) + '</div><ul>' +
       '<li>اليوم: <strong>' + DAYS[d.getDay()] + '</strong></li>' +
       '<li>بالميلادي: ' + A.dateAr(d) + '</li>' +
       '<li>أرقام: ' + p.d + '/' + p.m + '/' + p.y + ' هـ</li></ul>');
