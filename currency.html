@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محول العملات بسعر اليوم — أدواتك</title>
+<meta name="description" content="حوّل بين الجنيه المصري والدولار والريال والدرهم واليورو والإسترليني بسعر يومي مباشر، مع تاريخ تحديث السعر ظاهر في الصفحة.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/currency.html">
+<meta property="og:title" content="محول العملات بسعر اليوم">
+<meta property="og:description" content="تحويل بين العملات بسعر يومي وتاريخ السعر ظاهر.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"محول العملات بسعر اليوم","url":"https://msalah3003-blip.github.io/adawatik/currency.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">كل الأدوات</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+    <a href="/adawatik/contact.html">تواصل</a>
+    <a href="/adawatik/privacy.html">الخصوصية</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / محول العملات</p>
+  <h1>محول العملات</h1>
+  <p class="lead">سعر الصرف بيتقرأ من مصدر مباشر، وتاريخ تحديث السعر بيظهر تحت النتيجة. السعر ده مرجعي، وسعر البنك أو الصرافة بيختلف عنه بشوية.</p>
+
+  <div class="card calc">
+    <div class="grid">
+      <div class="field">
+        <label for="amt">المبلغ</label>
+        <input type="number" id="amt" inputmode="decimal" min="0" step="any" value="100">
+      </div>
+      <div class="field">
+        <label for="from">من عملة</label>
+        <select id="from"></select>
+      </div>
+      <div class="field">
+        <label for="to">إلى عملة</label>
+        <select id="to"></select>
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="go">حوّل</button></div>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+  </div>
+
+  <h2>إزاي التحويل بيتم</h2>
+  <p>الصفحة بتطلب من خدمة أسعار الصرف قائمة الأسعار مقابل العملة اللي اخترتها، وبعدها بتحسب: الناتج = المبلغ × سعر العملة المطلوبة. الأسعار بتتحدّث مرة كل يوم على الأغلب، والتاريخ اللي بيظهر تحت النتيجة هو تاريخ آخر تحديث عند المصدر مش تاريخ فتحك للصفحة.</p>
+  <p>الأسعار دي أسعار سوق مرجعية (mid-market)، يعني في النص بين سعر الشراء والبيع. البنوك وشركات الصرافة بتضيف هامش ربح، فالسعر الفعلي اللي هتقبضه أو تدفعه بيختلف، وبيبان الفرق أكتر في المبالغ الكبيرة.</p>
+
+  <h2>أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>السعر ليه مختلف عن البنك؟</summary><p>لأن ده سعر مرجعي بين الشراء والبيع، والبنك بيضيف هامشه ومصاريفه. للتحويل الفعلي اسأل البنك أو الصرافة عن السعر النهائي قبل العملية.</p></details>
+    <details><summary>السعر بيتحدّث كل قد إيه؟</summary><p>المصدر بيحدّث الأسعار يوميًا. تاريخ التحديث مكتوب تحت النتيجة، ولو عايز سعر لحظي يبقى من منصة تداول أو البنك مباشرة.</p></details>
+    <details><summary>الصفحة بتبعت بياناتي للمصدر؟</summary><p>بتبعت طلب لسعر العملة بس. مفيش أي بيانات شخصية بتخرج من جهازك، والمبلغ اللي بتكتبه بيتحسب عندك في المتصفح.</p></details>
+  </div>
+
+  <div class="source">
+    <strong>المصدر:</strong> خدمة أسعار الصرف <a href="https://www.exchangerate-api.com/" rel="nofollow noopener" target="_blank">exchangerate-api.com</a> (النسخة المجانية open.er-api.com)، وتاريخ آخر تحديث للسعر ظاهر في نتيجة التحويل نفسها. آخر تحديث للصفحة: 6 ديسمبر 2026.
+  </div>
+
+  <div class="related">
+    <h3>أدوات قريبة</h3>
+    <ul>
+      <li><a href="/adawatik/vat.html">حاسبة الضريبة والخصم</a></li>
+      <li><a href="/adawatik/loan.html">حاسبة القسط الشهري</a></li>
+      <li><a href="/adawatik/zakat.html">حاسبة الزكاة</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>أدواتك — حاسبات ومحولات بالعربي.</span>
+  <a href="/adawatik/about.html">عن الموقع</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a>
+  <a href="/adawatik/contact.html">تواصل</a>
+  <span class="spacer">آخر تحديث: 6 ديسمبر 2026</span>
+</div></footer>
+<script src="/adawatik/app.js"></script>
+<script>
+(function(){
+  var A = window.Adawatik;
+  var CUR = [['EGP','الجنيه المصري'],['USD','الدولار الأمريكي'],['SAR','الريال السعودي'],['AED','الدرهم الإماراتي'],
+             ['EUR','اليورو'],['GBP','الجنيه الإسترليني'],['KWD','الدينار الكويتي'],['QAR','الريال القطري'],['TRY','الليرة التركية']];
+  var from = document.getElementById('from'), to = document.getElementById('to'), out = document.getElementById('out');
+  CUR.forEach(function(c){
+    var a = document.createElement('option'); a.value = c[0]; a.textContent = c[1] + ' (' + c[0] + ')'; from.appendChild(a);
+    var b = document.createElement('option'); b.value = c[0]; b.textContent = c[1] + ' (' + c[0] + ')'; to.appendChild(b);
+  });
+  from.value = 'USD'; to.value = 'EGP';
+  function fmtDate(iso){
+    if (!iso) return 'غير معروف';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    return A.dateAr(d);
+  }
+  document.getElementById('go').addEventListener('click', function(){
+    var amt = parseFloat(document.getElementById('amt').value);
+    if (isNaN(amt) || amt < 0){ A.showError(out, 'اكتب مبلغ صحيح.'); return; }
+    var f = from.value, t = to.value;
+    A.showResult(out, '<div class="big">جاري جلب السعر...</div>');
+    fetch('https://open.er-api.com/v6/latest/' + f).then(function(r){ return r.json(); }).then(function(d){
+      if (d.result !== 'success' || !d.rates || !d.rates[t]) throw new Error('no rate');
+      var rate = d.rates[t], res = amt * rate;
+      var when = d.time_last_update_utc ? new Date(d.time_last_update_utc) : null;
+      var dateStr = when ? A.dateAr(when) : fmtDate(d.time_last_update_unix ? new Date(d.time_last_update_unix * 1000) : null);
+      A.showResult(out,
+        '<div class="big">' + A.n(amt, 2) + ' ' + f + ' = ' + A.n(res, 2) + ' ' + t + '</div><ul>' +
+        '<li>سعر الصرف: 1 ' + f + ' = <strong>' + A.n(rate, 4) + ' ' + t + '</strong></li>' +
+        '<li>آخر تحديث للسعر عند المصدر: <strong>' + dateStr + '</strong></li>' +
+        '<li>سعر مرجعي (mid-market)، سعر البنك بيختلف.</li></ul>');
+    }).catch(function(){
+      A.showError(out, 'تعذّر جلب سعر الصرف دلوقتي. جرّب تاني بعد شوية، أو راجع سعر البنك مباشرة.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
