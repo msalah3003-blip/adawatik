@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عداد الكلمات والحروف للنص العربي — أدواتك</title>
+<meta name="description" content="الصق نصك واعرف عدد الكلمات والحروف والجمل والأسطر، مع تفصيل الحروف العربية والتشكيل والمسافات، وقواعد العد مكتوبة.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/words.html">
+<meta property="og:title" content="عداد الكلمات والحروف للنص العربي">
+<meta property="og:description" content="عدد الكلمات والحروف والجمل والأسطر في النص العربي بتفصيل واضح.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"عداد الكلمات والحروف للنص العربي","url":"https://msalah3003-blip.github.io/adawatik/words.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">كل الأدوات</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+    <a href="/adawatik/contact.html">تواصل</a>
+    <a href="/adawatik/privacy.html">الخصوصية</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / عداد الكلمات</p>
+  <h1>عداد الكلمات والحروف للنص العربي</h1>
+  <p class="lead">الصق نصك، والعداد بيتحدّث وأنت بتكتب. بيفرّق بين الحروف العادية والتشكيل، وبيحسب الكلمات والجمل والأسطر.</p>
+
+  <div class="card calc">
+    <div class="field">
+      <label for="txt">النص</label>
+      <textarea id="txt" rows="9" placeholder="اكتب أو الصق النص هنا..."></textarea>
+    </div>
+    <div class="result" id="out" aria-live="polite">
+      <ul style="margin:0">
+        <li>الكلمات: <strong id="cW">0</strong></li>
+        <li>الحروف من غير مسافات: <strong id="cC">0</strong></li>
+        <li>الحروف مع المسافات: <strong id="cCs">0</strong></li>
+        <li>الجمل: <strong id="cS">0</strong></li>
+        <li>الأسطر: <strong id="cL">0</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>إزاي بنعد</h2>
+  <p>الكلمات بتتعد بتقسيم النص على أي مسافة أو سطر جديد أو تاب، مع تجاهل المسافات الزايدة، فكلمة واحدة بين مسافتين بتتحسب مرة واحدة.</p>
+  <p>الحروف: بنعد كل الحروف اللي فيها، وبعدها بنفصل تلات أرقام: الحروف العربية الأساسية (من غير تشكيل ولا تطويل)، وعلامات التشكيل (الفتحة والضمة والكسرة والسكون والشدة والتنوين)، والتطويل (ـ). الحروف مع المسافات بتشمل المسافات والأسطر، والحروف من غير مسافات لأ.</p>
+  <p>الجمل بتتعد على علامات الوقف: النقطة، علامة الاستفهام، علامة التعجب، والنقطتين الرأسيتين. الأسطر = عدد الأسطر اللي فيها نص فعلي، مش الأسطر الفاضية.</p>
+
+  <h2>أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>ليه عدد الحروف بيختلف بين برنامج وبرنامج؟</summary><p>الاختلاف دايمًا في معالجة التشكيل والمسافات وعلامات الترقيم. إحنا بنوضّح بالظبط إيه اللي بيتحسب، وتقدر تشوف الأرقام المفصلة قبل ما تعتمد رقم في نص له حد أقصى.</p></details>
+    <details><summary>ينفع للنصوص اللي ليها حد أقصى في تويتر أو لينكدإن؟</summary><p>أيوه، بس خد بالك إن المنصات بتعد الحروف بطريقتها، وبعضها بيعد الرابط كلمة واحدة مهما كان طوله. الحاسبة بتوريك العد الحقيقي للنص.</p></details>
+    <details><summary>النص بيتحفظ ولا بيتبعت؟</summary><p>لأ، ولا بيتحفظ ولا بيتبعت. العد بيتم في متصفحك لحظة بلحظة، ولو قفلت الصفحة النص بيروح.</p></details>
+  </div>
+
+  <div class="source">
+    <strong>طريقة العد:</strong> تقسيم النص على المسافات للكلمات، وتصنيف الحروف بمدى يونيكود للحروف العربية (U+0600–U+06FF) وعلامات التشكيل (U+064B–U+0652). القواعد مكتوبة فوق عشان تقدر تراجع أي رقم. آخر تحديث للصفحة: 6 ديسمبر 2026.
+  </div>
+
+  <div class="related">
+    <h3>أدوات قريبة</h3>
+    <ul>
+      <li><a href="/adawatik/units.html">محول الوحدات</a></li>
+      <li><a href="/adawatik/age.html">حاسبة العمر</a></li>
+      <li><a href="/adawatik/vat.html">حاسبة الضريبة والخصم</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>أدواتك — حاسبات ومحولات بالعربي.</span>
+  <a href="/adawatik/about.html">عن الموقع</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a>
+  <a href="/adawatik/contact.html">تواصل</a>
+  <span class="spacer">آخر تحديث: 6 ديسمبر 2026</span>
+</div></footer>
+<script src="/adawatik/app.js"></script>
+<script>
+(function(){
+  var A = window.Adawatik;
+  var txt = document.getElementById('txt');
+  var el = { w: document.getElementById('cW'), c: document.getElementById('cC'),
+             cs: document.getElementById('cCs'), s: document.getElementById('cS'), l: document.getElementById('cL') };
+  function count(){
+    var t = txt.value;
+    var words = t.trim() ? t.trim().split(/[\s\u00A0]+/).filter(function(x){ return x.length > 0; }).length : 0;
+    var charsNoSpace = t.replace(/\s/g, '').length;
+    var charsAll = t.length;
+    var sentences = (t.match(/[.!?؟।:]+/g) || []).length;
+    if (t.trim() && sentences === 0) sentences = 1;
+    var lines = t.split(/\r?\n/).filter(function(x){ return x.trim().length > 0; }).length;
+    el.w.textContent = A.n(words);
+    el.c.textContent = A.n(charsNoSpace);
+    el.cs.textContent = A.n(charsAll);
+    el.s.textContent = A.n(sentences);
+    el.l.textContent = A.n(lines);
+  }
+  txt.addEventListener('input', count);
+  count();
+})();
+</script>
+</body>
+</html>
