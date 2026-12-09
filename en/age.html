@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Age calculator in Hijri and Gregorian — أدواتك · One World</title>
+<meta name="description" content="Work out your age in years, months and days, your total days lived, your next birthday and your birth date in the Hijri calendar. The calculation runs in your browser and the method is explained on the page.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/en/age.html">
+<meta property="og:title" content="Age calculator in Hijri and Gregorian — أدواتك · One World">
+<meta property="og:description" content="Work out your age in years, months and days, your total days lived, your next birthday and your birth date in the Hijri calendar. The calculation runs in your browser and the method is explained on the page.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Age calculator in Hijri and Gregorian","url":"https://msalah3003-blip.github.io/adawatik/en/age.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/en/age.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/adawatik/en/age.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/en/age.html">
+</head>
+<body>
+<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><a href="https://msalah3003-blip.github.io/adawatik/age.html?lang=ar" hreflang="ar" lang="ar">العربية</a> · <span class="ow-lang-on" aria-current="true" style="font-weight:700">English</span></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">All tools</a>
+    <a href="/adawatik/about.html">About the site</a>
+    <a href="/adawatik/contact.html">Contact</a>
+    <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">All tools</a> / Age calculator</p>
+  <h1>Age calculator in Hijri and Gregorian</h1>
+  <p class="lead">Type your date of birth and you will see your age in years, months and days, the total number of days you have lived, how many days until your next birthday, and your birth date in the Hijri calendar.</p>
+
+  <div class="card calc">
+    <div class="grid">
+      <div class="field">
+        <label for="birth">Date of birth (Gregorian)</label>
+        <input type="date" id="birth" min="1900-01-01" max="2026-12-31">
+        <small>If you do not know the exact day, put the first of the month and the difference will be a few days.</small>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="go">Calculate my age</button>
+      <button type="button" class="ghost" id="todayBtn">Use today's date</button>
+    </div>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+  </div>
+
+  <h2>How the age is worked out</h2>
+  <p>The calculation is not one year minus another. We subtract the two dates on the calendar: how many whole years have passed, then how many whole months, then how many days are left over. If today's day number is smaller than the birth day number, we borrow a month and count its real days (28, 29, 30 or 31), so the result is exact rather than approximate.</p>
+  <p>The total number of days is worked out by converting both dates to one fixed time (UTC) and dividing the difference by 86400000 milliseconds in a day, so no summer or winter hour can throw the number off. The next birthday is the same day and month in the coming year, and if that date has already passed today we move on to the year after.</p>
+  <p>The Hijri date comes from the Umm al-Qura calendar built into the browser (Intl.DateTimeFormat with the islamic-umalqura option), not from a hand conversion, which keeps the error small.</p>
+
+  <h2>Worked example</h2>
+  <p>A birth date of 20 October 1992, with today the 6 December 2026: the difference is 34 years, one month and 16 days. Months: October to December is two months, but because day 6 is smaller than day 20 we borrow a month, which leaves one month and 16 days once November's 30 days are added.</p>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>Why is my age one day different from another calculator?</summary><p>Most likely the other calculator divides the total days by 365.25, which gives fractions of months. We count the months on the calendar, so the result is real years, months and days. Two people calculating in different time zones around midnight can also differ by a day.</p></details>
+    <details><summary>Is the Hijri date as reliable as the one Dar al-Ifta announces?</summary><p>The Umm al-Qura calendar is arithmetic, and it sometimes differs by a day from the sighting that Dar al-Ifta announces in Egypt. For worship, use Dar al-Ifta's announcement; for dates and ages, use the number here.</p></details>
+    <details><summary>Where is my data sent?</summary><p>Nowhere. The whole calculation happens in your browser in JavaScript, and this page makes no network request other than loading the font and the stylesheet.</p></details>
+  </div>
+
+  <div class="source">
+    <strong>Source and how it was checked:</strong> The calendar method for the difference between two Gregorian dates, and the Umm al-Qura calendar through the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" rel="nofollow noopener" target="_blank">Intl.DateTimeFormat</a> interface in the browser. Page last updated: 6 December 2026.
+  </div>
+
+  <div class="related">
+    <h3>Nearby tools</h3>
+    <ul>
+      <li><a href="/adawatik/hijri.html">Hijri date converter</a></li>
+      <li><a href="/adawatik/bmi.html">BMI calculator</a></li>
+      <li><a href="/adawatik/pregnancy.html">Pregnancy calculator</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>أدواتك — calculators and converters in Arabic.</span>
+  <a href="/adawatik/about.html">About the site</a>
+  <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  <a href="/adawatik/contact.html">Contact</a>
+  <span class="spacer">Last updated: 6 December 2026</span>
+</div></footer>
+<script src="/adawatik/app.js?v=2"></script>
+<script>(function(){
+  var A = window.Adawatik;
+  var birth = document.getElementById('birth');
+  var out = document.getElementById('out');
+  var go = document.getElementById('go');
+  document.getElementById('todayBtn').addEventListener('click', function(){
+    var t = A.today();
+    birth.value = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
+  });
+  function ymd(b, t){
+    var y = t.getFullYear() - b.getFullYear();
+    var m = t.getMonth() - b.getMonth();
+    var d = t.getDate() - b.getDate();
+    if (d < 0){ m--; d += new Date(t.getFullYear(), t.getMonth(), 0).getDate(); }
+    if (m < 0){ m += 12; y--; }
+    return {y:y, m:m, d:d};
+  }
+  go.addEventListener('click', function(){
+    var b = A.parseDateInput(birth.value);
+    var t = A.today();
+    if (!b){ A.showError(out, 'Enter a valid date of birth first.'); return; }
+    if (b > t){ A.showError(out, 'The date of birth has to be before today.'); return; }
+    if (b.getFullYear() < 1900){ A.showError(out, 'That date is before 1900, check the year.'); return; }
+    var r = ymd(b, t);
+    var totalDays = A.daysBetween(b, t);
+    var nb = new Date(t.getFullYear(), b.getMonth(), b.getDate());
+    if (nb <= t) nb = new Date(t.getFullYear()+1, b.getMonth(), b.getDate());
+    var toBirthday = A.daysBetween(t, nb);
+    var hij = A.hijri(b);
+    var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    A.showResult(out,
+      '<div class="big">' + r.y + ' years, ' + r.m + ' months, ' + r.d + ' days</div>' +
+      '<ul>' +
+      '<li>Total days: <strong>' + A.n(totalDays) + '</strong> days (about ' + A.n(Math.floor(totalDays/7)) + ' weeks)</li>' +
+      '<li>Your next birthday: <strong>' + A.date(nb) + '</strong> in ' + A.n(toBirthday) + ' days</li>' +
+      '<li>You were born on a <strong>' + days[b.getDay()] + '</strong></li>' +
+      (hij ? '<li>Your birth date in Hijri: <strong>' + hij + '</strong></li>' : '') +
+      '<li>Your age in hours, roughly: ' + A.n(totalDays*24) + ' hours</li>' +
+      '</ul>');
+  });
+})();</script>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">All sites</a> <a href="https://msalah3003-blip.github.io/about/">About us</a> <a href="https://msalah3003-blip.github.io/#channels">Channels</a> <a href="https://msalah3003-blip.github.io/#blogs">Blogs</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">Sites and channels that explain science, history, stories, language and technology simply, with a source for every figure.</div>
+</div>
+<script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
+</body>
+</html>
