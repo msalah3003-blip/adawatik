@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pregnancy calculator and due date — أدواتك · One World</title>
+<meta name="description" content="Work out the due date and the current week of pregnancy from the first day of your last period, with the full-term range and the trimester you are in.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/en/pregnancy.html">
+<meta property="og:title" content="Pregnancy calculator and due date — أدواتك · One World">
+<meta property="og:description" content="Work out the due date and the current week of pregnancy from the first day of your last period, with the full-term range and the trimester you are in.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pregnancy calculator and due date","url":"https://msalah3003-blip.github.io/adawatik/pregnancy.html","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/pregnancy.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/adawatik/en/pregnancy.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/pregnancy.html">
+</head>
+<body>
+<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><a href="https://msalah3003-blip.github.io/adawatik/pregnancy.html?lang=ar" hreflang="ar" lang="ar">العربية</a> · <span class="ow-lang-on" aria-current="true" style="font-weight:700">English</span></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">All tools</a>
+    <a href="/adawatik/about.html">About the site</a>
+    <a href="/adawatik/contact.html">Contact</a>
+    <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">All tools</a> / Pregnancy calculator</p>
+  <h1>Pregnancy calculator and due date</h1>
+  <p class="lead">Enter the first day of your last period and you will see the due date, which week of pregnancy you are in today, and the range in which a birth counts as full term.</p>
+
+  <div class="card calc">
+    <div class="grid">
+      <div class="field">
+        <label for="lmp">First day of your last period</label>
+        <input type="date" id="lmp" min="2025-01-01" max="2026-12-31">
+        <small>If your cycle is irregular or you are not sure of the day, the result is an estimate and the ultrasound is more accurate.</small>
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="go">Work out the due date</button></div>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+  </div>
+
+  <h2>How we work it out</h2>
+  <p>The due date is worked out by adding 280 days (40 weeks) to the first day of your last period. That is Naegele's rule, and it assumes a regular 28-day cycle with ovulation on day 14. If your cycle is longer or shorter, the doctor adjusts the date by the difference in days, and an ultrasound early in the pregnancy corrects it more accurately. This calculator always uses the 280 days.</p>
+  <p>Week of pregnancy today = the number of days since the first day of your last period ÷ 7. Full term runs from 37 to 42 weeks, that is from 259 to 294 days from the same date. A birth before 37 weeks counts as premature, and after 42 weeks as late.</p>
+
+  <h2>Weeks table</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>Weeks</th></tr></thead>
+    <tbody>
+      <tr><td>First trimester</td><td>1 — 13</td></tr>
+      <tr><td>Second trimester</td><td>14 — 27</td></tr>
+      <tr><td>Third trimester</td><td>28 — 40</td></tr>
+      <tr><td>Full-term range</td><td>37 — 42</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>The date here differs from the ultrasound by a day or two. Which one do I go by?</summary><p>An ultrasound early in the pregnancy (before 14 weeks) is the more accurate, and the doctor goes by it. This calculator is a quick estimate for reassurance, not a replacement for antenatal care.</p></details>
+    <details><summary>My cycle is irregular. Can I still use it?</summary><p>The result will be an estimate, because the whole formula rests on the day of ovulation. In that case the ultrasound is what sets the date.</p></details>
+    <details><summary>The date has passed and there is no birth yet. Is something wrong?</summary><p>If you are past 41 weeks, talking to the doctor matters. The calculator does not decide anything; it only shows you where you are in the table.</p></details>
+  </div>
+
+  <div class="source">
+    <strong>Source:</strong> the UK National Health Service (NHS) due-date calculator page: a pregnancy usually lasts from 37 to 42 weeks from the first day of your last period, and the due date is worked out from the same date — <a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" rel="nofollow noopener" target="_blank">nhs.uk</a> (read on 6 December 2026). Page last updated: 6 December 2026.
+  </div>
+
+  <div class="related">
+    <h3>Nearby tools</h3>
+    <ul>
+      <li><a href="/adawatik/age.html">Age calculator</a></li>
+      <li><a href="/adawatik/bmi.html">BMI calculator</a></li>
+      <li><a href="/adawatik/hijri.html">Hijri date converter</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>أدواتك — calculators and converters in Arabic.</span>
+  <a href="/adawatik/about.html">About the site</a>
+  <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  <a href="/adawatik/contact.html">Contact</a>
+  <span class="spacer">Last updated: 6 December 2026</span>
+</div></footer>
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  var A = window.Adawatik;
+  var out = document.getElementById('out');
+  function addDays(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  document.getElementById('go').addEventListener('click', function(){
+    var lmp = A.parseDateInput(document.getElementById('lmp').value);
+    var t = A.today();
+    if (!lmp){ A.showError(out, 'Enter the first day of your last period.'); return; }
+    if (lmp > t){ A.showError(out, 'That date is in the future. Check the year.'); return; }
+    var days = A.daysBetween(lmp, t);
+    if (days > 300){ A.showError(out, 'That date is more than 300 days ago, so the pregnancy has ended or the date is wrong.'); return; }
+    var edd = addDays(lmp, 280);
+    var early = addDays(lmp, 259), late = addDays(lmp, 294);
+    var w = Math.floor(days / 7), d = days % 7;
+    var tri = w < 14 ? 'first trimester' : (w < 28 ? 'second trimester' : 'third trimester');
+    var left = A.daysBetween(t, edd);
+    A.showResult(out,
+      '<div class="big">Due date: ' + A.date(edd) + '</div><ul>' +
+      '<li>You are in week <strong>' + w + ' + ' + d + ' days</strong> (' + tri + ')</li>' +
+      '<li>Days left until the due date: <strong>' + A.n(Math.max(left,0)) + '</strong></li>' +
+      '<li>Full-term range: from ' + A.date(early) + ' to ' + A.date(late) + '</li>' +
+      '<li>In the Hijri calendar: ' + (A.hijri(edd) || '—') + '</li></ul>');
+  });
+})();
+</script>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">All sites</a> <a href="https://msalah3003-blip.github.io/about/">About us</a> <a href="https://msalah3003-blip.github.io/#channels">Channels</a> <a href="https://msalah3003-blip.github.io/#blogs">Blogs</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">Sites and channels that explain science, history, stories, language and technology simply, with a source for every figure.</div>
+</div>
+<script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
+</body>
+</html>
