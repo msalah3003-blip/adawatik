@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan instalment calculator — أدواتك · One World</title>
+<meta name="description" content="Work out the monthly instalment on a loan from the amount, the annual interest rate and the term in months, with the total interest and the total you will pay, and an explanation of the difference from a flat-rate loan.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/en/loan.html">
+<meta property="og:title" content="Loan instalment calculator — أدواتك · One World">
+<meta property="og:description" content="Work out the monthly instalment on a loan from the amount, the annual interest rate and the term in months, with the total interest and the total you will pay, and an explanation of the difference from a flat-rate loan.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Loan instalment calculator","url":"https://msalah3003-blip.github.io/adawatik/loan.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/loan.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/adawatik/en/loan.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/loan.html">
+</head>
+<body>
+<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><a href="https://msalah3003-blip.github.io/adawatik/loan.html?lang=ar" hreflang="ar" lang="ar">العربية</a> · <span class="ow-lang-on" aria-current="true" style="font-weight:700">English</span></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">All tools</a>
+    <a href="/adawatik/about.html">About the site</a>
+    <a href="/adawatik/contact.html">Contact</a>
+    <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">All tools</a> / Loan instalment calculator</p>
+  <h1>Loan instalment calculator</h1>
+  <p class="lead">Enter the loan amount, the annual interest rate and the term in months, and you will see the monthly instalment, the total interest and the total you will pay.</p>
+
+  <div class="card calc">
+    <div class="grid">
+      <div class="field">
+        <label for="p">Loan amount (EGP)</label>
+        <input type="number" id="p" inputmode="decimal" min="1000" step="1000" placeholder="200000">
+      </div>
+      <div class="field">
+        <label for="r">Annual interest rate (%)</label>
+        <input type="number" id="r" inputmode="decimal" min="0" max="100" step="0.1" placeholder="21">
+      </div>
+      <div class="field">
+        <label for="n">Term (in months)</label>
+        <input type="number" id="n" inputmode="numeric" min="1" max="360" step="1" placeholder="60">
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="go">Calculate the instalment</button></div>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+  </div>
+
+  <h2>How we work it out</h2>
+  <p>The monthly instalment is worked out with the equal-instalment (annuity) formula, meaning the same amount every month: instalment = amount × monthly rate ÷ (1 − (1 + monthly rate) ^ (−number of months)). The monthly rate = the annual rate ÷ 12 ÷ 100.</p>
+  <p>Example: a loan of 200,000 Egyptian pounds at 21% a year for 60 months. The monthly rate is 0.0175. The instalment = 200,000 × 0.0175 ÷ (1 − 1.0175^−60) = about 5,411 Egyptian pounds. The total paid is about 324,640 Egyptian pounds, meaning 124,640 in interest.</p>
+  <p>In the first months most of the instalment is interest and little of it is principal, and in the last months it is the other way round, because interest is charged on the remaining balance. If the bank says 'flat rate', that is a different calculation altogether: interest is charged on the original amount for every year, and the instalment comes out higher than the figure here by the same proportion, so check with the bank which method it uses before you rely on the number.</p>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>Why is the figure here lower than what the bank told me?</summary><p>In most cases the bank is calculating with a flat rate on the original amount, or adding administrative fees and life insurance. This calculator uses reducing interest on the balance, and that is the main difference.</p></details>
+    <details><summary>Is reducing interest cheaper?</summary><p>Yes, because the interest is charged on the remaining balance, which falls every month. With a flat rate you pay interest on the full amount for the whole term.</p></details>
+    <details><summary>Does the calculator include insurance and fees?</summary><p>No, this is the basic loan calculator only. Ask the bank about administrative fees, insurance and the early-settlement penalty, and add them to the result yourself.</p></details>
+  </div>
+
+  <div class="source">
+    <strong>Source:</strong> the equal-instalment (annuity) formula used in loan calculations, and the formula written above can be checked on any calculator. Page last updated: 6 December 2026.
+  </div>
+
+  <div class="related">
+    <h3>Nearby tools</h3>
+    <ul>
+      <li><a href="/adawatik/vat.html">VAT and discount calculator</a></li>
+      <li><a href="/adawatik/zakat.html">Zakat calculator</a></li>
+      <li><a href="/adawatik/currency.html">Currency converter</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>أدواتك — calculators and converters in Arabic.</span>
+  <a href="/adawatik/about.html">About the site</a>
+  <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  <a href="/adawatik/contact.html">Contact</a>
+  <span class="spacer">Last updated: 6 December 2026</span>
+</div></footer>
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  var A = window.Adawatik;
+  var out = document.getElementById('out');
+  document.getElementById('go').addEventListener('click', function(){
+    var P = parseFloat(document.getElementById('p').value);
+    var rate = parseFloat(document.getElementById('r').value);
+    var n = parseInt(document.getElementById('n').value, 10);
+    if (!P || P < 1000){ A.showError(out, 'Enter the loan amount (1,000 EGP at least).'); return; }
+    if (isNaN(rate) || rate < 0 || rate > 100){ A.showError(out, 'Enter an annual rate between 0 and 100.'); return; }
+    if (!n || n < 1 || n > 360){ A.showError(out, 'The term has to be between one month and 360 months.'); return; }
+    var i = rate / 1200;
+    var m = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+    var total = m * n;
+    var interest = total - P;
+    A.showResult(out,
+      '<div class="big">Monthly instalment: ' + A.n(m, 0) + ' EGP</div><ul>' +
+      '<li>Total paid: <strong>' + A.n(total, 0) + ' EGP</strong></li>' +
+      '<li>Total interest: <strong>' + A.n(interest, 0) + ' EGP</strong></li>' +
+      '<li>Interest as a share of the loan: ' + A.n(interest / P * 100, 1) + '%</li>' +
+      '<li>Term: ' + n + ' months (' + A.n(n / 12, 1) + ' years)</li></ul>' +
+      '<p style="margin:10px 0 0;font-size:15px">The calculation uses reducing interest on the balance. If the bank calculates a flat rate the figure will be higher, so check which type of interest the bank uses.</p>');
+  });
+})();
+</script>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">All sites</a> <a href="https://msalah3003-blip.github.io/about/">About us</a> <a href="https://msalah3003-blip.github.io/#channels">Channels</a> <a href="https://msalah3003-blip.github.io/#blogs">Blogs</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">Sites and channels that explain science, history, stories, language and technology simply, with a source for every figure.</div>
+</div>
+<script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
+</body>
+</html>
