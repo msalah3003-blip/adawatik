@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit converter: length, weight, temperature, area and volume — أدواتك · One World</title>
+<meta name="description" content="Convert between units of length, weight, temperature, area and volume, with the international definition behind every factor and an explanation of the Egyptian feddan.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/en/units.html">
+<meta property="og:title" content="Unit converter: length, weight, temperature, area and volume — أدواتك · One World">
+<meta property="og:description" content="Convert between units of length, weight, temperature, area and volume, with the international definition behind every factor and an explanation of the Egyptian feddan.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Unit converter","url":"https://msalah3003-blip.github.io/adawatik/units.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/units.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/adawatik/en/units.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/units.html">
+</head>
+<body>
+<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><a href="https://msalah3003-blip.github.io/adawatik/units.html?lang=ar" hreflang="ar" lang="ar">العربية</a> · <span class="ow-lang-on" aria-current="true" style="font-weight:700">English</span></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">All tools</a>
+    <a href="/adawatik/about.html">About the site</a>
+    <a href="/adawatik/contact.html">Contact</a>
+    <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">All tools</a> / Unit converter</p>
+  <h1>Unit converter</h1>
+  <p class="lead">Pick the type of unit, enter the number, and choose the unit you have and the unit you want. The conversion runs in your browser straight away.</p>
+
+  <div class="card calc">
+    <div class="grid">
+      <div class="field">
+        <label for="cat">Unit type</label>
+        <select id="cat">
+          <option value="length">Length</option>
+          <option value="mass">Weight and mass</option>
+          <option value="temp">Temperature</option>
+          <option value="area">Area</option>
+          <option value="volume">Volume</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="val">Value</label>
+        <input type="number" id="val" inputmode="decimal" step="any" placeholder="1">
+      </div>
+      <div class="field">
+        <label for="from">From unit</label>
+        <select id="from"></select>
+      </div>
+      <div class="field">
+        <label for="to">To unit</label>
+        <select id="to"></select>
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="go">Convert</button></div>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+  </div>
+
+  <h2>How we convert</h2>
+  <p>Every unit has a fixed factor that turns it into the base unit of its type: the metre for length, the kilogram for weight, the square metre for area, the litre for volume. Converting from one unit to another = value × the first factor ÷ the second factor. Temperature is the exception, because it is an offset rather than a ratio, so we convert to Celsius first and then to the unit you want.</p>
+  <p>The factors are the agreed international definitions: the inch is exactly 25.4 millimetres (the 1959 agreement), the pound is 0.45359237 kilograms, the mile is 1609.344 metres, the US gallon is 3.785411784 litres, and the Egyptian feddan is 4,200 square metres (24 qirat × 175 square metres).</p>
+
+  <h2>Common conversions</h2>
+  <table>
+    <thead><tr><th>From</th><th>To</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>1 inch</td><td>centimetres</td><td>2.54</td></tr>
+      <tr><td>1 foot</td><td>centimetres</td><td>30.48</td></tr>
+      <tr><td>1 mile</td><td>kilometres</td><td>1.609344</td></tr>
+      <tr><td>1 pound</td><td>kilograms</td><td>0.45359237</td></tr>
+      <tr><td>1 feddan</td><td>square metres</td><td>4200</td></tr>
+      <tr><td>1 hectare</td><td>feddan</td><td>2.381</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>Why is the Egyptian feddan different from an acre?</summary><p>The feddan is an old Egyptian unit made of 24 qirat, and a qirat is 175 square metres, so 4,200 square metres. The English acre is 4,046.86 square metres, so the feddan is about 3.8% larger.</p></details>
+    <details><summary>Are weight and mass the same thing?</summary><p>In everyday use yes, scientifically no: the kilogram is mass, and the kilogram-force is weight. This calculator converts between the common units of mass, which is what people need in the kitchen, the market and the gym.</p></details>
+    <details><summary>Is the result rounded?</summary><p>We show the result to six decimal places, and the calculation itself runs at higher precision. If you are converting the result again, convert from the original value rather than the displayed number, so the rounding does not pile up.</p></details>
+  </div>
+
+  <div class="source">
+    <strong>Source:</strong> the international definitions of the units (inch 25.4 mm, pound 0.45359237 kg, mile 1609.344 m) from the International System of Units and the metric conventions, and the Egyptian feddan 24 qirat × 175 m² = 4,200 m². Page last updated: 6 December 2026.
+  </div>
+
+  <div class="related">
+    <h3>Nearby tools</h3>
+    <ul>
+      <li><a href="/adawatik/bmi.html">BMI calculator</a></li>
+      <li><a href="/adawatik/currency.html">Currency converter</a></li>
+      <li><a href="/adawatik/vat.html">VAT and discount calculator</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>أدواتك — calculators and converters in Arabic.</span>
+  <a href="/adawatik/about.html">About the site</a>
+  <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  <a href="/adawatik/contact.html">Contact</a>
+  <span class="spacer">Last updated: 6 December 2026</span>
+</div></footer>
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  var A = window.Adawatik;
+  var DATA = {
+    length: [['mm','millimetres',0.001],['cm','centimetres',0.01],['m','metres',1],['km','kilometres',1000],
+             ['in','inches',0.0254],['ft','feet',0.3048],['yd','yards',0.9144],['mi','miles',1609.344]],
+    mass:   [['mg','milligrams',0.000001],['g','grams',0.001],['kg','kilograms',1],['ton','tonnes',1000],
+             ['lb','pounds',0.45359237],['oz','ounces',0.028349523125]],
+    area:   [['cm2','square centimetres',0.0001],['m2','square metres',1],['km2','square kilometres',1000000],
+             ['feddan','feddan',4200],['acre','acres',4046.8564224],['hectare','hectares',10000]],
+    volume: [['ml','millilitres',0.001],['l','litres',1],['m3','cubic metres',1000],['gal','US gallons',3.785411784]]
+  };
+  var TEMP = [['c','Celsius'],['f','Fahrenheit'],['k','Kelvin']];
+  var cat = document.getElementById('cat'), from = document.getElementById('from'), to = document.getElementById('to');
+  var out = document.getElementById('out');
+  function fill(){
+    var list = cat.value === 'temp' ? TEMP : DATA[cat.value];
+    from.innerHTML = ''; to.innerHTML = '';
+    list.forEach(function(u, i){
+      var o1 = document.createElement('option'); o1.value = u[0]; o1.textContent = u[1]; from.appendChild(o1);
+      var o2 = document.createElement('option'); o2.value = u[0]; o2.textContent = u[1]; to.appendChild(o2);
+    });
+    to.selectedIndex = Math.min(1, list.length - 1);
+  }
+  cat.addEventListener('change', fill);
+  fill();
+  function factor(key){
+    var arr = DATA[cat.value];
+    for (var i = 0; i < arr.length; i++) if (arr[i][0] === key) return arr[i][2];
+    return 1;
+  }
+  function toC(v, u){ return u === 'c' ? v : (u === 'f' ? (v - 32) * 5 / 9 : v - 273.15); }
+  function fromC(v, u){ return u === 'c' ? v : (u === 'f' ? v * 9 / 5 + 32 : v + 273.15); }
+  document.getElementById('go').addEventListener('click', function(){
+    var v = parseFloat(document.getElementById('val').value);
+    if (isNaN(v)){ A.showError(out, 'Enter a number first.'); return; }
+    var res;
+    if (cat.value === 'temp'){ res = fromC(toC(v, from.value), to.value); }
+    else { res = v * factor(from.value) / factor(to.value); }
+    var fromName = from.options[from.selectedIndex].textContent;
+    var toName = to.options[to.selectedIndex].textContent;
+    A.showResult(out, '<div class="big">' + A.n(v, 4) + ' ' + fromName + ' = ' + A.n(res, 6) + ' ' + toName + '</div>' +
+      '<ul><li>Value you entered: ' + A.n(v, 4) + '</li><li>Result: <strong>' + A.n(res, 6) + '</strong></li></ul>');
+  });
+})();
+</script>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">All sites</a> <a href="https://msalah3003-blip.github.io/about/">About us</a> <a href="https://msalah3003-blip.github.io/#channels">Channels</a> <a href="https://msalah3003-blip.github.io/#blogs">Blogs</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">Sites and channels that explain science, history, stories, language and technology simply, with a source for every figure.</div>
+</div>
+<script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
+</body>
+  </html>
