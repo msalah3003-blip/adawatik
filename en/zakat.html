@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zakat and nisab calculator at today's price — أدواتك · One World</title>
+<meta name="description" content="Work out the zakat nisab from the price of 85 grams of 21-carat gold, see whether your money reaches it, and get the 2.5% due with the debts you owe deducted.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/en/zakat.html">
+<meta property="og:title" content="Zakat and nisab calculator at today's price — أدواتك · One World">
+<meta property="og:description" content="Work out the zakat nisab from the price of 85 grams of 21-carat gold, see whether your money reaches it, and get the 2.5% due with the debts you owe deducted.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Zakat and nisab calculator","url":"https://msalah3003-blip.github.io/adawatik/zakat.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/zakat.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/adawatik/en/zakat.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/zakat.html">
+</head>
+<body>
+<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><a href="https://msalah3003-blip.github.io/adawatik/zakat.html?lang=ar" hreflang="ar" lang="ar">العربية</a> · <span class="ow-lang-on" aria-current="true" style="font-weight:700">English</span></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">All tools</a>
+    <a href="/adawatik/about.html">About the site</a>
+    <a href="/adawatik/contact.html">Contact</a>
+    <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">All tools</a> / Zakat calculator</p>
+  <h1>Zakat and nisab calculator</h1>
+  <p class="lead">Enter your money, and today's price of a gram of 21-carat gold from any source you trust, and the calculator tells you the nisab, whether your money reaches it, and the zakat due, 2.5%, if it does.</p>
+
+  <div class="card calc">
+    <div class="grid">
+      <div class="field">
+        <label for="cash">Cash and savings (EGP)</label>
+        <input type="number" id="cash" inputmode="decimal" min="0" step="1" placeholder="150000">
+        <small>Money in the bank or at home, gold and silver held for trade, and your shares. Not your flat, your car or your furniture.</small>
+      </div>
+      <div class="field">
+        <label for="price">Today's price of a gram of 21-carat gold (EGP)</label>
+        <input type="number" id="price" inputmode="decimal" min="1" step="1" placeholder="6200">
+        <small>The buying or selling price from any source you trust. The nisab is worked out at the price on the day the zakat is paid.</small>
+      </div>
+      <div class="field">
+        <label for="debt">Debts you owe (EGP) — optional</label>
+        <input type="number" id="debt" inputmode="decimal" min="0" step="1" placeholder="0">
+        <small>Debts due now that you will pay off are deducted before the calculation.</small>
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="go">Calculate the zakat</button></div>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+  </div>
+
+  <h2>How we work it out</h2>
+  <p>The nisab is the minimum below which no zakat is due. In Islamic law it is 20 mithqal of gold, and the modern weight is 85 grams. Dar al-Ifta in Egypt works it out on 85 grams of 21-carat gold, out of care for the poor, and values it in pounds at the gold price at the time the zakat is paid.</p>
+  <p>The calculation: nisab = 85 × the price of a gram of 21-carat gold. Zakatable wealth = money − debts due now. If the zakatable wealth is below the nisab, the zakat is zero. If it reaches it, zakat = the wealth × 2.5% (a quarter of a tenth). If you hold gold, silver or shares for trade, add their value to the money field before calculating, because the calculator here takes one figure for money and one for debts.</p>
+  <p>Two conditions have to hold along with reaching the nisab: complete ownership of the money, and the passing of a full lunar year over it (about 354 days). If the money grows during the year, the zakat is worked out on the total on the day the year completes, not on each addition separately.</p>
+
+  <h2>Worked example</h2>
+  <p>You have 150,000 EGP saved, you owe 20,000 EGP due now, and a gram of 21-carat gold is 6,200 EGP. The nisab = 85 × 6,200 = 527,000 EGP. Zakatable wealth = 130,000. Result: below the nisab, so no zakat is due, and the amount would need to rise by 397,000 EGP to reach the nisab at that day's price.</p>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>Why does the nisab in gold change every day?</summary><p>Because the nisab is set in gold, so what is fixed is 85 grams, and what changes is its price in pounds. That is why the price on the day the zakat is paid counts, not last year's price.</p></details>
+    <details><summary>How do I calculate on money that came in during the year?</summary><p>The well-known way: if you had the nisab at the start of the year, you pay zakat on everything you hold at the end of it. If you add new amounts, you can give each amount its own year, or pool everything on the day the original year completes and pay on that, and the first is the more common.</p></details>
+    <details><summary>Do the flat and the car count?</summary><p>No. What you use yourself for housing and transport is not zakatable wealth. What is zakatable is savings, goods held for trade, and gold and silver not kept for ordinary personal use.</p></details>
+    <details><summary>Is this calculator a fatwa?</summary><p>No, it is a calculation tool only. If your case is mixed or unclear, ask Dar al-Ifta or a scholar you trust, because the rules of zakat have details that differ from case to case.</p></details>
+  </div>
+
+  <div class="source">
+    <strong>Source:</strong> Dar al-Ifta in Egypt, the fatwa 'the legal nisab at which zakat on wealth becomes due': the nisab of wealth is twenty mithqal of gold, whose weight today is 85 grams, moving to 21-carat, the amount of zakat a quarter of a tenth, 2.5%, and taking the gold price when the year completes — <a href="https://www.dar-alifta.org/ar/fatwa/details/17117" rel="nofollow noopener" target="_blank">dar-alifta.org</a> (read on 6 December 2026). Page last updated: 6 December 2026.
+  </div>
+
+  <div class="related">
+    <h3>Nearby tools</h3>
+    <ul>
+      <li><a href="/adawatik/hijri.html">Hijri date converter</a> (to find the lunar year)</li>
+      <li><a href="/adawatik/loan.html">Loan instalment calculator</a></li>
+      <li><a href="/adawatik/vat.html">VAT and discount calculator</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>أدواتك — calculators and converters in Arabic.</span>
+  <a href="/adawatik/about.html">About the site</a>
+  <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  <a href="/adawatik/contact.html">Contact</a>
+  <span class="spacer">Last updated: 6 December 2026</span>
+</div></footer>
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  var A = window.Adawatik;
+  var out = document.getElementById('out');
+  document.getElementById('go').addEventListener('click', function(){
+    var cash = parseFloat(document.getElementById('cash').value) || 0;
+    var price = parseFloat(document.getElementById('price').value) || 0;
+    var debt = parseFloat(document.getElementById('debt').value) || 0;
+    if (cash <= 0){ A.showError(out, 'Enter the amount you hold first.'); return; }
+    if (price <= 0){ A.showError(out, 'Enter today\'s price of a gram of 21-carat gold, because the nisab is worked out from it.'); return; }
+    var nisab = 85 * price;
+    var net = Math.max(0, cash - debt);
+    var due = net >= nisab ? net * 0.025 : 0;
+    var html = '<div class="big">Nisab: ' + A.n(nisab) + ' EGP</div><ul>' +
+      '<li>Your wealth after deducting debts: <strong>' + A.n(net) + ' EGP</strong></li>' +
+      '<li>The price you entered for a gram of 21-carat gold: ' + A.n(price) + ' EGP</li>';
+    if (due > 0){
+      html += '<li>Your wealth reaches the nisab, and the zakat due is: <strong>' + A.n(due, 2) + ' EGP</strong> (2.5%)</li>' +
+              '<li>One more condition: a full lunar year has to have passed over the money.</li>';
+    } else {
+      html += '<li>Your wealth is below the nisab, so no zakat is due.</li>' +
+              '<li>It needs another ' + A.n(nisab - net) + ' EGP to reach the nisab at today\'s price.</li>';
+    }
+    html += '</ul>';
+    A.showResult(out, html);
+  });
+})();
+</script>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">All sites</a> <a href="https://msalah3003-blip.github.io/about/">About us</a> <a href="https://msalah3003-blip.github.io/#channels">Channels</a> <a href="https://msalah3003-blip.github.io/#blogs">Blogs</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">Sites and channels that explain science, history, stories, language and technology simply, with a source for every figure.</div>
+</div>
+<script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
+</body>
+</html>
