@@ -2,6 +2,9 @@
 (function () {
   var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
+  var LANG = ((document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0) ? 'en' : 'ar';
+  var EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
   function n(x, digits) {
     if (x === null || x === undefined || isNaN(x)) return '—';
     var d = typeof digits === 'number' ? digits : 0;
@@ -10,6 +13,18 @@
 
   function dateAr(d) {
     return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function dateEn(d) {
+    return d.getDate() + ' ' + EN_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function hijriEn(d) {
+    try {
+      return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      }).format(d);
+    } catch (e) { return null; }
   }
 
   function hijriAr(d) {
@@ -52,7 +67,10 @@
     box.innerHTML = html;
   }
 
-  window.Adawatik = { n: n, dateAr: dateAr, hijriAr: hijriAr, daysBetween: daysBetween,
+  window.Adawatik = { n: n, dateAr: dateAr, hijriAr: hijriAr,
+                      date: LANG === 'en' ? dateEn : dateAr,
+                      hijri: LANG === 'en' ? hijriEn : hijriAr,
+                      lang: LANG, daysBetween: daysBetween,
                       parseDateInput: parseDateInput, today: today,
                       showError: showError, showResult: showResult };
 })();
