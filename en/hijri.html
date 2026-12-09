@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hijri and Gregorian date converter — أدواتك · One World</title>
+<meta name="description" content="Convert a date between the Hijri and Gregorian calendars in both directions using the Umm al-Qura calendar in your browser, with the day of the week and a note on why the two can differ by a day.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/en/hijri.html">
+<meta property="og:title" content="Hijri and Gregorian date converter — أدواتك · One World">
+<meta property="og:description" content="Convert a date between the Hijri and Gregorian calendars in both directions using the Umm al-Qura calendar in your browser, with the day of the week and a note on why the two can differ by a day.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hijri and Gregorian date converter","url":"https://msalah3003-blip.github.io/adawatik/hijri.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/hijri.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/adawatik/en/hijri.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/hijri.html">
+</head>
+<body>
+<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><a href="https://msalah3003-blip.github.io/adawatik/hijri.html?lang=ar" hreflang="ar" lang="ar">العربية</a> · <span class="ow-lang-on" aria-current="true" style="font-weight:700">English</span></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">All tools</a>
+    <a href="/adawatik/about.html">About the site</a>
+    <a href="/adawatik/contact.html">Contact</a>
+    <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">All tools</a> / Hijri date converter</p>
+  <h1>Hijri and Gregorian date converter</h1>
+  <p class="lead">Convert both ways: a Gregorian date gives you the Hijri date, and a Hijri date gives you the Gregorian one, with the day of the week named.</p>
+
+  <div class="card calc">
+    <h2 style="margin-top:0">From Gregorian to Hijri</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="g">Gregorian date</label>
+        <input type="date" id="g" min="1900-01-01" max="2100-12-31">
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="goG">Convert to Hijri</button></div>
+    <div class="result" id="outG" hidden aria-live="polite"></div>
+  </div>
+
+  <div class="card calc">
+    <h2 style="margin-top:0">From Hijri to Gregorian</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="hy">Hijri year</label>
+        <input type="number" id="hy" inputmode="numeric" min="1320" max="1520" placeholder="1448">
+      </div>
+      <div class="field">
+        <label for="hm">Month</label>
+        <select id="hm">
+          <option value="1">Muharram</option><option value="2">Safar</option><option value="3">Rabi al-Awwal</option>
+          <option value="4">Rabi al-Thani</option><option value="5">Jumada al-Ula</option><option value="6">Jumada al-Akhirah</option>
+          <option value="7">Rajab</option><option value="8">Shaban</option><option value="9">Ramadan</option>
+          <option value="10">Shawwal</option><option value="11">Dhu al-Qidah</option><option value="12">Dhu al-Hijjah</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="hd">Day</label>
+        <input type="number" id="hd" inputmode="numeric" min="1" max="30" placeholder="15">
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="goH">Convert to Gregorian</button></div>
+    <div class="result" id="outH" hidden aria-live="polite"></div>
+  </div>
+
+  <h2>How the conversion works</h2>
+  <p>The conversion is not a linear formula, because a Hijri month is 29 or 30 days depending on the lunar cycle, and a Hijri year is 354 or 355 days, about 11 days shorter than the Gregorian year. So we use the arithmetic Umm al-Qura calendar, available in the browser itself through <code>Intl.DateTimeFormat</code> with the <code>islamic-umalqura</code>.</p>
+  <p>option. When you convert from Hijri to Gregorian, the page looks for the Gregorian day the calendar says matches the Hijri date you entered, day by day, around the expected Gregorian year. If that day does not exist in the month (such as 30 in a 29-day month), an error message appears instead of a wrong date.</p>
+
+  <h2>Why it can differ by a day</h2>
+  <p>The Umm al-Qura calendar is arithmetic, and the start of each month in it is computed astronomically. In Egypt, Dar al-Ifta announces the start of the lunar months by sighting, and it sometimes differs by a day from the arithmetic calendar. For worship, fasting and Hajj, follow Dar al-Ifta's announcement; for official dates, paperwork and ages, use the conversion here.</p>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>What is today's Hijri date?</summary><p>Open the page, enter today's Gregorian date, and you will see its Hijri counterpart. The calendar stays correct whichever day you open the page, because it is worked out in your browser.</p></details>
+    <details><summary>Can I convert a very old date?</summary><p>The practical range is 1900 to 2100 Gregorian. Outside that range the arithmetic calendar is less accurate, and browsers sometimes disagree on the result.</p></details>
+    <details><summary>Is the conversion sent to a server?</summary><p>No. The whole thing runs in your browser, and no data leaves your device.</p></details>
+  </div>
+
+  <div class="source">
+    <strong>Source:</strong> the Umm al-Qura calendar through the browser's calendar interface, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" rel="nofollow noopener" target="_blank">Intl.DateTimeFormat</a>compared with the sighting announced by Dar al-Ifta in Egypt. Page last updated: 6 December 2026.
+  </div>
+
+  <div class="related">
+    <h3>Nearby tools</h3>
+    <ul>
+      <li><a href="/adawatik/age.html">Age calculator</a></li>
+      <li><a href="/adawatik/zakat.html">Zakat calculator</a></li>
+      <li><a href="/adawatik/pregnancy.html">Pregnancy calculator</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>أدواتك — calculators and converters in Arabic.</span>
+  <a href="/adawatik/about.html">About the site</a>
+  <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  <a href="/adawatik/contact.html">Contact</a>
+  <span class="spacer">Last updated: 6 December 2026</span>
+</div></footer>
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  var A = window.Adawatik;
+  var HIJRI_FMT = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', {day:'numeric',month:'numeric',year:'numeric'});
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function hparts(d){
+    var o = {};
+    HIJRI_FMT.formatToParts(d).forEach(function(p){ if (p.type !== 'literal') o[p.type] = p.value; });
+    return {y: parseInt(o.year,10), m: parseInt(o.month,10), d: parseInt(o.day,10)};
+  }
+  function toGreg(hy, hm, hd){
+    var start = new Date(Math.round(hy * 0.970224) + 621, 0, 1);
+    start.setDate(start.getDate() - 40);
+    for (var i = 0; i < 800; i++){
+      var cur = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      var p = hparts(cur);
+      if (p.y === hy && p.m === hm && p.d === hd) return cur;
+    }
+    return null;
+  }
+  document.getElementById('goG').addEventListener('click', function(){
+    var out = document.getElementById('outG');
+    var d = A.parseDateInput(document.getElementById('g').value);
+    if (!d){ A.showError(out, 'Enter a valid Gregorian date.'); return; }
+    var p = hparts(d);
+    A.showResult(out, '<div class="big">' + A.hijri(d) + '</div><ul>' +
+      '<li>Day: <strong>' + DAYS[d.getDay()] + '</strong></li>' +
+      '<li>In the Gregorian calendar: ' + A.date(d) + '</li>' +
+      '<li>Numbers: ' + p.d + '/' + p.m + '/' + p.y + ' AH</li></ul>');
+  });
+  document.getElementById('goH').addEventListener('click', function(){
+    var out = document.getElementById('outH');
+    var hy = parseInt(document.getElementById('hy').value, 10);
+    var hm = parseInt(document.getElementById('hm').value, 10);
+    var hd = parseInt(document.getElementById('hd').value, 10);
+    if (!hy || hy < 1320 || hy > 1520){ A.showError(out, 'The Hijri year has to be between 1320 and 1520.'); return; }
+    if (!hd || hd < 1 || hd > 30){ A.showError(out, 'The day has to be between 1 and 30.'); return; }
+    var g = toGreg(hy, hm, hd);
+    if (!g){ A.showError(out, 'That month has no day ' + hd + '. Try a lower day.'); return; }
+    A.showResult(out, '<div class="big">' + A.date(g) + '</div><ul>' +
+      '<li>Day: <strong>' + DAYS[g.getDay()] + '</strong></li>' +
+      '<li>Gregorian, in numbers: ' + g.getDate() + '/' + (g.getMonth()+1) + '/' + g.getFullYear() + '</li></ul>');
+  });
+})();
+</script>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">All sites</a> <a href="https://msalah3003-blip.github.io/about/">About us</a> <a href="https://msalah3003-blip.github.io/#channels">Channels</a> <a href="https://msalah3003-blip.github.io/#blogs">Blogs</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">Sites and channels that explain science, history, stories, language and technology simply, with a source for every figure.</div>
+</div>
+<script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
+</body>
+</html>
