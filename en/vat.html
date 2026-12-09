@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAT 14% and discount calculator — أدواتك · One World</title>
+<meta name="description" content="Add 14% VAT to a price or take it out of a price that already includes it, and work out a discount, with the difference between the two tax methods shown on a worked example.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/en/vat.html">
+<meta property="og:title" content="VAT 14% and discount calculator — أدواتك · One World">
+<meta property="og:description" content="Add 14% VAT to a price or take it out of a price that already includes it, and work out a discount, with the difference between the two tax methods shown on a worked example.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VAT and discount calculator","url":"https://msalah3003-blip.github.io/adawatik/vat.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/vat.html">
+<link rel="alternate" hreflang="en" href="https://msalah3003-blip.github.io/adawatik/en/vat.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/vat.html">
+</head>
+<body>
+<nav class="ow-lang" aria-label="Language" dir="ltr" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><a href="https://msalah3003-blip.github.io/adawatik/vat.html?lang=ar" hreflang="ar" lang="ar">العربية</a> · <span class="ow-lang-on" aria-current="true" style="font-weight:700">English</span></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">All tools</a>
+    <a href="/adawatik/about.html">About the site</a>
+    <a href="/adawatik/contact.html">Contact</a>
+    <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">All tools</a> / VAT and discount calculator</p>
+  <h1>VAT and discount calculator</h1>
+  <p class="lead">Two things on one page: value added tax (14% by default, and you can change it), and a discount on a price.</p>
+
+  <div class="card calc">
+    <h2 style="margin-top:0">Value added tax</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="mode">Type of calculation</label>
+        <select id="mode">
+          <option value="add">The price without tax, and I want to add it</option>
+          <option value="out">The price includes tax, and I want to take it out</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="amount">Amount (EGP)</label>
+        <input type="number" id="amount" inputmode="decimal" min="0" step="0.01" placeholder="1000">
+      </div>
+      <div class="field">
+        <label for="rate">Tax rate (%)</label>
+        <input type="number" id="rate" inputmode="decimal" min="0" max="100" step="0.5" value="14">
+        <small>The general rate in Egypt is 14%. Some goods and services carry a different rate, so enter the rate that fits your case.</small>
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="goVat">Calculate the tax</button></div>
+    <div class="result" id="outVat" hidden aria-live="polite"></div>
+  </div>
+
+  <div class="card calc">
+    <h2 style="margin-top:0">Discount</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="dprice">Price before the discount (EGP)</label>
+        <input type="number" id="dprice" inputmode="decimal" min="0" step="0.01" placeholder="500">
+      </div>
+      <div class="field">
+        <label for="dpct">Discount rate (%)</label>
+        <input type="number" id="dpct" inputmode="decimal" min="0" max="100" step="1" placeholder="25">
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="goDisc">Calculate the final price</button></div>
+    <div class="result" id="outDisc" hidden aria-live="polite"></div>
+  </div>
+
+  <h2>How we work it out</h2>
+  <p>To add the tax: tax = price × rate ÷ 100, and the final price = price + tax.</p>
+  <p>To take the tax out of a price that includes it: the price before tax = the inclusive price ÷ (1 + rate ÷ 100), and the tax = the inclusive price − the price before tax. The difference between the two methods matters: if a price of 1,140 EGP includes 14% tax, the tax is not 14% of 1,140 (that would be 159.6), but exactly 140 EGP, because the original is 1,000.</p>
+  <p>For a discount: the discount = price × rate ÷ 100, and the final price = price − the discount. A 25% discount on 500 means 125 off and 375 as the final price.</p>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>Is 14% fixed on everything?</summary><p>No. 14% is the general VAT rate in Egypt, and some goods and services are zero-rated or exempt, and some cases carry a different rate. The calculator lets you change the rate so you use the right one for your case.</p></details>
+    <details><summary>I am a trader. Is the tax charged on the selling price or the buying price?</summary><p>The tax is charged on the selling value, the tax you paid on your purchases (input tax) is deducted from it, and the difference is what gets paid over. This calculation shows you the invoice tax only.</p></details>
+    <details><summary>Why does the result come out with a fraction of a pound?</summary><p>Because the rate is divided by 100 and the result can be a fraction. On official invoices the rounding is to the nearest piastre or pound, depending on your accounting system.</p></details>
+  </div>
+
+  <div class="source">
+    <strong>Source:</strong> the Egyptian Tax Authority notice on subjecting advertising services to the general VAT rate of 14% — <a href="https://eta.gov.eg/ar/news/afa-alalanat-mn-drybt-aldmght-albalght-20-alty-kant-tkhd-lha-sabqana-wakhdaha-llsr-alam-ldrybt" rel="nofollow noopener" target="_blank">eta.gov.eg</a> (read on 6 December 2026), and Value Added Tax Law No. 67 of 2016 and its amendments. Page last updated: 6 December 2026.
+  </div>
+
+  <div class="related">
+    <h3>Nearby tools</h3>
+    <ul>
+      <li><a href="/adawatik/loan.html">Loan instalment calculator</a></li>
+      <li><a href="/adawatik/currency.html">Currency converter</a></li>
+      <li><a href="/adawatik/zakat.html">Zakat calculator</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap wide">
+  <span>أدواتك — calculators and converters in Arabic.</span>
+  <a href="/adawatik/about.html">About the site</a>
+  <a href="/adawatik/privacy.html">Privacy</a><a href="/adawatik/disclaimer.html">Notice</a>
+  <a href="/adawatik/contact.html">Contact</a>
+  <span class="spacer">Last updated: 6 December 2026</span>
+</div></footer>
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  var A = window.Adawatik;
+  var outV = document.getElementById('outVat'), outD = document.getElementById('outDisc');
+  document.getElementById('goVat').addEventListener('click', function(){
+    var amt = parseFloat(document.getElementById('amount').value);
+    var rate = parseFloat(document.getElementById('rate').value);
+    var mode = document.getElementById('mode').value;
+    if (!amt || amt <= 0){ A.showError(outV, 'Enter the amount first.'); return; }
+    if (isNaN(rate) || rate < 0 || rate > 100){ A.showError(outV, 'The rate has to be between 0 and 100.'); return; }
+    var net, vat, gross;
+    if (mode === 'add'){ net = amt; vat = amt * rate / 100; gross = net + vat; }
+    else { gross = amt; net = amt / (1 + rate / 100); vat = gross - net; }
+    A.showResult(outV,
+      '<div class="big">Tax: ' + A.n(vat, 2) + ' EGP</div><ul>' +
+      '<li>Price before tax: <strong>' + A.n(net, 2) + ' EGP</strong></li>' +
+      '<li>Tax (' + A.n(rate, 1) + '%): <strong>' + A.n(vat, 2) + ' EGP</strong></li>' +
+      '<li>Price including tax: <strong>' + A.n(gross, 2) + ' EGP</strong></li></ul>');
+  });
+  document.getElementById('goDisc').addEventListener('click', function(){
+    var p = parseFloat(document.getElementById('dprice').value);
+    var pct = parseFloat(document.getElementById('dpct').value);
+    if (!p || p <= 0){ A.showError(outD, 'Enter the price first.'); return; }
+    if (isNaN(pct) || pct < 0 || pct > 100){ A.showError(outD, 'The discount rate has to be between 0 and 100.'); return; }
+    var off = p * pct / 100;
+    A.showResult(outD,
+      '<div class="big">Final price: ' + A.n(p - off, 2) + ' EGP</div><ul>' +
+      '<li>Discount: <strong>' + A.n(off, 2) + ' EGP</strong></li>' +
+      '<li>You saved: ' + A.n(pct, 1) + '% of the original price</li></ul>');
+  });
+})();
+</script>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">All sites</a> <a href="https://msalah3003-blip.github.io/about/">About us</a> <a href="https://msalah3003-blip.github.io/#channels">Channels</a> <a href="https://msalah3003-blip.github.io/#blogs">Blogs</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">Sites and channels that explain science, history, stories, language and technology simply, with a source for every figure.</div>
+</div>
+<script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
+</body>
+</html>
