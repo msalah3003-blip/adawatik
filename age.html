@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة العمر بالهجري والميلادي — أدواتك · عالم واحد</title>
-<meta name="description" content="احسب عمرك بالسنين والشهور والأيام، وإجمالي الأيام، وعيد ميلادك الجاي، وتاريخ ميلادك بالهجري. الحساب بيتم في متصفحك وطريقته مشروحة في الصفحة.">
+<meta name="description" content="احسب عمرك بالسنين والشهور والأيام، وإجمالي الأيام، وعيد ميلادك الجاي، وتاريخ ميلادك بالهجري وعمرك بالسنين الهجرية. الحساب بيتم في متصفحك وطريقته مشروحة في الصفحة.">
 <link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/age.html">
 <meta property="og:title" content="حاسبة العمر بالهجري والميلادي">
 <meta property="og:description" content="عمرك بالسنين والشهور والأيام، وعيد ميلادك الجاي، وتاريخ ميلادك بالهجري.">
@@ -136,6 +136,21 @@
     if (nb <= t) nb = new Date(t.getFullYear()+1, b.getMonth(), b.getDate());
     var toBirthday = A.daysBetween(t, nb);
     var hij = A.hijriAr(b);
+    // العمر بالهجري: فروق السنوات على تقويم أم القرى (نفس المصدر اللي بيطلع منه التاريخ الهجري)
+    function hijriParts(d){
+      try{
+        var f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {year:'numeric', month:'numeric', day:'numeric', timeZone:'UTC'});
+        var parts = f.formatToParts(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())));
+        var o = {};
+        parts.forEach(function(p){ o[p.type] = p.value; });
+        return {y: parseInt(o.year,10), m: parseInt(o.month,10), d: parseInt(o.day,10)};
+      }catch(e){ return null; }
+    }
+    var hb = hijriParts(b), ht = hijriParts(t), hijriAge = null;
+    if (hb && ht && !isNaN(hb.y) && !isNaN(ht.y)){
+      hijriAge = ht.y - hb.y;
+      if (ht.m < hb.m || (ht.m === hb.m && ht.d < hb.d)) hijriAge--;
+    }
     var days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
     A.showResult(out,
       '<div class="big">' + r.y + ' سنة، ' + r.m + ' شهر، ' + r.d + ' يوم</div>' +
@@ -144,6 +159,7 @@
       '<li>عيد ميلادك الجاي: <strong>' + A.dateAr(nb) + '</strong> بعد ' + A.n(toBirthday) + ' يوم</li>' +
       '<li>اتولدت يوم <strong>' + days[b.getDay()] + '</strong></li>' +
       (hij ? '<li>تاريخ ميلادك بالهجري: <strong>' + hij + '</strong></li>' : '') +
+      (hijriAge !== null && hijriAge >= 0 ? '<li>عمرك بالهجري: <strong>' + A.n(hijriAge) + ' سنة هجرية</strong> (تقويم أم القرى، فرق السنوات كامل)</li>' : '') +
       '<li>عمرك بالساعات تقريبًا: ' + A.n(totalDays*24) + ' ساعة</li>' +
       '</ul>');
   });
