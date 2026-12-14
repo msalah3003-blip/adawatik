@@ -68,20 +68,72 @@
     <div class="result" id="out" hidden aria-live="polite"></div>
   </div>
 
-  <h2>How the conversion works</h2>
-  <p>The page asks an exchange-rate service for the list of rates against the currency you picked, then works it out: result = amount × the rate of the currency you want. The rates are usually updated once a day, and the date under the result is when the source last updated them, not when you opened the page.</p>
-  <p>These are mid-market reference rates, meaning halfway between the buy and sell price. Banks and exchange offices add a margin, so the rate you actually pay or receive is different, and the gap shows more on large amounts.</p>
+  <h2>How we work it out</h2>
+<p>A conversion multiplies the amount by the rate: result = amount × rate. Converting 1000 USD at 50 EGP per dollar gives <strong>our calculation: 1000 USD × 50 EGP = 50000 EGP</strong>. Going the other way, you divide by the rate instead of multiplying.</p>
+<p>At a bank, the rate has two sides: the buy rate and the sell rate, and the gap between them is the spread. The bank buys your dollars cheaper than it sells them, and that gap is the real cost of converting.</p>
+<p>This calculator uses the rate you enter. If you are working from a bank quote, enter the rate the bank will actually execute at, not the number on the board.</p>
 
-  <h2>Common questions</h2>
-  <div class="faq">
-    <details><summary>Why is the rate different from my bank's?</summary><p>Because this is a reference rate between the buy and sell price, and the bank adds its margin and fees. For an actual transfer, ask the bank or exchange office for the final rate before you go ahead.</p></details>
-    <details><summary>How often does the rate update?</summary><p>The source updates its rates daily. The update date is written under the result, and if you need a live rate, take it from a trading platform or straight from the bank.</p></details>
-    <details><summary>Does the page send my data to the source?</summary><p>It sends a request for the currency rate only. No personal data leaves your device, and the amount you type is calculated in your browser.</p></details>
-  </div>
+<h2>An exchange rate is not one number</h2>
+<p>The official rate is the one published by the central bank and the banks; a parallel market quotes different numbers. Trading in the parallel market breaks the law, carries real risk, and the first risk is that you cannot know where the money came from.</p>
+<p>The gap between the two widens under pressure on the currency and narrows when inflows improve. A number from a street dealer is not a reference and carries no guarantee.</p>
 
-  <div class="source">
-    <strong>Source:</strong> an exchange-rate service, <a href="https://www.exchangerate-api.com/" rel="nofollow noopener" target="_blank">exchangerate-api.com</a> (the free open.er-api.com version), and the date the rate was last updated shows in the conversion result itself. Page last updated: 6 December 2026.
-  </div>
+<h2>Currency in Egypt</h2>
+<p>The Egyptian pound is the official currency, and the Central Bank sets the framework for the foreign exchange market. Banks buy and sell foreign currency at rates that move through the day and differ from bank to bank.</p>
+<p>Converting between two non-dollar currencies usually routes through the dollar, so you pay two conversions instead of one. If you have a direct rate, enter it here; that saves the difference.</p>
+
+<h2>Costs that hide in a conversion</h2>
+<p>Bank transfers carry a fixed fee or a percentage, a margin on the rate, and international transfer charges if the money leaves the country. Together they can be a serious share of a small amount.</p>
+<p>Small transfers cost more as a percentage, because the fixed part of the fee looms large against the amount. If you send small sums often, batch them into one transfer.</p>
+
+<h2>International transfers</h2>
+<p>An international transfer passes through correspondent banks, and each party takes its fees. Anyone asking "does the full amount arrive?" needs to know the answer depends on choosing fees paid by the sender or by the recipient.</p>
+<p>In Egypt, transfers from Egyptians abroad run through official channels, and the Central Bank publishes the rules around them. Using official channels protects sender and recipient alike.</p>
+
+<h2>Rates move: when to ask</h2>
+<p>An exchange rate moves during the day, and the number you saw in the morning is not guaranteed by the afternoon. On a large amount, ask for the final rate before the transaction executes, not the indicative one.</p>
+<p>Some banks hold a rate for a limited number of minutes. Know the window, because executing after it triggers a reprice.</p>
+
+<h2>Inflation and currency value</h2>
+<p>Exchange rates respond to inflation, interest rates and the balance of payments. When one country's inflation runs above another's, its currency tends to weaken over time, but the path is not a straight line.</p>
+<p>Official inflation figures are published monthly and are useful for understanding the direction of a rate over a long period, not for predicting tomorrow.</p>
+
+<h2>Quick examples</h2>
+<p>500 USD at 50 EGP is 25000 EGP. 200 EUR at 54 EGP is 10800 EGP. With 10000 EGP at 50 EGP per dollar you get 200 USD.</p>
+<p>If the spread between buy and sell is 2%, converting 1000 USD costs you about 20 USD inside the margin, with no fee stated anywhere.</p>
+
+<h2>Common questions</h2>
+<div class="faq">
+<details><summary>Should I use the bank rate or the parallel market?</summary><p>The official bank rate. Dealing outside official channels breaks the law and loads risk onto both sides, and the higher number does not pay for that risk.</p></details>
+<details><summary>Why is the bank rate different from the one on a search engine?</summary><p>A search engine shows a market reference rate, and the bank adds its margin and fees. The rate that matters is the one the bank executes your transaction at.</p></details>
+<details><summary>Is the fee deducted from the amount?</summary><p>Usually not; it is added, or deducted from the amount sent depending on the transaction type. Ask for the total that will arrive before executing.</p></details>
+<details><summary>Does the calculator update rates by itself?</summary><p>No, it uses the rate you enter. Updating the rate from an official source before you convert is your job.</p></details>
+</div>
+
+<h2>Why the calculator earns its place</h2>
+<p>Because the gap between buy and sell never appears in an advertisement, and it is what sets your cost. The calculator lets you see the result at any rate you enter, so you can compare two banks before you execute.</p>
+<p>If you want to keep going, we also have the <a href="/adawatik/en/vat.html">VAT calculator</a>, the <a href="/adawatik/en/loan.html">loan instalment calculator</a>, the <a href="/adawatik/en/zakat.html">zakat calculator</a> and the <a href="/adawatik/en/age.html">age calculator</a>, all on the <a href="/adawatik/en/">Adawatik tools page</a>, part of <a href="https://msalah3003-blip.github.io/">the main site</a>.</p>
+
+<h2>The cross rate, without the dollar</h2>
+<p>If you hold euros and want pounds, and you have a euro-dollar rate and a dollar-pound rate, the cross rate = euro rate in dollars × dollar rate in pounds. That is useful when the bank quotes no direct pair, but it pays two conversions.</p>
+<p>If the cross rate comes out cheaper than the direct quote, ask why. The difference is rarely a gift; it is a different spread or a charge that is not on the page.</p>
+
+<h2>Buying currency for travel</h2>
+<p>Before a trip you buy foreign currency from a bank. The amount you need follows the trip's costs, and not all of them are cash: a card covers part, and cash covers the small expenses.</p>
+<p>Carry a modest mix rather than one large pile of a single currency. If you come home with money left, sell it back to a bank, not on the street.</p>
+
+<h2>Conversion and tax</h2>
+<p>Bank conversion fees usually carry value added tax, so the final cost is the fee plus tax on it. This calculator converts amounts; it does not add banking charges.</p>
+<p>Where a conversion sits inside a sale of goods or a service, the tax on that supply is computed on its own terms. Mixing the two produces wrong numbers.</p>
+
+<h2>Common mistakes</h2>
+<p>The most common is using a search-engine rate on a bank transaction. The second is counting the fee and ignoring the spread. The third is converting small amounts repeatedly instead of once.</p>
+<p>The fourth is relying on a parallel-market quote. The fifth is not asking what will actually arrive before the transfer executes.</p>
+
+<h2>When the calculator is not enough</h2>
+<p>The calculator converts a number at a rate. Where a transaction carries a fixed fee and third-party charges, the real result is lower than what you see, and you have to add those yourself.</p>
+<p>On large amounts a bank may quote a different rate. Ask for the rate on the size, not the rate on the screen.</p>
+
+<div class="source"><strong>Sources:</strong> exchange rates and monetary policy from the <a href="https://www.cbe.org.eg/en" rel="nofollow noopener">Central Bank of Egypt</a>; inflation and price data from <a href="https://www.capmas.gov.eg/" rel="nofollow noopener">CAPMAS</a>; fiscal policy from the <a href="https://www.mof.gov.eg/" rel="nofollow noopener">Ministry of Finance</a>; supervision of financial institutions from the <a href="https://www.fra.gov.eg/" rel="nofollow noopener">Financial Regulatory Authority</a>; and customs and tax legislation from the <a href="https://www.eta.gov.eg/" rel="nofollow noopener">Egyptian Tax Authority</a>.</div>
 
   <div class="related">
     <h3>Nearby tools</h3>
