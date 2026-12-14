@@ -90,20 +90,55 @@
   </div>
 
   <h2>How we work it out</h2>
-  <p>To add the tax: tax = price × rate ÷ 100, and the final price = price + tax.</p>
-  <p>To take the tax out of a price that includes it: the price before tax = the inclusive price ÷ (1 + rate ÷ 100), and the tax = the inclusive price − the price before tax. The difference between the two methods matters: if a price of 1,140 EGP includes 14% tax, the tax is not 14% of 1,140 (that would be 159.6), but exactly 140 EGP, because the original is 1,000.</p>
-  <p>For a discount: the discount = price × rate ÷ 100, and the final price = price − the discount. A 25% discount on 500 means 125 off and 375 as the final price.</p>
+<p>To add tax: tax = price × rate ÷ 100, then total = price + tax. On a 1000 EGP price at 14%: <strong>our calculation: 1000 EGP × 14 ÷ 100 = 140 EGP</strong>, so the total is 1140 EGP.</p>
+<p>To pull the tax out of a tax-inclusive price: net = total ÷ (1 + rate ÷ 100), and tax = total − net. The two directions are not the same number. On a 1140 EGP inclusive price at 14%, the tax is not 14% of 1140 (that would be 159.6); it is exactly 140 EGP, because the net is 1000.</p>
+<p>For a discount: discount = price × rate ÷ 100, and final price = price − discount. A 25% discount on 500 takes off 125 EGP and leaves 375 EGP.</p>
 
-  <h2>Common questions</h2>
-  <div class="faq">
-    <details><summary>Is 14% fixed on everything?</summary><p>No. 14% is the general VAT rate in Egypt, and some goods and services are zero-rated or exempt, and some cases carry a different rate. The calculator lets you change the rate so you use the right one for your case.</p></details>
-    <details><summary>I am a trader. Is the tax charged on the selling price or the buying price?</summary><p>The tax is charged on the selling value, the tax you paid on your purchases (input tax) is deducted from it, and the difference is what gets paid over. This calculation shows you the invoice tax only.</p></details>
-    <details><summary>Why does the result come out with a fraction of a pound?</summary><p>Because the rate is divided by 100 and the result can be a fraction. On official invoices the rounding is to the nearest piastre or pound, depending on your accounting system.</p></details>
-  </div>
+<h2>Value added tax in Egypt</h2>
+<p>VAT in Egypt comes from Law 67 of 2016 and its amendments, and the general rate is 14% on most goods and services. The idea behind it is that the tax falls on the value added at each stage of the chain, not on the final price in one go, which is why it carries that name.</p>
+<p>In practice, a business charges tax on what it sells (output tax) and subtracts the tax it paid on what it bought (input tax). The difference goes to the tax authority. This calculator works out the tax on one invoice; it does not do the period settlement.</p>
 
-  <div class="source">
-    <strong>Source:</strong> the Egyptian Tax Authority notice on subjecting advertising services to the general VAT rate of 14% — <a href="https://eta.gov.eg/ar/news/afa-alalanat-mn-drybt-aldmght-albalght-20-alty-kant-tkhd-lha-sabqana-wakhdaha-llsr-alam-ldrybt" rel="nofollow noopener" target="_blank">eta.gov.eg</a> (read on 6 December 2026), and Value Added Tax Law No. 67 of 2016 and its amendments. Page last updated: 6 December 2026.
-  </div>
+<h2>Exempt is not the same as zero-rated</h2>
+<p>There is a legal difference between an exempt supply and a zero-rated one. Zero-rated means the supply is taxable but at 0%, and it usually lets a registered business reclaim the input tax attached to it. Exempt means the supply sits outside the scope of the tax, and that normally blocks the input tax tied to it.</p>
+<p>The distinction matters more in the monthly return than on any single invoice. A seller of zero-rated goods who pays VAT on expenses can recover that tax. A seller of exempt goods usually cannot.</p>
+
+<h2>Registration and the threshold</h2>
+<p>Not every activity has to register. There is an annual turnover threshold, it differs by activity (goods or services), and it is set by published figures in the tax law and the authority's decisions. A business above the threshold registers; one below it generally does not have to.</p>
+<p>That threshold moves with new decisions, so it should not be treated as a fixed number. The tax authority is the reference, and this calculator is no substitute for registration or for an audit.</p>
+
+<h2>What an invoice has to show</h2>
+<p>A tax invoice needs the seller and buyer names, the tax registration numbers, the invoice date, a description of the goods or service, the price before tax, the rate, the tax amount and the total. A missing line makes the invoice incomplete, and that affects the input tax you can claim.</p>
+<p>In electronic invoicing, the system rejects an invoice whose figures do not reconcile. Getting the arithmetic right is not a nicety; it is a condition for acceptance.</p>
+
+<h2>Order of operations: discount then tax</h2>
+<p>When an invoice carries both a discount and tax, the usual order is price, then discount, then tax on the result. Take a 2000 EGP price with a 10% discount: that is 200 off, leaving 1800, and 14% tax on 1800 is 252, so the total is 2052.</p>
+<p>Work it the other way and you get 280 tax on 2000, then 200 off, leaving 2080. That is 28 EGP apart on a single invoice, and it compounds across a month. The order should be agreed in writing and shown on the invoice.</p>
+
+<h2>Rounding is a real problem</h2>
+<p>Results often land on a fraction of a piastre, and the law sets how to round. The gap between rounding to the nearest piastre and rounding to the nearest pound shows up on large invoices and in the period settlement.</p>
+<p>The calculator returns the piastre figure so you can apply the rounding rule your accounting system uses. Whatever system consumes the number has to round the same way every time.</p>
+
+<h2>Quick examples</h2>
+<p>A 500 EGP item at 14% carries 70 EGP of tax and totals 570. A 2000 EGP service carries 280 and totals 2280. An inclusive 1140 breaks into 1000 net and 140 tax.</p>
+<p>A 20% discount on 750 takes off 150 and leaves 600. Adding 14% tax after the discount gives 84, for a total of 684.</p>
+
+<h2>Common mistakes</h2>
+<p>The most common one is charging tax on an inclusive price instead of extracting it. The second is forgetting that a discount shrinks the taxable base. The third is treating exempt supplies as zero-rated. The fourth is not keeping invoices, which throws away the input tax claim.</p>
+<p>The fifth is applying one rate to everything. The general rate is 14%, but some activities carry different rates, and a business that uses the general rate across the board creates its own audit problem.</p>
+
+<h2>Common questions</h2>
+<div class="faq">
+<details><summary>Is 14% the rate on everything?</summary><p>No. 14% is Egypt's general VAT rate, but some goods and services are zero-rated or exempt, and some cases carry a different rate. The calculator lets you change the rate so you can use the one that fits your case.</p></details>
+<details><summary>I run a business: is the tax on what I sell or what I buy?</summary><p>Tax is charged on the sale value, and you subtract the tax you paid on purchases (input tax). The difference is what you remit. This page works out the tax on the invoice only.</p></details>
+<details><summary>Why does the result land on a fraction of a pound?</summary><p>Because the rate is divided by 100 and the result can carry a fraction. Official invoices round to the nearest piastre or pound depending on your accounting setup.</p></details>
+<details><summary>Does the discount come before or after tax?</summary><p>A trade discount normally comes before the tax, so the base is the discounted price. If the agreement says otherwise, the invoice has to show it clearly.</p></details>
+</div>
+
+<h2>Why the calculator earns its place</h2>
+<p>Because the difference between tax on a price and tax inside a price is where most people slip. The calculator shows the three numbers together, net, tax and total, so you can match the invoice before you send it.</p>
+<p>If you want to keep going, we also have the <a href="/adawatik/en/loan.html">monthly instalment calculator</a>, the <a href="/adawatik/en/currency.html">currency converter</a>, the <a href="/adawatik/en/zakat.html">zakat calculator</a> and the <a href="/adawatik/en/age.html">age calculator</a>, all on the <a href="/adawatik/en/">Adawatik tools page</a>, part of <a href="https://msalah3003-blip.github.io/">the main site</a>.</p>
+
+<div class="source"><strong>Sources:</strong> Law 67 of 2016 on value added tax and its amendments, published by the <a href="https://www.eta.gov.eg/" rel="nofollow noopener">Egyptian Tax Authority</a>; fiscal and tax policy from the <a href="https://www.mof.gov.eg/" rel="nofollow noopener">Ministry of Finance</a>; price and inflation data that move the taxable base from <a href="https://www.capmas.gov.eg/" rel="nofollow noopener">CAPMAS</a>; interest rate and financing policy from the <a href="https://www.cbe.org.eg/en" rel="nofollow noopener">Central Bank of Egypt</a>; and market supervision rules from the <a href="https://www.fra.gov.eg/" rel="nofollow noopener">Financial Regulatory Authority</a>.</div>
 
   <div class="related">
     <h3>Nearby tools</h3>
