@@ -50,6 +50,84 @@
 
 </div>
 
+<!-- ===== One World — tool gate (one instance per page) ===== -->
+<section class="ow-block ow-gate" dir="ltr" lang="en">
+  <h2 class="ow-h">All the tools in full, free — two steps</h2>
+  <p class="ow-p">1) Subscribe to the channels you like. 2) Leave your email. All the tools open <strong>in full</strong> on this page straight away.</p>
+  <p class="ow-note">To be straight with you: YouTube does not tell us who subscribed, so we do not check the subscription. Unlocking runs on the email; subscribing is a step we ask for, not a condition we verify.</p>
+  <div class="ow-grid">
+  <a class="ow-ch" href="https://www.youtube.com/channel/UC2NlKF0lTfjAIiQt0AsDnPQ?sub_confirmation=1" target="_blank" rel="noopener"><span>Little Hearts World</span><b>Subscribe</b></a>
+  <a class="ow-ch" href="https://www.youtube.com/channel/UCGavIILx-JwoBVChQlQ4MtA?sub_confirmation=1" target="_blank" rel="noopener"><span>Simple Science</span><b>Subscribe</b></a>
+  <a class="ow-ch" href="https://www.youtube.com/channel/UCXpSGa-aMtJcBcqUthHWm2w?sub_confirmation=1" target="_blank" rel="noopener"><span>Star Stories</span><b>Subscribe</b></a>
+  <a class="ow-ch" href="https://www.youtube.com/channel/UCU4RDytMW1I-sW8hX7B9zNg?sub_confirmation=1" target="_blank" rel="noopener"><span>Arabic Animal World</span><b>Subscribe</b></a>
+  <a class="ow-ch" href="https://www.youtube.com/channel/UCUljN7NrnkK9OjHUHhxjj5Q?sub_confirmation=1" target="_blank" rel="noopener"><span>Engineering & Architecture</span><b>Subscribe</b></a>
+  <a class="ow-ch" href="https://www.youtube.com/channel/UC-IX8wHjWiMW32Fi5Qklj7Q?sub_confirmation=1" target="_blank" rel="noopener"><span>Simple Explainers</span><b>Subscribe</b></a>
+  <a class="ow-ch" href="https://www.youtube.com/channel/UCcz4HpFQbDJs8GY3yHzL-xw?sub_confirmation=1" target="_blank" rel="noopener"><span>History & Civilizations</span><b>Subscribe</b></a>
+  <a class="ow-ch" href="https://www.youtube.com/channel/UCR31my52W1u6EO8yaQu4o6g?sub_confirmation=1" target="_blank" rel="noopener"><span>English in Arabic</span><b>Subscribe</b></a>
+  <a class="ow-ch" href="https://www.youtube.com/channel/UCu8KZUiwuY6AJrmKolysF7w?sub_confirmation=1" target="_blank" rel="noopener"><span>Mystery & Puzzles</span><b>Subscribe</b></a>
+  <a class="ow-ch" href="https://www.youtube.com/channel/UC9tRFSF5RYQRNxKRxhn0xTQ?sub_confirmation=1" target="_blank" rel="noopener"><span>Future World</span><b>Subscribe</b></a>
+  </div>
+  <form class="ow-form" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLScuRlRgd3J7nok-FKSZJAsQBssUAsf9k_1xCxFAI0icyPMvrQ/formResponse" method="post" target="ow-sink">
+    <label for="ow-em">Email</label>
+    <input id="ow-em" name="entry.18587556" type="email" required placeholder="name@example.com" autocomplete="email">
+    <button type="submit">Unlock all the tools</button>
+    <p class="ow-dl" id="ow-dl">The tools are open below. <a href="#ow-tool" id="ow-jump">Jump to the tools</a></p>
+  </form>
+  <iframe name="ow-sink" style="display:none" title="sink"></iframe>
+  <noscript><style>#ow-tool{display:block !important}#ow-dl{display:block !important}</style></noscript>
+  <p class="ow-foot">When you send your email we keep it in our list for new releases, and you can ask us to delete it any time. <a href="/adawatik/en/privacy.html">Privacy policy</a></p>
+</section>
+<style>
+.ow-block{max-width:900px;margin:24px auto;padding:0 16px;color:inherit}
+.ow-h{font-size:1.45rem;margin:0 0 6px}
+.ow-p{margin:0 0 8px}
+.ow-note{font-size:.9rem;color:#4b5563;background:#fff;border:1px dashed #cfd6da;border-radius:8px;padding:10px;margin:0 0 16px}
+.ow-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 18px}
+@media(min-width:700px){.ow-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:980px){.ow-grid{grid-template-columns:repeat(5,1fr)}}
+.ow-ch{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e2ddd0;border-radius:10px;padding:12px;text-decoration:none}
+.ow-ch span{font-size:.95rem;line-height:1.4;color:#1a1a1a}
+.ow-ch b{background:#0f766e;color:#fff;border-radius:8px;padding:8px;text-align:center;font-size:.9rem}
+.ow-form,.ow-form *{box-sizing:border-box}
+.ow-form{background:#0f766e;color:#fff;border-radius:10px;padding:18px}
+.ow-form label{font-size:.9rem}
+.ow-form input[type=email]{width:100%;padding:12px;border-radius:8px;border:0;font-size:1rem;margin:8px 0 12px}
+.ow-form button{background:#fff;color:#0f766e;border:0;border-radius:8px;padding:12px 22px;font-weight:700;cursor:pointer}
+.ow-dl{display:none;margin-top:12px}
+.ow-dl a{color:#fff}
+.ow-foot{font-size:.85rem;color:#4b5563;margin-top:10px}
+.ow-foot a{color:#0f766e}
+</style>
+<script>
+(function(){
+  function init(){
+    var KEY='ow-unlocked:adawatik';
+    var tool=document.getElementById('ow-tool');
+    var dl=document.getElementById('ow-dl');
+    function unlock(persist){
+      if(tool){tool.hidden=false;}
+      if(dl){dl.style.display='block';}
+      if(persist){try{localStorage.setItem(KEY,'1');}catch(e){}}
+    }
+    var already=false;
+    try{already=localStorage.getItem(KEY)==='1';}catch(e){}
+    if(already){unlock(false);}
+    var form=document.querySelector('.ow-form');
+    if(form){form.addEventListener('submit',function(e){
+      var em=document.getElementById('ow-em').value.trim();
+      if(!em||em.indexOf('@')<1){e.preventDefault();return;}
+      unlock(true);
+      var b=form.querySelector('button'); if(b){b.textContent='Unlocked all the tools';}
+    });}
+    var j=document.getElementById('ow-jump');
+    if(j){j.addEventListener('click',function(e){e.preventDefault();if(tool){tool.scrollIntoView({behavior:'smooth'});}});}
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+<!-- ===== end of the gate ===== -->
+
+<div id="ow-tool" hidden>
   <div class="tools-grid">
     <a class="tool-card" href="/adawatik/en/age.html">
       <h2>Age calculator</h2>
@@ -102,6 +180,7 @@
       <span class="go">Convert currency ←</span>
     </a>
   </div>
+</div><!-- /ow-tool -->
 
   <h2>Why أدواتك is different</h2>
   <p>Every tool on the site is built on a written formula, and its source is named at the end of its page. No number appears without you knowing where it came from. Where the formula has a reference body (the World Health Organization, the tax authority, Dar al-Ifta) the link is there, and where it is pure arithmetic the formula itself is written out step by step.</p>
