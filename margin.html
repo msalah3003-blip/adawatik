@@ -254,63 +254,6 @@ document.getElementById('go').addEventListener('click',function(){
   var markup=(s-c)/c*100, margin=(s-c)/s*100;
   A.showResult(OUT,'الزيادة على التكلفة: <b>'+A.n(markup,2)+'%</b><br>هامش الربح: <b>'+A.n(margin,2)+'%</b><br>الفرق بينهم: <b>'+A.n(markup-margin,2)+' نقطة مئوية</b>');
 });
-(function(){
-  var A = window.Adawatik;
-  var birth = document.getElementById('birth');
-  var out = document.getElementById('out');
-  var go = document.getElementById('go');
-  document.getElementById('todayBtn').addEventListener('click', function(){
-    var t = A.today();
-    birth.value = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
-  });
-  function ymd(b, t){
-    var y = t.getFullYear() - b.getFullYear();
-    var m = t.getMonth() - b.getMonth();
-    var d = t.getDate() - b.getDate();
-    if (d < 0){ m--; d += new Date(t.getFullYear(), t.getMonth(), 0).getDate(); }
-    if (m < 0){ m += 12; y--; }
-    return {y:y, m:m, d:d};
-  }
-  go.addEventListener('click', function(){
-    var b = A.parseDateInput(birth.value);
-    var t = A.today();
-    if (!b){ A.showError(out, 'اكتب تاريخ ميلاد صحيح الأول.'); return; }
-    if (b > t){ A.showError(out, 'تاريخ الميلاد لازم يكون قبل النهاردة.'); return; }
-    if (b.getFullYear() < 1900){ A.showError(out, 'التاريخ أقدم من 1900، راجع السنة.'); return; }
-    var r = ymd(b, t);
-    var totalDays = A.daysBetween(b, t);
-    var nb = new Date(t.getFullYear(), b.getMonth(), b.getDate());
-    if (nb <= t) nb = new Date(t.getFullYear()+1, b.getMonth(), b.getDate());
-    var toBirthday = A.daysBetween(t, nb);
-    var hij = A.hijriAr(b);
-    // العمر بالهجري: فروق السنوات على تقويم أم القرى (نفس المصدر اللي بيطلع منه التاريخ الهجري)
-    function hijriParts(d){
-      try{
-        var f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {year:'numeric', month:'numeric', day:'numeric', timeZone:'UTC'});
-        var parts = f.formatToParts(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())));
-        var o = {};
-        parts.forEach(function(p){ o[p.type] = p.value; });
-        return {y: parseInt(o.year,10), m: parseInt(o.month,10), d: parseInt(o.day,10)};
-      }catch(e){ return null; }
-    }
-    var hb = hijriParts(b), ht = hijriParts(t), hijriAge = null;
-    if (hb && ht && !isNaN(hb.y) && !isNaN(ht.y)){
-      hijriAge = ht.y - hb.y;
-      if (ht.m < hb.m || (ht.m === hb.m && ht.d < hb.d)) hijriAge--;
-    }
-    var days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-    A.showResult(out,
-      '<div class="big">' + r.y + ' سنة، ' + r.m + ' شهر، ' + r.d + ' يوم</div>' +
-      '<ul>' +
-      '<li>إجمالي الأيام: <strong>' + A.n(totalDays) + '</strong> يوم (حوالي ' + A.n(Math.floor(totalDays/7)) + ' أسبوع)</li>' +
-      '<li>عيد ميلادك الجاي: <strong>' + A.dateAr(nb) + '</strong> بعد ' + A.n(toBirthday) + ' يوم</li>' +
-      '<li>اتولدت يوم <strong>' + days[b.getDay()] + '</strong></li>' +
-      (hij ? '<li>تاريخ ميلادك بالهجري: <strong>' + hij + '</strong></li>' : '') +
-      (hijriAge !== null && hijriAge >= 0 ? '<li>عمرك بالهجري: <strong>' + A.n(hijriAge) + ' سنة هجرية</strong> (تقويم أم القرى، فرق السنوات كامل)</li>' : '') +
-      '<li>عمرك بالساعات تقريبًا: ' + A.n(totalDays*24) + ' ساعة</li>' +
-      '</ul>');
-  });
-})();
 </script>
 <div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
 <div style="font-weight:700;font-size:17px">عالم واحد</div>
