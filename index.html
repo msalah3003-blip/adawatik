@@ -100,26 +100,29 @@
 </style>
 <script>
 (function(){
-  var KEY='ow-unlocked';
-  var tool=document.getElementById('ow-tool');
-  var dl=document.getElementById('ow-dl');
-  function unlock(persist){
-    if(tool){tool.hidden=false;}
-    if(dl){dl.style.display='block';}
-    if(persist){try{localStorage.setItem(KEY,'1');}catch(e){}}
+  function init(){
+    var KEY='ow-unlocked';
+    var tool=document.getElementById('ow-tool');
+    var dl=document.getElementById('ow-dl');
+    function unlock(persist){
+      if(tool){tool.hidden=false;}
+      if(dl){dl.style.display='block';}
+      if(persist){try{localStorage.setItem(KEY,'1');}catch(e){}}
+    }
+    var already=false;
+    try{already=localStorage.getItem(KEY)==='1';}catch(e){}
+    if(already){unlock(false);}
+    var form=document.querySelector('.ow-form');
+    if(form){form.addEventListener('submit',function(e){
+      var em=document.getElementById('ow-em').value.trim();
+      if(!em||em.indexOf('@')<1){e.preventDefault();return;}
+      unlock(true);
+      var b=form.querySelector('button'); if(b){b.textContent='الأدوات مفتوحة تحت';}
+    });}
+    var j=document.getElementById('ow-jump');
+    if(j){j.addEventListener('click',function(e){e.preventDefault();if(tool){tool.scrollIntoView({behavior:'smooth'});}});}
   }
-  var already=false;
-  try{already=localStorage.getItem(KEY)==='1';}catch(e){}
-  if(already){unlock(false);}
-  var form=document.querySelector('.ow-form');
-  if(form){form.addEventListener('submit',function(e){
-    var em=document.getElementById('ow-em').value.trim();
-    if(!em||em.indexOf('@')<1){e.preventDefault();return;}
-    unlock(true);
-    var b=form.querySelector('button'); if(b){b.textContent='الأدوات مفتوحة تحت';}
-  });}
-  var j=document.getElementById('ow-jump');
-  if(j){j.addEventListener('click',function(e){e.preventDefault();if(tool){tool.scrollIntoView({behavior:'smooth'});}});}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
 </script>
 <!-- ===== نهاية بوابة الأداة ===== -->
