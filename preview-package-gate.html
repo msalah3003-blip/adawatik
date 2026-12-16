@@ -1,0 +1,182 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة: فتح الباقة كاملة</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+body{margin:0;background:#f2f5f4;font-family:"Cairo",system-ui,sans-serif;color:#12140f;line-height:1.8}
+main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+.owp{background:#fff;border:1px solid #dbe4e8;border-radius:14px;padding:20px}
+.owp h2{margin:0 0 6px;font-size:1.5rem}
+.owp-lead{margin:0 0 18px;color:#4b5563}
+.owp-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.owp-step{border:1px solid #e2e8ea;border-radius:12px;padding:14px}
+.owp-step.on{border-color:#0f766e;box-shadow:0 0 0 2px rgba(15,118,110,.08)}
+.owp-head{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 8px}
+.owp-n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#0f766e;color:#fff;align-items:center;justify-content:center;font-size:.9rem}
+.owp-step.locked .owp-n{background:#c9d3d6}
+.owp-count{font-size:1.05rem;font-weight:700;color:#0f766e;margin:0 0 4px}
+.owp-now{margin:0 0 10px;color:#1a1a1a}
+.owp-actions{display:flex;gap:8px;flex-wrap:wrap}
+.owp-actions button{font-family:inherit;font-size:.95rem;font-weight:700;background:#0f766e;color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer}
+.owp-actions button.ghost{background:#fff;color:#0f766e;border:1px solid #0f766e}
+.owp-note{font-size:.86rem;color:#5b6472;margin:10px 0 0;min-height:1.4em}
+.owp-ch{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(min-width:700px){.owp-ch{grid-template-columns:repeat(3,1fr)}}
+.owp-ch li{display:flex;align-items:center;gap:6px;font-size:.9rem;color:#4b5563}
+.owp-ch li.done{color:#0f766e;font-weight:700}
+.owp-ch li.now{color:#12140f;font-weight:700}
+.owp-tick{width:16px;height:16px;border-radius:4px;border:1px solid #c9d3d6;display:inline-block;flex:0 0 auto}
+.owp-ch li.done .owp-tick{background:#0f766e;border-color:#0f766e}
+.owp-form{background:#0f766e;color:#fff;border-radius:12px;padding:16px;margin-top:4px}
+.owp-form label{font-size:.9rem}
+.owp-form input[type=email]{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:0;font-size:1rem;margin:8px 0 12px}
+.owp-form button{background:#fff;color:#0f766e;border:0;border-radius:9px;padding:12px 22px;font-weight:700;font-family:inherit;cursor:pointer}
+.owp-gifts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:700px){.owp-gifts{grid-template-columns:repeat(2,1fr)}}
+.owp-gifts a{display:flex;justify-content:space-between;gap:10px;background:#f2f5f4;border:1px solid #dbe4e8;border-radius:9px;padding:11px 13px;text-decoration:none;color:#0f2e2a;font-size:.95rem}
+.owp-gifts a:hover{border-color:#0f766e}
+.owp-dl{color:#0f766e;font-weight:700}
+.owp-honest{font-size:.86rem;color:#5b6472;background:#fbfaf4;border:1px dashed #d8d2bd;border-radius:9px;padding:10px;margin:14px 0 0}
+.owp-tool{margin-top:14px;border:1px dashed #0f766e;border-radius:10px;padding:14px;background:#f6fbfa}
+</style>
+</head>
+<body>
+<main>
+<section class="owp" id="owp">
+  <h2>افتح الباقة كاملة</h2>
+  <p class="owp-lead">الأدوات + أربع ملفات PDF في فتح واحد. الخطوات تحت بتتحرك لوحدها.</p>
+  <ol class="owp-steps">
+
+    <li class="owp-step" id="step1">
+      <p class="owp-head"><span class="owp-n">1</span> اشترك في القنوات</p>
+      <p class="owp-count"><span id="run-count">0</span> من <span id="run-total">10</span></p>
+      <p class="owp-now" id="run-now">التالي: <b>—</b></p>
+      <div class="owp-actions">
+        <button id="run-start">ابدأ الاشتراك</button>
+        <button id="run-next" hidden>التالي</button>
+        <button id="run-stop" class="ghost" hidden>وقف</button>
+        <button id="run-resume" class="ghost" hidden>استكمال من حيث وقفت</button>
+      </div>
+      <p class="owp-note" id="run-msg"></p>
+      <ul class="owp-ch" id="run-list"></ul>
+    </li>
+
+    <li class="owp-step" id="step2">
+      <p class="owp-head"><span class="owp-n">2</span> إيميلك</p>
+      <form class="owp-form" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLScuRlRgd3J7nok-FKSZJAsQBssUAsf9k_1xCxFAI0icyPMvrQ/formResponse" method="post" target="owp-sink">
+        <label for="owp-em">الإيميل</label>
+        <input id="owp-em" name="entry.18587556" type="email" required placeholder="name@example.com" autocomplete="email">
+        <button type="submit">افتح الباقة</button>
+      </form>
+    </li>
+
+    <li class="owp-step locked" id="step3">
+      <p class="owp-head"><span class="owp-n">3</span> الباقة اتفتحت</p>
+      <div id="owp-package" hidden>
+        <ul class="owp-gifts">
+          <li><a href="/adawatik/assets/adawatik-magnet.pdf" download>دليل الأدوات — 42 صفحة <span class="owp-dl">PDF</span></a></li>
+          <li><a href="/book/book-gift.pdf" download>الكتاب: سكان مصر بالأرقام — 404 صفحة <span class="owp-dl">PDF</span></a></li>
+          <li><a href="/namazij/assets/namazij-magnet.pdf" download>نماذج ووثائق — 23 صفحة <span class="owp-dl">PDF</span></a></li>
+          <li><a href="/ashum/assets/qabl-awal-sahm.pdf" download>قبل أول سهم — 57 صفحة <span class="owp-dl">PDF</span></a></li>
+        </ul>
+        <div class="owp-tool" id="owp-tool"><b>هنا بتظهر الأداة.</b> في الصفحات الحقيقية الأداة أو شبكة الأدوات بتظهر في المكان ده.</div>
+      </div>
+      <p class="owp-note" id="owp-locked">مقفولة لحد ما تحط إيميلك.</p>
+    </li>
+
+  </ol>
+  <p class="owp-honest">بالأمانة: يوتيوب مش بيقولنا مين اشترك، فإحنا مش بنتحقق من الاشتراك. الفتح بيعتمد على الإيميل، والاشتراك خطوة بنطلبها منك مش شرط بنفحصه.</p>
+  <iframe name="owp-sink" style="display:none" title="sink"></iframe>
+  <noscript><style>#owp-package{display:block !important}#owp-locked{display:none !important}</style></noscript>
+</section>
+</main>
+<script>
+(function(){
+  var CH=[{n:"عالم القلوب الصغيرة",id:"UC2NlKF0lTfjAIiQt0AsDnPQ"},{n:"علوم بسيطة",id:"UCGavIILx-JwoBVChQlQ4MtA"},{n:"حكايات النجوم",id:"UCXpSGa-aMtJcBcqUthHWm2w"},{n:"عالم الحيوان بالعربي",id:"UCU4RDytMW1I-sW8hX7B9zNg"},{n:"هندسة وعمارة",id:"UCUljN7NrnkK9OjHUHhxjj5Q"},{n:"شروحات ببساطة",id:"UC-IX8wHjWiMW32Fi5Qklj7Q"},{n:"تاريخ وحضارات",id:"UCcz4HpFQbDJs8GY3yHzL-xw"},{n:"إنجليزي بالعربي",id:"UCR31my52W1u6EO8yaQu4o6g"},{n:"غموض وألغاز",id:"UCu8KZUiwuY6AJrmKolysF7w"},{n:"مستقبل العالم",id:"UC9tRFSF5RYQRNxKRxhn0xTQ"}];
+  var RUN_KEY='ow-run:adawatik', OPEN_KEY='ow-unlocked:adawatik';
+  var pending=null, stopped=false;
+  function el(id){return document.getElementById(id);}
+  function loadRun(){ try{return JSON.parse(localStorage.getItem(RUN_KEY)||'{}')||{};}catch(e){return {};} }
+  function saveRun(o){ try{localStorage.setItem(RUN_KEY, JSON.stringify(o));}catch(e){} }
+  var st=loadRun(); if(!st.done) st.done=[]; if(typeof st.i!=='number') st.i=0;
+
+  function nextIdx(){ for(var i=0;i<CH.length;i++){ if(st.done.indexOf(i)===-1) return i; } return -1; }
+
+  function render(){
+    var list=el('run-list'); if(!list) return;
+    var nx=nextIdx();
+    list.innerHTML='';
+    CH.forEach(function(c,idx){
+      var li=document.createElement('li');
+      var done=st.done.indexOf(idx)>-1;
+      if(done) li.className='done'; else if(idx===nx) li.className='now';
+      var tick=document.createElement('span'); tick.className='owp-tick';
+      var nm=document.createElement('span'); nm.textContent=c.n;
+      li.appendChild(tick); li.appendChild(nm);
+      list.appendChild(li);
+    });
+    el('run-count').textContent=st.done.length;
+    el('run-total').textContent=CH.length;
+    el('run-now').innerHTML = nx===-1 ? '<b>خلصت القنوات العشرة.</b>' : 'التالي: <b>'+CH[nx].n+'</b>';
+    var all=st.done.length===CH.length;
+    el('run-start').hidden = all || st.done.length>0 || stopped;
+    el('run-next').hidden  = all || st.done.length===0 || stopped;
+    el('run-stop').hidden  = all || st.done.length===0 || stopped;
+    el('run-resume').hidden= !(stopped && !all);
+    if(stopped && !all) el('run-msg').textContent='وقفت. تقدر تكمل من نفس المكان.';
+  }
+
+  function openChannel(idx){
+    if(idx<0) return;
+    var url='https://www.youtube.com/channel/'+CH[idx].id+'?sub_confirmation=1';
+    var w=null;
+    try{ w=window.open(url,'ow-sub'); }catch(e){ w=null; }
+    if(!w){
+      el('run-msg').textContent='المتصفح قفل النافذة الجديدة، فبنفتح القناة في نفس التاب. ارجع للصفحة بعد ما تشترك وهنكمّل.';
+      pending=idx; st.pending=idx; saveRun(st);
+      window.location.href=url;
+      return;
+    }
+    pending=idx; st.pending=idx; saveRun(st);
+    el('run-msg').textContent='اشترك في القناة اللي فتحت في التاب التاني، وبعد ما ترجع هنا العداد هيزيد لوحده.';
+  }
+
+  function markReturn(){
+    if(pending===null) return;
+    var idx=pending; pending=null;
+    if(st.done.indexOf(idx)===-1) st.done.push(idx);
+    st.pending=null; saveRun(st); stopped=false; render();
+  }
+  window.addEventListener('focus',markReturn);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) markReturn(); });
+  if(st.pending!==undefined && st.pending!==null){ pending=st.pending; }
+
+  el('run-start').addEventListener('click',function(){ stopped=false; openChannel(nextIdx()); });
+  el('run-next').addEventListener('click',function(){ stopped=false; openChannel(nextIdx()); });
+  el('run-stop').addEventListener('click',function(){ stopped=true; pending=null; st.pending=null; saveRun(st); render(); });
+  el('run-resume').addEventListener('click',function(){ stopped=false; render(); openChannel(nextIdx()); });
+
+  function unlock(persist){
+    el('owp-package').hidden=false;
+    el('owp-locked').hidden=true;
+    el('step3').classList.remove('locked');
+    el('step3').classList.add('on');
+    if(persist){ try{localStorage.setItem(OPEN_KEY,'1');}catch(e){} }
+  }
+  var form=document.querySelector('.owp-form');
+  if(form){ form.addEventListener('submit',function(e){
+    var em=el('owp-em').value.trim();
+    if(!em||em.indexOf('@')<1){ e.preventDefault(); return; }
+    unlock(true);
+    var b=form.querySelector('button'); if(b) b.textContent='الباقة مفتوحة تحت';
+  }); }
+  var open=false; try{ open=localStorage.getItem(OPEN_KEY)==='1'; }catch(e){}
+  if(open) unlock(false);
+  render();
+})();
+</script>
+</body>
+</html>
