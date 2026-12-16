@@ -31,7 +31,7 @@ def skeleton():
     A2 = s.index('<script src="/adawatik/app.js')
     return {
         'pre': s[:B],
-        'body_nav': s[D:G],
+        'body_nav': s[D:s.index('<main><div class="wrap">')],
         'gate': s[G:H],
         'footer': s[K:A2],
     }
