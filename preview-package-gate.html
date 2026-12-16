@@ -30,10 +30,6 @@ main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
 .owp-ch li.now{color:#12140f;font-weight:700}
 .owp-tick{width:16px;height:16px;border-radius:4px;border:1px solid #c9d3d6;display:inline-block;flex:0 0 auto}
 .owp-ch li.done .owp-tick{background:#0f766e;border-color:#0f766e}
-.owp-form{background:#0f766e;color:#fff;border-radius:12px;padding:16px;margin-top:4px}
-.owp-form label{font-size:.9rem}
-.owp-form input[type=email]{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:0;font-size:1rem;margin:8px 0 12px}
-.owp-form button{background:#fff;color:#0f766e;border:0;border-radius:9px;padding:12px 22px;font-weight:700;font-family:inherit;cursor:pointer}
 .owp-gifts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:700px){.owp-gifts{grid-template-columns:repeat(2,1fr)}}
 .owp-gifts a{display:flex;justify-content:space-between;gap:10px;background:#f2f5f4;border:1px solid #dbe4e8;border-radius:9px;padding:11px 13px;text-decoration:none;color:#0f2e2a;font-size:.95rem}
@@ -48,15 +44,15 @@ main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
 <main>
 <section class="owp" id="owp">
   <h2>افتح الباقة كاملة</h2>
-  <p class="owp-lead">الأدوات + أربع ملفات PDF في فتح واحد. الخطوات تحت بتتحرك لوحدها.</p>
+  <p class="owp-lead">زرار واحد. تمشي على القنوات واحدة ورا التانية، والباقة بتفتح في الآخر: الأدوات + أربع ملفات PDF.</p>
   <ol class="owp-steps">
 
-    <li class="owp-step" id="step1">
+    <li class="owp-step on" id="step1">
       <p class="owp-head"><span class="owp-n">1</span> اشترك في القنوات</p>
       <p class="owp-count"><span id="run-count">0</span> من <span id="run-total">10</span></p>
       <p class="owp-now" id="run-now">التالي: <b>—</b></p>
       <div class="owp-actions">
-        <button id="run-start">ابدأ الاشتراك</button>
+        <button id="run-start">افتح الباقة كاملة</button>
         <button id="run-next" hidden>التالي</button>
         <button id="run-stop" class="ghost" hidden>وقف</button>
         <button id="run-resume" class="ghost" hidden>استكمال من حيث وقفت</button>
@@ -65,17 +61,8 @@ main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
       <ul class="owp-ch" id="run-list"></ul>
     </li>
 
-    <li class="owp-step" id="step2">
-      <p class="owp-head"><span class="owp-n">2</span> إيميلك</p>
-      <form class="owp-form" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLScuRlRgd3J7nok-FKSZJAsQBssUAsf9k_1xCxFAI0icyPMvrQ/formResponse" method="post" target="owp-sink">
-        <label for="owp-em">الإيميل</label>
-        <input id="owp-em" name="entry.18587556" type="email" required placeholder="name@example.com" autocomplete="email">
-        <button type="submit">افتح الباقة</button>
-      </form>
-    </li>
-
-    <li class="owp-step locked" id="step3">
-      <p class="owp-head"><span class="owp-n">3</span> الباقة اتفتحت</p>
+    <li class="owp-step locked" id="step2">
+      <p class="owp-head"><span class="owp-n">2</span> الباقة اتفتحت</p>
       <div id="owp-package" hidden>
         <ul class="owp-gifts">
           <li><a href="/adawatik/assets/adawatik-magnet.pdf" download>دليل الأدوات — 42 صفحة <span class="owp-dl">PDF</span></a></li>
@@ -85,12 +72,11 @@ main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
         </ul>
         <div class="owp-tool" id="owp-tool"><b>هنا بتظهر الأداة.</b> في الصفحات الحقيقية الأداة أو شبكة الأدوات بتظهر في المكان ده.</div>
       </div>
-      <p class="owp-note" id="owp-locked">مقفولة لحد ما تحط إيميلك.</p>
+      <p class="owp-note" id="owp-locked">بتفتح لوحدها لما تخلص القنوات.</p>
     </li>
 
   </ol>
-  <p class="owp-honest">بالأمانة: يوتيوب مش بيقولنا مين اشترك، فإحنا مش بنتحقق من الاشتراك. الفتح بيعتمد على الإيميل، والاشتراك خطوة بنطلبها منك مش شرط بنفحصه.</p>
-  <iframe name="owp-sink" style="display:none" title="sink"></iframe>
+  <p class="owp-honest">بالأمانة: يوتيوب مش بيقولنا مين اشترك، فإحنا مش بنتحقق من الاشتراك. الفتح على أمانتك، وعشان كده مش بنطلب منك أي حاجة تانية — لا إيميل ولا تسجيل.</p>
   <noscript><style>#owp-package{display:block !important}#owp-locked{display:none !important}</style></noscript>
 </section>
 </main>
@@ -102,9 +88,17 @@ main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
   function el(id){return document.getElementById(id);}
   function loadRun(){ try{return JSON.parse(localStorage.getItem(RUN_KEY)||'{}')||{};}catch(e){return {};} }
   function saveRun(o){ try{localStorage.setItem(RUN_KEY, JSON.stringify(o));}catch(e){} }
-  var st=loadRun(); if(!st.done) st.done=[]; if(typeof st.i!=='number') st.i=0;
+  var st=loadRun(); if(!st.done) st.done=[];
 
   function nextIdx(){ for(var i=0;i<CH.length;i++){ if(st.done.indexOf(i)===-1) return i; } return -1; }
+
+  function unlock(persist){
+    el('owp-package').hidden=false;
+    el('owp-locked').hidden=true;
+    el('step2').classList.remove('locked');
+    el('step2').classList.add('on');
+    if(persist){ try{localStorage.setItem(OPEN_KEY,'1');}catch(e){} }
+  }
 
   function render(){
     var list=el('run-list'); if(!list) return;
@@ -127,7 +121,7 @@ main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
     el('run-next').hidden  = all || st.done.length===0 || stopped;
     el('run-stop').hidden  = all || st.done.length===0 || stopped;
     el('run-resume').hidden= !(stopped && !all);
-    if(stopped && !all) el('run-msg').textContent='وقفت. تقدر تكمل من نفس المكان.';
+    if(all) unlock(true);
   }
 
   function openChannel(idx){
@@ -160,20 +154,6 @@ main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
   el('run-stop').addEventListener('click',function(){ stopped=true; pending=null; st.pending=null; saveRun(st); render(); });
   el('run-resume').addEventListener('click',function(){ stopped=false; render(); openChannel(nextIdx()); });
 
-  function unlock(persist){
-    el('owp-package').hidden=false;
-    el('owp-locked').hidden=true;
-    el('step3').classList.remove('locked');
-    el('step3').classList.add('on');
-    if(persist){ try{localStorage.setItem(OPEN_KEY,'1');}catch(e){} }
-  }
-  var form=document.querySelector('.owp-form');
-  if(form){ form.addEventListener('submit',function(e){
-    var em=el('owp-em').value.trim();
-    if(!em||em.indexOf('@')<1){ e.preventDefault(); return; }
-    unlock(true);
-    var b=form.querySelector('button'); if(b) b.textContent='الباقة مفتوحة تحت';
-  }); }
   var open=false; try{ open=localStorage.getItem(OPEN_KEY)==='1'; }catch(e){}
   if(open) unlock(false);
   render();
