@@ -106,10 +106,14 @@ document.getElementById('go').addEventListener('click',function(){{
 
 
 def build(sp, sk):
-    fields_html = '\n'.join(
-        f'      <div class="field"><label for="{f[0]}">{f[1]}</label>'
-        f'<input type="number" id="{f[0]}" inputmode="decimal" step="any" placeholder="{f[2]}"></div>'
-        for f in sp['fields'])
+    def one(f):
+        if len(f) > 3 and isinstance(f[3], dict) and f[3].get('options'):
+            opts = ''.join(f'<option value="{v}">{t}</option>' for v, t in f[3]['options'])
+            return (f'      <div class="field"><label for="{f[0]}">{f[1]}</label>'
+                    f'<select id="{f[0]}">{opts}</select></div>')
+        return (f'      <div class="field"><label for="{f[0]}">{f[1]}</label>'
+                f'<input type="number" id="{f[0]}" inputmode="decimal" step="any" placeholder="{f[2]}"></div>')
+    fields_html = '\n'.join(one(f) for f in sp['fields'])
     js = "function compute(v){\n" + sp['compute'] + "\n}\n"
     html = page(sp, sk, fields_html, js)
     open(os.path.join(HERE, sp['slug'] + '.html'), 'w', encoding='utf-8').write(html)
