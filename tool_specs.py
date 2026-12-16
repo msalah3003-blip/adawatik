@@ -87,6 +87,7 @@ SPECS['goal-monthly'] = dict(
   var n=Math.round(t*12), i=r/100/12, pmt;
   if(Math.abs(i)<1e-12){ pmt=g/n; }
   else { pmt=g*i/(Math.pow(1+i,n)-1); }
+  pmt=Math.round(pmt*100)/100;
   var paid=pmt*n, growth=g-paid;
   return {html:'الدفعة الشهرية: <b>'+nf(pmt,2)+'</b><br>عدد الدفعات: '+nf(n,0)+'<br>اللي هتدفعه من جيبك: '+nf(paid,2)+'<br>اللي الفايدة هتضيفه: '+nf(growth,2)};""",
     sections=sec(
@@ -324,14 +325,14 @@ SPECS['bmr'] = dict(
   if(w<=0||h<=0||a<=0) return {error:'الوزن والطول والسن لازم يكونوا أكبر من صفر.'};
   if(h<100||h>230) return {error:'الطول لازم يكون بالسنتيمتر (مثال 175).'};
   if(a>110) return {error:'راجع السن.'};
-  var bmr=10*w+6.25*h-5*a+(s===1?5:-161);
-  return {html:'سعرات الراحة: <b>'+nf(bmr,0)+'</b> كالوري في اليوم<br>يعني '+nf(bmr/24,1)+' كالوري في الساعة<br>على مدى أسبوع: '+nf(bmr*7,0)+' كالوري<br><span style="font-size:.9em;color:#4b5563">ده الرقم قبل أي حركة أو رياضة.</span>'};""",
+  var raw=10*w+6.25*h-5*a+(s===1?5:-161), bmr=Math.round(raw);
+  return {html:'سعرات الراحة: <b>'+nf(bmr,0)+'</b> كالوري في اليوم<br>في الساعة: '+nf(bmr/24,1)+' ('+nf(bmr,0)+' ÷ 24)<br>في الأسبوع: '+nf(bmr*7,0)+' ('+nf(bmr,0)+' × 7)<br><span style="font-size:.9em;color:#4b5563">الرقم ده لراحة تامة: قبل أي حركة أو رياضة. لو بتحرك، شوف حاسبة سعرات اليوم حسب نشاطك.</span>'};""",
     sections=sec(
         'للرجال: 10 × الوزن + 6.25 × الطول − 5 × السن + 5. للستات: نفس الحسبة − 161.',
         'راجل 80 كجم و175 سم و34 سنة: 800 + 1093.75 − 170 + 5 = 1728.75، وبتظهر <b>1,729</b> كالوري في اليوم بعد التقريب.',
         'المعادلة تقدير، ومبنية على متوسطات مجموعة كبيرة من الناس، فبتغلط في الفرد بحوالي 10%. الدهون والعضل مش في المعادلة، فشخصين بنفس الوزن والطول ممكن يختلفوا.',
         '<p>المعادلة منشورة في Mifflin MD, St Jeor ST, et al., «A new predictive equation for resting energy expenditure in healthy individuals», American Journal of Clinical Nutrition, 1990. الحساب في متصفحك.</p>'),
-    test={'in': {'w': 80, 'h': 175, 'age': 34, 'sex': 1}, 'expect': '1,729'})
+    test={'in': {'w': 80, 'h': 175, 'age': 34, 'sex': 1}, 'expect': '12,103'})
 
 SPECS['tdee'] = dict(
     slug='tdee', title='حاسبة سعرات اليوم حسب نشاطك — أدواتك · عالم واحد',

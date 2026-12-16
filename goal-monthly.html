@@ -252,6 +252,7 @@ function compute(v){
   var n=Math.round(t*12), i=r/100/12, pmt;
   if(Math.abs(i)<1e-12){ pmt=g/n; }
   else { pmt=g*i/(Math.pow(1+i,n)-1); }
+  pmt=Math.round(pmt*100)/100;
   var paid=pmt*n, growth=g-paid;
   return {html:'الدفعة الشهرية: <b>'+nf(pmt,2)+'</b><br>عدد الدفعات: '+nf(n,0)+'<br>اللي هتدفعه من جيبك: '+nf(paid,2)+'<br>اللي الفايدة هتضيفه: '+nf(growth,2)};
 }

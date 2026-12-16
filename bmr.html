@@ -251,8 +251,8 @@ function compute(v){
   if(w<=0||h<=0||a<=0) return {error:'الوزن والطول والسن لازم يكونوا أكبر من صفر.'};
   if(h<100||h>230) return {error:'الطول لازم يكون بالسنتيمتر (مثال 175).'};
   if(a>110) return {error:'راجع السن.'};
-  var bmr=10*w+6.25*h-5*a+(s===1?5:-161);
-  return {html:'سعرات الراحة: <b>'+nf(bmr,0)+'</b> كالوري في اليوم<br>يعني '+nf(bmr/24,1)+' كالوري في الساعة<br>على مدى أسبوع: '+nf(bmr*7,0)+' كالوري<br><span style="font-size:.9em;color:#4b5563">ده الرقم قبل أي حركة أو رياضة.</span>'};
+  var raw=10*w+6.25*h-5*a+(s===1?5:-161), bmr=Math.round(raw);
+  return {html:'سعرات الراحة: <b>'+nf(bmr,0)+'</b> كالوري في اليوم<br>في الساعة: '+nf(bmr/24,1)+' ('+nf(bmr,0)+' ÷ 24)<br>في الأسبوع: '+nf(bmr*7,0)+' ('+nf(bmr,0)+' × 7)<br><span style="font-size:.9em;color:#4b5563">الرقم ده لراحة تامة: قبل أي حركة أو رياضة. لو بتحرك، شوف حاسبة سعرات اليوم حسب نشاطك.</span>'};
 }
 
 document.getElementById('go').addEventListener('click',function(){
