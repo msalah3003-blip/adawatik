@@ -60,7 +60,6 @@ def page(sp, sk, fields_html, js):
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False)}
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801" crossorigin="anonymous"></script>
 <link rel="canonical" href="{base}{slug}.html">
 <link rel="alternate" hreflang="ar" href="{base}{slug}.html">
 <link rel="alternate" hreflang="x-default" href="{base}{slug}.html">
