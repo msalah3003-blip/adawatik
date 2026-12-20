@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ضغط الصور من غير رفع · أدواتك</title>
+<meta name="description" content="اضغط صورة JPG أو PNG أو WebP في متصفحك وحدد الجودة، وشوف الحجم قبل وبعد وتنزّل النسخة الأخف.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/file-tools/compress.html">
+<meta property="og:title" content="ضغط الصور من غير رفع">
+<meta property="og:description" content="اضغط صورة JPG أو PNG أو WebP في متصفحك وحدد الجودة، وشوف الحجم قبل وبعد وتنزّل النسخة الأخف.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="https://msalah3003-blip.github.io/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/file-tools/ft.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ضغط الصور", "url": "https://msalah3003-blip.github.io/adawatik/file-tools/compress.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "اضغط صورة JPG أو PNG أو WebP في متصفحك وحدد الجودة، وشوف الحجم قبل وبعد وتنزّل النسخة الأخف.", "isPartOf": {"@type": "WebSite", "name": "أدواتك", "url": "https://msalah3003-blip.github.io/adawatik/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "أدواتك", "item": "https://msalah3003-blip.github.io/adawatik/"}, {"@type": "ListItem", "position": 2, "name": "أدوات الملفات", "item": "https://msalah3003-blip.github.io/adawatik/file-tools/"}, {"@type": "ListItem", "position": 3, "name": "ضغط الصور", "item": "https://msalah3003-blip.github.io/adawatik/file-tools/compress.html"}]}</script>
+</head>
+<body>
+<header class="ft-top"><div class="ft-wrap">
+  <a class="ft-brand" href="/adawatik/file-tools/">أدوات<span>ك</span> · الملفات</a>
+  <nav class="ft-nav">
+    <a href="/adawatik/file-tools/">كل الأدوات</a>
+    <a href="/adawatik/">حاسبات أدواتك</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+  </nav>
+</div></header>
+<div class="ft-chanbar"><div class="ft-wrap"><a href="https://msalah3003-blip.github.io/">عالم واحد — قنواتنا ومواقعنا</a><span>·</span><a href="https://www.youtube.com/@UlumBasitaScience">علوم بسيطة على يوتيوب</a></div></div>
+<main class="ft-main"><div class="ft-wrap narrow">
+<p class="ft-crumbs"><a href="/adawatik/file-tools/">أدوات الملفات</a> / ضغط الصور</p>
+<div class="ft-hero"><h1>ضغط الصور</h1><p>اختار صورة، حدد الجودة، ونزّل نسخة أخف. الصورة مش بتطلع من جهازك.</p></div>
+<div class="ft-panel"><div class="ft-fields">
+  <div><label class="ft-lbl" for="f">الصورة</label><input type="file" id="f" accept="image/*"></div>
+</div>
+<div class="ft-preview" id="pv"></div>
+  <div class="ft-fields two" style="margin-top:14px">
+    <div><label class="ft-lbl" for="q">الجودة: <span id="qv">0.8</span></label><input type="range" id="q" min="0.3" max="0.95" step="0.05" value="0.8"></div>
+    <div><label class="ft-lbl" for="maxw">أقصى عرض بالبكسل (اختياري)</label><input type="number" id="maxw" min="0" step="50" placeholder="مثلاً 1600"></div>
+  </div>
+  <div class="ft-actions"><button class="ft-btn" type="button" id="go">اضغط ونزّل</button></div>
+  <div class="ft-out" id="out"></div>
+  <p class="ft-note">الصورة بتتقري من جهازك وتتعالج في المتصفح. مفيش رفع ومفيش سيرفر، ولو قفلت الصفحة الصورة بتختفي.</p>
+</div>
+
+<div class="ad-slot ad-slot-b" data-ad-slot="b" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<section class="ft-panel" style="margin-top:24px"><h2 style="margin-top:0;font-size:18px">إزاي بيشتغل</h2><p>الضغط بيتم بإعادة رسم الصورة على canvas وتصديرها بجودة أقل. لو الصورة PNG، بنطلعها WebP لأن PNG مش بيتضغط بالجودة؛ ولو مش عايز WebP سيبه على حاله واستخدم أداة تحويل الصيغة.</p><p>الصور اللي فيها نص صغير أو خطوط رفيعة بتتأثر أكتر بالضغط. لو الجودة 0.8 طلعت مشوهة، ارفعها لـ0.9.</p></section>
+<p class="ft-note">لو حابب تتابع جديدنا، قنواتنا على يوتيوب في <a href="https://msalah3003-blip.github.io/">صفحة عالم واحد</a>.</p>
+<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+</div></main>
+<footer class="ft-foot"><div class="ft-wrap">
+  <span>أدواتك · أدوات عربية تشتغل في المتصفح. ملفاتك ما بتسيبش جهازك.</span>
+  <span>آخر تحديث: 20 ديسمبر 2026</span>
+  <a href="/adawatik/">حاسبات أدواتك</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a>
+  <a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="https://msalah3003-blip.github.io/">قنواتنا ومواقعنا</a>
+  <a href="https://www.youtube.com/@UlumBasitaScience">علوم بسيطة على يوتيوب</a>
+</div><div class="ad-slot ad-slot-footer" data-ad-slot="footer" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div></footer>
+<script src="/assets/adsense.js" defer></script>
+<script src="/adawatik/file-tools/ft.js"></script>
+<script>
+var file=null,img=null;
+document.getElementById('f').addEventListener('change',async function(e){
+  file=e.target.files[0]; if(!file) return;
+  try{ img=await loadImage(file); preview(URL.createObjectURL(file)); ready(); }
+  catch(err){ out('مش قادر أقرا الصورة: '+err.message); }
+});
+document.getElementById('q').addEventListener('input',function(){document.getElementById('qv').textContent=this.value;});
+function ready(){ out('الصورة: '+img.naturalWidth+'×'+img.naturalHeight+' بكسل · الحجم الأصلي '+fmtBytes(file.size)); }
+document.getElementById('go').addEventListener('click',async function(){
+  if(!img) return out('اختار صورة الأول.');
+  var q=parseFloat(document.getElementById('q').value);
+  var mw=parseInt(document.getElementById('maxw').value||'0',10);
+  var w=img.naturalWidth,h=img.naturalHeight;
+  if(mw>0&&w>mw){ h=Math.round(h*mw/w); w=mw; }
+  var c=canvasOf(img,w,h);
+  var type=file.type==='image/png'?'image/webp':'image/jpeg';
+  var b=await toBlob(c,type,q);
+  download(b,'compressed-'+file.name.replace(/\.[^.]+$/,'')+(type==='image/webp'?'.webp':'.jpg'));
+  var saved=Math.round((1-b.size/file.size)*100);
+  out('<span class="big">'+fmtBytes(file.size)+' ← '+fmtBytes(b.size)+'</span>'+
+      (saved>0? 'وفّرت '+saved+'% من الحجم' : 'الجودة دي مش أصغر من الأصل، جرّب جودة أقل')+
+      '<br><span class="ft-note">المقاس الناتج: '+w+'×'+h+' بكسل · الصيغة: '+(type==='image/webp'?'WebP':'JPEG')+'</span>');
+});
+</script>
+</body>
+</html>
