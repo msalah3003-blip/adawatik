@@ -110,7 +110,7 @@ function addRow(){
   d.style.cssText='display:flex;gap:8px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap';
   d.innerHTML='<div class="field" style="flex:1;min-width:120px;margin:0"><label>الساعات المعتمدة</label><input type="number" class="hrs" inputmode="decimal" step="any" placeholder="3" style="width:100%"></div>'+
     '<div class="field" style="flex:1;min-width:120px;margin:0"><label>التقدير</label><select class="grd" style="width:100%">'+optHtml()+'</select></div>'+
-    '<button type="button" class="del" style="background:#fff;border:1px solid #dbe4e8;border-radius:9px;padding:10px 12px;cursor:pointer">حذف</button>';
+    '<button type="button" class="del" style="background:#fff;color:#b42318;border:1px solid #dbe4e8;border-radius:9px;padding:10px 12px;cursor:pointer;font-weight:700">حذف</button>';
   box.appendChild(d);
   d.querySelector('.del').addEventListener('click',function(){ box.removeChild(d); });
 }
