@@ -1,0 +1,6 @@
+# Pages deliberately kept out of the sitemap.
+# One glob per line, relative to the repository root, with the reason above it.
+#
+# preview-package-gate.html: an internal QA gate for the generated tool pages.
+# It is live (200) but it is not content for readers, so it stays unindexed.
+preview-package-gate.html
