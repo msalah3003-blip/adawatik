@@ -129,15 +129,17 @@ document.getElementById('go').addEventListener('click',async function(){
   var btn=this; btn.disabled=true;
   try{
     if(!src && typeof LanguageDetector!=='undefined'){
-      var d=await LanguageDetector.create();
-      var r=await d.detect(txt.slice(0,600));
-      if(r&&r[0]) { src=r[0].detectedLanguage; out('اللغة المكتشفة: '+src+' — جاري الترجمة…'); }
+      try{
+        var d=await LanguageDetector.create();
+        var r=await d.detect(txt.slice(0,600));
+        if(r&&r[0]) { src=r[0].detectedLanguage; out('اللغة المكتشفة: '+src+' — جاري الترجمة…'); }
+      }catch(e){}
     }
     if(!src) src='en';
     if(src===tgt) { out('اللغة المصدر والهدف واحدة. غيّر واحدة منهم.'); btn.disabled=false; return; }
-    var av=await Translator.availability({sourceLanguage:src,targetLanguage:tgt});
-    if(av==='unavailable'){ out('المتصفح مش بيدعم الزوج ده ('+src+' → '+tgt+'). جرّب الإنجليزية مع العربية.'); btn.disabled=false; return; }
-    if(av!=='available') out('بننزّل موديل الترجمة لأول مرة…');
+    /* create() is the first await in the click handler: Chrome needs the user
+       gesture alive for the first-use model download. An availability() check
+       before it spends the gesture and create() then fails with NotSupportedError. */
     var tr=await Translator.create({sourceLanguage:src,targetLanguage:tgt});
     var chunks=splitSentences(txt), done=[];
     for(var i=0;i<chunks.length;i++){
