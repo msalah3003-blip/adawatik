@@ -84,9 +84,14 @@ function fill(){
   t.innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>';}).join('');
   s.value='en'; t.value='ar';
 }
+function setDir(){
+  var src=document.getElementById('src').value, tgt=document.getElementById('tgt').value;
+  document.getElementById('txt').dir = (src && src!=='ar') ? 'ltr' : 'rtl';
+  var r=document.getElementById('res'); if(r) r.dir = (tgt==='ar') ? 'rtl' : 'ltr';
+}
 function say(html){ document.getElementById('support').innerHTML=html; }
 async function init(){
-  fill();
+  fill(); setDir();
   if(typeof Translator==='undefined'){
     say('<span class="big">الترجمة المدمجة مش موجودة في المتصفح ده</span>'+
         'الميزة دي في Chrome. اللي شغال عندك دلوقتي: أدوات الصور والنصوص كلها بتشتغل في أي متصفح، '+
@@ -148,7 +153,7 @@ document.getElementById('go').addEventListener('click',async function(){
       out('جاري الترجمة… '+Math.round((i+1)/chunks.length*100)+'%');
     }
     out('<span class="big">الترجمة ('+src+' → '+tgt+')</span>'+
-        '<textarea id="res" style="min-height:180px;margin-top:10px">'+done.join('').replace(/</g,'&lt;')+'</textarea>');
+        '<textarea id="res" dir="'+(tgt==='ar'?'rtl':'ltr')+'" style="min-height:180px;margin-top:10px">'+done.join('').replace(/</g,'&lt;')+'</textarea>');
     progress(1,1);
   }catch(e){
     out('الترجمة وقفت: '+(e.name||'')+' '+e.message+
@@ -156,6 +161,8 @@ document.getElementById('go').addEventListener('click',async function(){
   }
   btn.disabled=false;
 });
+document.getElementById('src').addEventListener('change',setDir);
+document.getElementById('tgt').addEventListener('change',setDir);
 document.getElementById('copy').addEventListener('click',function(){
   var t=document.getElementById('res'); if(!t) return;
   t.select(); navigator.clipboard.writeText(t.value).then(function(){out('اتنسخت.');});
