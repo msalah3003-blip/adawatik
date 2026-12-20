@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محرر صور: قص وتدوير وإضاءة وكتابة · أدواتك</title>
+<meta name="description" content="افتح صورة، اقصها، دوّرها، عدّل السطوع والتباين والتشبع، اكتب عليها، ونزّلها PNG أو JPG، كله في متصفحك.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/file-tools/image-editor.html">
+<meta property="og:title" content="محرر صور: قص وتدوير وإضاءة وكتابة">
+<meta property="og:description" content="افتح صورة، اقصها، دوّرها، عدّل السطوع والتباين والتشبع، اكتب عليها، ونزّلها PNG أو JPG، كله في متصفحك.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="https://msalah3003-blip.github.io/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/file-tools/ft.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "محرر الصور", "url": "https://msalah3003-blip.github.io/adawatik/file-tools/image-editor.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "افتح صورة، اقصها، دوّرها، عدّل السطوع والتباين والتشبع، اكتب عليها، ونزّلها PNG أو JPG، كله في متصفحك.", "isPartOf": {"@type": "WebSite", "name": "أدواتك", "url": "https://msalah3003-blip.github.io/adawatik/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "أدواتك", "item": "https://msalah3003-blip.github.io/adawatik/"}, {"@type": "ListItem", "position": 2, "name": "أدوات الملفات", "item": "https://msalah3003-blip.github.io/adawatik/file-tools/"}, {"@type": "ListItem", "position": 3, "name": "محرر الصور", "item": "https://msalah3003-blip.github.io/adawatik/file-tools/image-editor.html"}]}</script>
+</head>
+<body>
+<header class="ft-top"><div class="ft-wrap">
+  <a class="ft-brand" href="/adawatik/file-tools/">أدوات<span>ك</span> · الملفات</a>
+  <nav class="ft-nav">
+    <a href="/adawatik/file-tools/">كل الأدوات</a>
+    <a href="/adawatik/">حاسبات أدواتك</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+  </nav>
+</div></header>
+<div class="ft-chanbar"><div class="ft-wrap"><a href="https://msalah3003-blip.github.io/">عالم واحد — قنواتنا ومواقعنا</a><span>·</span><a href="https://www.youtube.com/@UlumBasitaScience">علوم بسيطة على يوتيوب</a></div></div>
+<main class="ft-main"><div class="ft-wrap narrow">
+<p class="ft-crumbs"><a href="/adawatik/file-tools/">أدوات الملفات</a> / محرر الصور</p>
+<div class="ft-hero"><h1>محرر الصور</h1><p>قص وتدوير وسطوع وتباين وتشبع وكتابة على الصورة، ونزّل النتيجة PNG أو JPG.</p></div>
+<div class="ft-panel">
+  <div class="ft-fields">
+    <div><label class="ft-lbl" for="f">الصورة</label><input type="file" id="f" accept="image/*"></div>
+  </div>
+  <div class="ft-preview on" id="pv"></div>
+  <div class="ft-fields two" style="margin-top:14px">
+    <div><label class="ft-lbl" for="br">السطوع: <span id="brv">100</span>%</label><input type="range" id="br" min="40" max="180" value="100"></div>
+    <div><label class="ft-lbl" for="co">التباين: <span id="cov">100</span>%</label><input type="range" id="co" min="40" max="180" value="100"></div>
+    <div><label class="ft-lbl" for="sa">التشبع: <span id="sav">100</span>%</label><input type="range" id="sa" min="0" max="200" value="100"></div>
+    <div><label class="ft-lbl" for="rot">الدوران: <span id="rotv">0</span>°</label><input type="range" id="rot" min="0" max="270" step="90" value="0"></div>
+    <div><label class="ft-lbl" for="crop">قص من الحواف: <span id="cropv">0</span>%</label><input type="range" id="crop" min="0" max="30" value="0"></div>
+    <div><label class="ft-lbl" for="txt">نص على الصورة</label><input type="text" id="txt" placeholder="اكتب هنا…"></div>
+  </div>
+  <div class="ft-actions">
+    <button class="ft-btn" type="button" id="png">نزّل PNG</button>
+    <button class="ft-btn ghost" type="button" id="jpg">نزّل JPG</button>
+  </div>
+  <div class="ft-out" id="out"></div>
+  <p class="ft-note">المعاينة بتتحدث مع كل تعديل، والتنزيل بيحسب الصورة من جديد بالمقاس الكامل. الصورة مش بتطلع من جهازك.</p>
+</div>
+
+<div class="ad-slot ad-slot-b" data-ad-slot="b" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<section class="ft-panel" style="margin-top:24px"><h2 style="margin-top:0;font-size:18px">إزاي بيشتغل</h2><p>كل تعديل بيتطبق على canvas: الفلاتر بتستخدم <span class="ft-kbd">ctx.filter</span> المدمج في المتصفح، والقص بيتم من الحواف بنسبة، والدوران بيدوّر الصورة ويظبط المقاس. النص بيتحط في آخر خطوة عشان يفضل واضح فوق الفلاتر.</p>
+ <p>اللي مش موجود: الفرش، الطبقات، الاختيار الحر، وأدوات التحديد الذكي. ده محرر سريع للتعديلات الأساسية، مش بديل Photoshop.</p></section>
+<p class="ft-note">لو حابب تتابع جديدنا، قنواتنا على يوتيوب في <a href="https://msalah3003-blip.github.io/">صفحة عالم واحد</a>.</p>
+<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+</div></main>
+<footer class="ft-foot"><div class="ft-wrap">
+  <span>أدواتك · أدوات عربية تشتغل في المتصفح. ملفاتك ما بتسيبش جهازك.</span>
+  <span>آخر تحديث: 20 ديسمبر 2026</span>
+  <a href="/adawatik/">حاسبات أدواتك</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a>
+  <a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="https://msalah3003-blip.github.io/">قنواتنا ومواقعنا</a>
+  <a href="https://www.youtube.com/@UlumBasitaScience">علوم بسيطة على يوتيوب</a>
+</div><div class="ad-slot ad-slot-footer" data-ad-slot="footer" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div></footer>
+<script src="/assets/adsense.js" defer></script>
+<script src="/adawatik/file-tools/ft.js"></script>
+<script>
+var img=null, view=null;
+function filters(){
+  return 'brightness('+(+document.getElementById('br').value)+'%) contrast('+(+document.getElementById('co').value)+
+    '%) saturate('+(+document.getElementById('sa').value)+'%)';
+}
+function draw(target, scale){
+  var rot=+document.getElementById('rot').value, crop=+document.getElementById('crop').value;
+  var cw=img.naturalWidth*(100-2*crop)/100, ch=img.naturalHeight*(100-2*crop)/100;
+  var cx=img.naturalWidth*crop/100, cy=img.naturalHeight*crop/100;
+  var swap=rot%180!==0, W=swap?ch:cw, H=swap?cw:ch;
+  target.width=Math.max(1,Math.round(W*scale)); target.height=Math.max(1,Math.round(H*scale));
+  var x=target.getContext('2d');
+  x.save(); x.translate(target.width/2,target.height/2); x.rotate(rot*Math.PI/180);
+  x.filter=filters();
+  x.drawImage(img,cx,cy,cw,ch,-cw*scale/2,-ch*scale/2,cw*scale,ch*scale);
+  x.restore();
+  var t=document.getElementById('txt').value.trim();
+  if(t){
+    var fs=target.width*0.05;
+    x.font='700 '+fs+'px Cairo, sans-serif'; x.globalAlpha=0.9;
+    x.fillStyle='#fff'; x.strokeStyle='rgba(0,0,0,.5)'; x.lineWidth=Math.max(1,fs/12);
+    x.textAlign='center'; x.textBaseline='bottom';
+    x.strokeText(t,target.width/2,target.height-target.height*0.04);
+    x.fillText(t,target.width/2,target.height-target.height*0.04);
+  }
+}
+function refresh(){
+  if(!img) return;
+  var pv=document.getElementById('pv');
+  pv.innerHTML='<canvas id="cv"></canvas>';
+  view=document.getElementById('cv');
+  var scale=Math.min(1, 900/img.naturalWidth);
+  draw(view,scale);
+}
+document.getElementById('f').addEventListener('change',async function(e){
+  var f=e.target.files[0]; if(!f) return;
+  try{ img=await loadImage(f); refresh(); out('الصورة: '+img.naturalWidth+'×'+img.naturalHeight+' · '+fmtBytes(f.size)); }
+  catch(err){ out('مش قادر أقرا الصورة.'); }
+});
+['br','co','sa','rot','crop'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',function(){
+    document.getElementById(id+'v').textContent=this.value; refresh();
+  });
+});
+document.getElementById('txt').addEventListener('input',refresh);
+function save(type,ext){
+  if(!img) return out('اختار صورة الأول.');
+  var c=document.createElement('canvas'); draw(c,1);
+  c.toBlob(function(b){ download(b,'edited.'+ext); out('<span class="big">'+c.width+'×'+c.height+'</span>'+fmtBytes(b.size)+' · اتنزّلت '+ext.toUpperCase()); },type,0.92);
+}
+document.getElementById('png').addEventListener('click',function(){save('image/png','png');});
+document.getElementById('jpg').addEventListener('click',function(){save('image/jpeg','jpg');});
+</script>
+</body>
+</html>

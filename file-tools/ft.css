@@ -99,3 +99,29 @@ footer.ft-foot{border-top:1px solid var(--ft-line);padding:var(--ft-sp-4) 0;font
 .ft-chanbar{background:var(--ft-soft);border-bottom:1px solid var(--ft-line);font-size:14px}
 .ft-chanbar .ft-wrap{display:flex;gap:10px;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 .ft-chanbar a{color:var(--ft-accent-2);font-weight:600}
+
+/* Office tools */
+.ft-toolbar{display:flex;flex-wrap:wrap;gap:6px;border:1px solid var(--ft-line);border-radius:var(--ft-radius-sm);padding:8px;background:#fcfdfc;margin-bottom:12px}
+.ft-tbtn{font-family:inherit;font-size:14px;font-weight:700;padding:6px 11px;border:1px solid var(--ft-line-2);border-radius:8px;background:#fff;color:var(--ft-ink);cursor:pointer}
+.ft-tbtn:hover{background:var(--ft-soft);border-color:var(--ft-accent)}
+.ft-tbtn:focus-visible{outline:none;box-shadow:var(--ft-ring)}
+.ft-doc{min-height:320px;border:1px solid var(--ft-line-2);border-radius:var(--ft-radius-sm);padding:18px;background:#fff;line-height:1.9}
+.ft-doc:focus{outline:none;border-color:var(--ft-accent);box-shadow:var(--ft-ring)}
+.ft-doc h1{font-size:24px;margin:0 0 10px}
+.ft-doc h2{font-size:20px;margin:16px 0 8px}
+.ft-doc table{border-collapse:collapse;width:100%;margin:10px 0}
+.ft-doc th,.ft-doc td{border:1px solid var(--ft-line-2);padding:6px;text-align:start}
+.ft-sheet{border-collapse:collapse;font-size:14px;min-width:100%}
+.ft-sheet th{background:var(--ft-soft);color:var(--ft-accent-2);font-size:12px;padding:4px 8px;position:sticky;top:0}
+.ft-sheet td{padding:0;border:1px solid var(--ft-line)}
+.ft-sheet input{border:0;border-radius:0;padding:6px 8px;font-size:14px;width:100%;min-width:90px}
+.ft-sheet input:focus{box-shadow:inset 0 0 0 2px var(--ft-accent)}
+.ft-slides{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.ft-slide{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ft-line);border-radius:var(--ft-radius-sm);padding:10px 12px;background:#fcfdfc}
+.ft-slide-n{width:26px;height:26px;border-radius:50%;background:var(--ft-soft);color:var(--ft-accent-2);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
+.ft-slide-acts{display:flex;gap:4px}
+@media print{
+  .ft-toolbar,.ft-actions,.ft-out,.ft-note,header.ft-top,.ft-chanbar,footer.ft-foot,.ad-slot{display:none!important}
+  .ft-doc{border:0;padding:0;min-height:0}
+  body{background:#fff}
+}

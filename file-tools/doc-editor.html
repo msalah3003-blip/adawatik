@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محرر مستندات مع تصدير DOCX وPDF · أدواتك</title>
+<meta name="description" content="اكتب مستند بعناوين وقوائم وجداول وصور، ونزّله DOCX أو اطبعه PDF من المتصفح من غير رفع ولا تسجيل.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/file-tools/doc-editor.html">
+<meta property="og:title" content="محرر مستندات مع تصدير DOCX وPDF">
+<meta property="og:description" content="اكتب مستند بعناوين وقوائم وجداول وصور، ونزّله DOCX أو اطبعه PDF من المتصفح من غير رفع ولا تسجيل.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="https://msalah3003-blip.github.io/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/file-tools/ft.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "محرر المستندات", "url": "https://msalah3003-blip.github.io/adawatik/file-tools/doc-editor.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "description": "اكتب مستند بعناوين وقوائم وجداول وصور، ونزّله DOCX أو اطبعه PDF من المتصفح من غير رفع ولا تسجيل.", "isPartOf": {"@type": "WebSite", "name": "أدواتك", "url": "https://msalah3003-blip.github.io/adawatik/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "أدواتك", "item": "https://msalah3003-blip.github.io/adawatik/"}, {"@type": "ListItem", "position": 2, "name": "أدوات الملفات", "item": "https://msalah3003-blip.github.io/adawatik/file-tools/"}, {"@type": "ListItem", "position": 3, "name": "محرر المستندات", "item": "https://msalah3003-blip.github.io/adawatik/file-tools/doc-editor.html"}]}</script>
+</head>
+<body>
+<header class="ft-top"><div class="ft-wrap">
+  <a class="ft-brand" href="/adawatik/file-tools/">أدوات<span>ك</span> · الملفات</a>
+  <nav class="ft-nav">
+    <a href="/adawatik/file-tools/">كل الأدوات</a>
+    <a href="/adawatik/">حاسبات أدواتك</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+  </nav>
+</div></header>
+<div class="ft-chanbar"><div class="ft-wrap"><a href="https://msalah3003-blip.github.io/">عالم واحد — قنواتنا ومواقعنا</a><span>·</span><a href="https://www.youtube.com/@UlumBasitaScience">علوم بسيطة على يوتيوب</a></div></div>
+<main class="ft-main"><div class="ft-wrap narrow">
+<p class="ft-crumbs"><a href="/adawatik/file-tools/">أدوات الملفات</a> / محرر المستندات</p>
+<div class="ft-hero"><h1>محرر المستندات</h1><p>عنوان، فقرات، قوائم، جدول، وصورة. تنزيل DOCX أو طباعة PDF، والمستند مش بيسيب جهازك.</p></div>
+<div class="ft-panel">
+  <div class="ft-toolbar" role="toolbar" aria-label="أدوات التنسيق">
+    <button class="ft-tbtn" type="button" data-cmd="h1">عنوان 1</button>
+    <button class="ft-tbtn" type="button" data-cmd="h2">عنوان 2</button>
+    <button class="ft-tbtn" type="button" data-cmd="p">فقرة</button>
+    <button class="ft-tbtn" type="button" data-cmd="bold"><b>B</b></button>
+    <button class="ft-tbtn" type="button" data-cmd="italic"><i>I</i></button>
+    <button class="ft-tbtn" type="button" data-cmd="insertUnorderedList">قائمة</button>
+    <button class="ft-tbtn" type="button" data-cmd="insertOrderedList">قائمة مرقمة</button>
+    <button class="ft-tbtn" type="button" id="addTable">جدول</button>
+    <button class="ft-tbtn" type="button" id="addImg">صورة</button>
+    <input type="file" id="imgFile" accept="image/*" style="display:none">
+  </div>
+  <div id="doc" class="ft-doc" contenteditable="true" spellcheck="true">
+    <h1>مستند جديد</h1><p>اكتب هنا. التنسيق اللي بتعمله بيتحول معاك لـDOCX.</p>
+  </div>
+  <div class="ft-actions">
+    <button class="ft-btn" type="button" id="docx">نزّل DOCX</button>
+    <button class="ft-btn ghost" type="button" id="pdf">اطبع PDF</button>
+  </div>
+  <div class="ft-out" id="out"></div>
+  <p class="ft-note">التصدير بيحفظ النص والعناوين والقوائم والجداول والصور. التنسيقات المتقدمة في Word (الأنماط المخصصة، الحواشي، المراجع، تتبع التغييرات) مش موجودة، والصفحة بتقول كده بصراحة.</p>
+</div>
+
+<div class="ad-slot ad-slot-b" data-ad-slot="b" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<section class="ft-panel" style="margin-top:24px"><h2 style="margin-top:0;font-size:18px">إزاي بيشتغل</h2><p>المحرر بيستخدم <span class="ft-kbd">contenteditable</span>، والتصدير بيمشي على عناصر المستند ويحوّلها لعناصر DOCX: العنوان والفقرة والقائمة والجدول والصورة. مكتبة <span class="ft-kbd">docx</span> محفوظة جوه الموقع نفسه، مش من CDN، عشان تشتغل من غير إنترنت وما تتعلقش بسيرفر حد تاني.</p>
+ <p>اللي مش موجود: الأنماط المخصصة، الحواشي والمراجع، تتبع التغييرات، وتنسيق الجداول المتقدم (دمج خلايا وألوان). الطباعة لـPDF بتستخدم طباعة المتصفح، فالتنسيق هو اللي شايفه على الشاشة.</p></section>
+<p class="ft-note">لو حابب تتابع جديدنا، قنواتنا على يوتيوب في <a href="https://msalah3003-blip.github.io/">صفحة عالم واحد</a>.</p>
+<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+</div></main>
+<footer class="ft-foot"><div class="ft-wrap">
+  <span>أدواتك · أدوات عربية تشتغل في المتصفح. ملفاتك ما بتسيبش جهازك.</span>
+  <span>آخر تحديث: 20 ديسمبر 2026</span>
+  <a href="/adawatik/">حاسبات أدواتك</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a>
+  <a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="https://msalah3003-blip.github.io/">قنواتنا ومواقعنا</a>
+  <a href="https://www.youtube.com/@UlumBasitaScience">علوم بسيطة على يوتيوب</a>
+</div><div class="ad-slot ad-slot-footer" data-ad-slot="footer" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div></footer>
+<script src="/assets/adsense.js" defer></script>
+<script src="/adawatik/file-tools/lib/docx.umd.js"></script>
+<script src="/adawatik/file-tools/ft.js"></script>
+<script>
+var doc=document.getElementById('doc');
+document.querySelectorAll('[data-cmd]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var c=b.getAttribute('data-cmd');
+    if(c==='h1'||c==='h2'||c==='p'){ document.execCommand('formatBlock',false,c.toUpperCase()==='P'?'P':c.toUpperCase()); }
+    else { document.execCommand(c,false,null); }
+    doc.focus();
+  });
+});
+document.getElementById('addTable').addEventListener('click',function(){
+  var t=document.createElement('table'); t.style.width='100%'; t.style.borderCollapse='collapse';
+  for(var r=0;r<3;r++){ var tr=document.createElement('tr');
+    for(var c=0;c<3;c++){ var td=document.createElement(r?'td':'th'); td.textContent=r?'':'عنوان';
+      td.style.border='1px solid #d5d8d0'; td.style.padding='6px'; tr.appendChild(td); }
+    t.appendChild(tr); }
+  doc.appendChild(t); doc.appendChild(document.createElement('p'));
+});
+document.getElementById('addImg').addEventListener('click',function(){document.getElementById('imgFile').click();});
+document.getElementById('imgFile').addEventListener('change',function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var fr=new FileReader();
+  fr.onload=function(){ var im=document.createElement('img'); im.src=fr.result;
+    im.style.maxWidth='100%'; doc.appendChild(im); doc.appendChild(document.createElement('p')); };
+  fr.readAsDataURL(f);
+});
+document.getElementById('pdf').addEventListener('click',function(){ window.print(); });
+function blocks(){
+  var out=[];
+  Array.prototype.forEach.call(doc.children,function(el){
+    var tag=el.tagName.toLowerCase();
+    if(tag==='ul'||tag==='ol'){
+      Array.prototype.forEach.call(el.children,function(li){
+        out.push({type:'li', ordered:tag==='ol', text:li.innerText.trim()});
+      });
+    } else if(tag==='table'){
+      var rows=[];
+      Array.prototype.forEach.call(el.rows,function(tr){
+        rows.push(Array.prototype.map.call(tr.cells,function(td){return td.innerText.trim();}));
+      });
+      out.push({type:'table', rows:rows});
+    } else if(tag==='img'){
+      out.push({type:'img', src:el.src});
+    } else {
+      out.push({type:'p', style:tag, text:el.innerText.trim()});
+    }
+  });
+  return out;
+}
+document.getElementById('docx').addEventListener('click',async function(){
+  try{
+    var D=window.docx;
+    if(!D){ return out('مكتبة DOCX مش محمّلة. راجع الاتصال بالصفحة.'); }
+    var kids=[];
+    blocks().forEach(function(b){
+      if(b.type==='li'){
+        kids.push(new D.Paragraph({text:b.text, bullet:{level:0}, numbering:b.ordered?undefined:undefined}));
+      } else if(b.type==='table'){
+        kids.push(new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},
+          rows:b.rows.map(function(r){ return new D.TableRow({children:r.map(function(c){
+            return new D.TableCell({children:[new D.Paragraph(c)]}); })}); })}));
+      } else if(b.type==='img'){
+        try{ var m=b.src.match(/^data:image\/(png|jpeg|jpg);base64,(.*)$/);
+          if(m){ kids.push(new D.Paragraph({children:[new D.Image({data:m[2],transformation:{width:500}})]})); }
+        }catch(e){}
+      } else {
+        var opt={text:b.text};
+        if(b.style==='h1') opt.heading=D.HeadingLevel.HEADING_1;
+        if(b.style==='h2') opt.heading=D.HeadingLevel.HEADING_2;
+        kids.push(new D.Paragraph(opt));
+      }
+    });
+    var d=new D.Document({sections:[{children:kids}]});
+    var blob=await D.Packer.toBlob(d);
+    download(blob,'document.docx');
+    out('<span class="big">'+fmtBytes(blob.size)+'</span>ملف DOCX اتنزّل — افتحه في Word أو Google Docs');
+  }catch(e){ out('التصدير وقف: '+e.message); }
+});
+</script>
+</body>
+</html>

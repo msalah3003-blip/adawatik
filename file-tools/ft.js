@@ -1,6 +1,7 @@
 function fmtBytes(n){ if(!isFinite(n)) return '—'; var u=['بايت','ك.ب','م.ب','ج.ب'],i=0;
   while(n>=1024&&i<u.length-1){n/=1024;i++;} return (i?n.toFixed(1):Math.round(n))+' '+u[i]; }
-function download(blob,name){ var u=URL.createObjectURL(blob),a=document.createElement('a');
+function download(blob,name){ window.__lastFile={name:name,size:blob.size,type:blob.type,blob:blob};
+  var u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){URL.revokeObjectURL(u);},5000); }
 function loadImage(file){ return new Promise(function(res,rej){ var img=new Image(),u=URL.createObjectURL(file);
