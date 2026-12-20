@@ -110,7 +110,7 @@ function addRow(){
   d.style.cssText='display:flex;gap:8px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap';
   d.innerHTML='<div class="field" style="flex:1;min-width:120px;margin:0"><label>الساعات المعتمدة</label><input type="number" class="hrs" inputmode="decimal" step="any" placeholder="3" style="width:100%"></div>'+
     '<div class="field" style="flex:1;min-width:120px;margin:0"><label>التقدير</label><select class="grd" style="width:100%">'+optHtml()+'</select></div>'+
-    '<button type="button" class="del" style="background:#fff;color:#b42318;border:1px solid #dbe4e8;border-radius:9px;padding:10px 12px;cursor:pointer;font-weight:700">حذف</button>';
+    '<button type="button" class="del" style="background:#fff;color:#b42318;border:1px solid #dbe4e8;border-radius:9px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:14px;flex:0 0 auto;white-space:nowrap">حذف</button>';
   box.appendChild(d);
   d.querySelector('.del').addEventListener('click',function(){ box.removeChild(d); });
 }
@@ -125,7 +125,7 @@ function compute(){
   if(bad) return {error:'الساعات لازم تكون أكبر من صفر في كل مقرر كتبته.'};
   if(n===0||hrs<=0) return {error:'اكتب ساعات مقرر واحد على الأقل.'};
   var gpa=pts/hrs;
-  var txt='المعدل التراكمي: <b>'+nf(gpa,2)+'</b> من 4.00<br>إجمالي الساعات المعتمدة: '+nf(hrs,1)+'<br>إجمالي النقاط: '+nf(pts,2)+'<br>عدد المقررات: '+n;
+  var txt='المعدل التراكمي: <b>'+gpa.toFixed(2)+'</b> من 4.00<br>إجمالي الساعات المعتمدة: '+nf(hrs,1)+'<br>إجمالي النقاط: '+nf(pts,2)+'<br>عدد المقررات: '+n;
   if(gpa<2) txt+='<br>المعدل تحت 2.00، وده تحت الحد الأدنى الشائع للاستمرار في كتير من اللوايح. راجع لائحة جامعتك.';
   return {html:txt};
 }
