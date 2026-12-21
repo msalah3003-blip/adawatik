@@ -53,7 +53,58 @@
 
 </div>
 
-  <!-- ===== عالم واحد — فتح الباقة (نسخة واحدة في الصفحة) ===== -->
+  
+
+
+
+<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<div id="ow-tool">
+<div class="card calc">
+    <!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
+<h2 style="margin-top:0">ضريبة القيمة المضافة</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="mode">نوع الحساب</label>
+        <select id="mode">
+          <option value="add">السعر من غير ضريبة، وعايز أضيفها</option>
+          <option value="out">السعر شامل الضريبة، وعايز أستخرجها</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="amount">المبلغ (جنيه)</label>
+        <input type="number" id="amount" inputmode="decimal" min="0" step="0.01" placeholder="1000">
+      </div>
+      <div class="field">
+        <label for="rate">نسبة الضريبة (%)</label>
+        <input type="number" id="rate" inputmode="decimal" min="0" max="100" step="0.5" value="14">
+        <small>السعر العام في مصر 14%. بعض السلع والخدمات ليها سعر تاني، فاكتب النسبة الصح لحالتك.</small>
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="goVat">احسب الضريبة</button></div>
+    <div class="result" id="outVat" hidden aria-live="polite"></div>
+  </div>
+
+  <div class="card calc">
+    <h2 style="margin-top:0">الخصم</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="dprice">السعر قبل الخصم (جنيه)</label>
+        <input type="number" id="dprice" inputmode="decimal" min="0" step="0.01" placeholder="500">
+      </div>
+      <div class="field">
+        <label for="dpct">نسبة الخصم (%)</label>
+        <input type="number" id="dpct" inputmode="decimal" min="0" max="100" step="1" placeholder="25">
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="goDisc">احسب السعر النهائي</button></div>
+    <div class="result" id="outDisc" hidden aria-live="polite"></div>
+  </div>
+</div><!-- /ow-tool -->
+
+<!-- ===== عالم واحد — فتح الباقة (نسخة واحدة في الصفحة) ===== -->
 <section class="ow-block ow-gate" dir="rtl" lang="ar" data-pool="UC-IX8wHjWiMW32Fi5Qklj7Q,UC9tRFSF5RYQRNxKRxhn0xTQ,UCUljN7NrnkK9OjHUHhxjj5Q,UCR31my52W1u6EO8yaQu4o6g">
   <h2 class="ow-h">ساعدنا نوصل لغيرك</h2>
   <p class="ow-p">القنوات بتوصل لعدد محدود من الناس، واشتراكك هو اللي بيخلي الفيديو الجاي يوصل لواحد لسه ما شافهوش. كل قناة بتشترك فيها بتوسّع وصول الحلقة الجاية — وبدل ما تلف على عشر صفحات، المشوار هنا ورا بعضه.</p>
@@ -221,55 +272,6 @@
 })();
 </script>
 <!-- ===== نهاية فتح الباقة ===== -->
-
-
-
-<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
-  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
-<div id="ow-tool">
-<div class="card calc">
-    <!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
-<h2 style="margin-top:0">ضريبة القيمة المضافة</h2>
-    <div class="grid">
-      <div class="field">
-        <label for="mode">نوع الحساب</label>
-        <select id="mode">
-          <option value="add">السعر من غير ضريبة، وعايز أضيفها</option>
-          <option value="out">السعر شامل الضريبة، وعايز أستخرجها</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="amount">المبلغ (جنيه)</label>
-        <input type="number" id="amount" inputmode="decimal" min="0" step="0.01" placeholder="1000">
-      </div>
-      <div class="field">
-        <label for="rate">نسبة الضريبة (%)</label>
-        <input type="number" id="rate" inputmode="decimal" min="0" max="100" step="0.5" value="14">
-        <small>السعر العام في مصر 14%. بعض السلع والخدمات ليها سعر تاني، فاكتب النسبة الصح لحالتك.</small>
-      </div>
-    </div>
-    <div class="actions"><button type="button" id="goVat">احسب الضريبة</button></div>
-    <div class="result" id="outVat" hidden aria-live="polite"></div>
-  </div>
-
-  <div class="card calc">
-    <h2 style="margin-top:0">الخصم</h2>
-    <div class="grid">
-      <div class="field">
-        <label for="dprice">السعر قبل الخصم (جنيه)</label>
-        <input type="number" id="dprice" inputmode="decimal" min="0" step="0.01" placeholder="500">
-      </div>
-      <div class="field">
-        <label for="dpct">نسبة الخصم (%)</label>
-        <input type="number" id="dpct" inputmode="decimal" min="0" max="100" step="1" placeholder="25">
-      </div>
-    </div>
-    <div class="actions"><button type="button" id="goDisc">احسب السعر النهائي</button></div>
-    <div class="result" id="outDisc" hidden aria-live="polite"></div>
-  </div>
-</div><!-- /ow-tool -->
 
   <h2>إزاي بنحسب</h2>
 <p>لإضافة الضريبة: الضريبة = السعر × النسبة ÷ 100، والسعر النهائي = السعر + الضريبة. يعني لو السعر 1000 جنيه والنسبة 14%: <strong>حسابنا: 1000 جنيه × 14 ÷ 100 = 140 جنيه</strong>، والسعر النهائي 1140 جنيه.</p>
