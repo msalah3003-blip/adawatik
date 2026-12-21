@@ -93,5 +93,9 @@ th{background:#f1f2ee;font-weight:700}
 
 /* ad slots — empty until zone ids arrive */
 .ad-slot{display:block;margin:26px 0;min-height:0}
+/* كل سلوت بيحجز مساحة مقاسه من الأول، عشان الإعلان لما يوصل ما يزقّش الكروت */
+.ad-slot-a,.ad-slot-b{min-height:100px}
+.ad-slot-in-article{min-height:250px}
+.ad-slot-footer{min-height:90px}
 .ad-slot-footer{display:none}
 @media (min-width:900px){.ad-slot-footer{display:block;margin:22px 0 0}}
