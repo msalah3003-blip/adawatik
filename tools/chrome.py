@@ -98,19 +98,25 @@ SCRIPT = """
 
 
 def build(text):
-    # 1. ids on the grids and a contents list built from the headings already there
-    grids = list(re.finditer(r'<div class="tools-grid"(?: id="(g\d+)")?>', text))
+    # 1. a contents list built from the headings that are already there, and an id on each grid.
+    # The headings are read from the untouched text first: editing the text while walking the
+    # matches shifts every later offset, which is what put a grid tag inside another one once.
+    grid_matches = list(re.finditer(r'<div class="tools-grid"(?: id="(g\d+)")?>', text))
     toc_items = []
-    for n, m in enumerate(grids, 1):
-        pos = m.start()
+    for n, m in enumerate(grid_matches, 1):
         head = None
-        for h in re.finditer(r'<h2[^>]*>(.*?)</h2>', text[:pos], re.S):
+        for h in re.finditer(r'<h2[^>]*>(.*?)</h2>', text[:m.start()], re.S):
             head = re.sub(r'<[^>]+>', '', h.group(1)).strip()
         gid = m.group(1) or "g%d" % n
-        if not m.group(1):
-            text = text[:pos] + '<div class="tools-grid" id="%s">' % gid + text[m.end():]
         if head:
             toc_items.append('<li><a href="#%s">%s</a></li>' % (gid, head))
+    counter = {"n": 0}
+
+    def _id(m):
+        counter["n"] += 1
+        return '<div class="tools-grid" id="%s">' % (m.group(1) or "g%d" % counter["n"])
+
+    text = re.sub(r'<div class="tools-grid"(?: id="(g\d+)")?>', _id, text)
     toc = ('<nav class="ow-toc" aria-label="محتويات الصفحة"><b>محتويات الصفحة</b><ul>%s</ul></nav>'
            % "".join(toc_items))
     filt = ('<div class="ow-filter"><input id="ow-q" type="search" placeholder="ابحث في الأدوات" '
@@ -132,8 +138,13 @@ def build(text):
         if 'tool-ico' in card:
             return card
         h = re.search(r'<h2[^>]*>(.*?)</h2>', card, re.S)
-        title = re.sub(r'<[^>]+>', '', h.group(1)) if h else ''
-        return card.replace('<h2', svg(icon_for(title)) + '<h2', 1)
+        if h:
+            title = re.sub(r'<[^>]+>', '', h.group(1))
+            return card.replace('<h2', svg(icon_for(title)) + '<h2', 1)
+        # a card with no heading of its own: the icon goes straight after the opening tag
+        m2 = re.match(r'<a class="tool-card"[^>]*>', card)
+        title = re.sub(r'<[^>]+>', ' ', card)
+        return m2.group(0) + svg(icon_for(title)) + card[m2.end():]
 
     text = re.sub(r'<a class="tool-card".*?</a>', add_icon, text, flags=re.S)
 
