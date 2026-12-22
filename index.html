@@ -63,6 +63,22 @@ body > iframe[style*="fixed"], body > div[style*="fixed"]{
 <main><div class="wrap wide">
   <h1>حاسبات ومحولات بالعربي</h1>
   <p class="lead">60 أداة تشتغل في متصفحك من غير تسجيل ومن غير ما ترفع بياناتك لأي مكان، وكلها مفتوحة من غير اشتراك في أي قناة. كل أداة مكتوب فيها إزاي الرقم بيتحسب، ومصدر المعادلة، وتاريخ آخر تحديث.</p>
+<!-- chrome:start -->
+<style>
+/* findability chrome: icons, contents, filter. Chrome only, no new copy. */
+.tool-card .tool-ico{display:block;margin:0 0 8px;color:#0b6b52;opacity:.9}
+.ow-chrome{max-width:1100px;margin:0 auto 22px;padding:0 18px;font-family:Cairo,system-ui,sans-serif}
+.ow-toc{border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:12px 16px;background:#f7faf9}
+.ow-toc b{display:block;font-size:14px;margin:0 0 8px;color:#0b6b52}
+.ow-toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.ow-toc a{text-decoration:none;color:#134e4a}
+.ow-toc a:hover{text-decoration:underline}
+.ow-filter{display:flex;gap:10px;align-items:center;margin:12px 0 0;flex-wrap:wrap}
+.ow-filter input{flex:1 1 260px;min-width:200px;padding:11px 14px;border:1px solid rgba(0,0,0,.18);border-radius:12px;font:16px/1.4 Cairo,system-ui,sans-serif}
+.ow-filter .n{font-size:14px;color:#555}
+.tool-card[hidden]{display:none}
+</style>
+<div class="ow-chrome"><nav class="ow-toc" aria-label="محتويات الصفحة"><b>محتويات الصفحة</b><ul><li><a href="#g1">أدوات جديدة</a></li><li><a href="#g2">أدوات الطالب</a></li><li><a href="#g3">كام يوم باقي على الامتحان</a></li></ul></nav><div class="ow-filter"><input id="ow-q" type="search" placeholder="ابحث في الأدوات" aria-label="ابحث في الأدوات" autocomplete="off"><span class="n" id="ow-n"></span></div></div><!-- chrome:end -->
 
 
 <div dir="ltr" style="text-align:center;margin:18px auto;max-width:300px;overflow:hidden;">
@@ -73,124 +89,123 @@ body > iframe[style*="fixed"], body > div[style*="fixed"]{
 
 <h2>أدوات جديدة</h2>
 <p>أربعتاشر حاسبة جديدة في دفعتين. الدفعة الأولى: تمويل عقاري وسيارة، عائد شهادة ادخار، سداد بطاقة ائتمان، بقشيش وتقسيم فاتورة، نسبة التغير، الفرق بين تاريخين، وتوزيع الماكروز. والدفعة التانية: سعر الوحدة، الخصم مع الضريبة، هدف الادخار، من الراتب للساعة، تكلفة البنزين للمشوار، والسداد الإضافي للقرض.</p>
-<div class="tools-grid">
+<div class="tools-grid" id="g1">
     <a class="tool-card" href="/adawatik/eos-sa.html">
-      <h2>مكافأة نهاية الخدمة (السعودية)</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>مكافأة نهاية الخدمة (السعودية)</h2>
       <p>حاسبة المكافأة بنظام العمل السعودي، المادتان 84 و85: نصف شهر عن كل سنة في الخمس الأولى وشهر بعدها، مع نسب الاستقالة.</p>
       <span class="go">احسب المكافأة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/eos-uae.html">
-      <h2>مكافأة نهاية الخدمة (الإمارات)</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>مكافأة نهاية الخدمة (الإمارات)</h2>
       <p>حاسبة المكافأة بقانون العمل الإماراتي، المادة 51: 21 يوم عن كل سنة في الخمس الأولى و30 يوم بعدها، بسقف أجر سنتين.</p>
       <span class="go">احسب المكافأة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/land-area.html">
-      <h2>حاسبة المساحة الأرضية</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21 12 4l9 17H3z"/></svg><h2>حاسبة المساحة الأرضية</h2>
       <p>قيراط كام متر؟ حوّل الفدان والقيراط والسهم لمتر مربع والعكس، بأرقام قانون الوزن والقياس والكيل.</p>
       <span class="go">حوّل المساحة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/pdf-merge.html">
-      <h2>ضم ملفات PDF</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V7h3.5"/></svg><h2>ضم ملفات PDF</h2>
       <p>اجمع أكتر من ملف PDF في ملف واحد، بترتيبك، من غير رفع على أي سيرفر — كله جوّه المتصفح.</p>
       <span class="go">اضم الملفات ←</span>
     </a>
     <a class="tool-card" href="/adawatik/pdf-split.html">
-      <h2>تقسيم ملف PDF</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V7h3.5"/></svg><h2>تقسيم ملف PDF</h2>
       <p>استخرج صفحات معينة من أي PDF في ملف جديد، بنطاق زي 1-3,5,8-10 — من غير رفع ولا تسجيل.</p>
       <span class="go">استخرج الصفحات ←</span>
     </a>
   <a class="tool-card" href="/adawatik/mortgage.html">
-    <h2>حاسبة التمويل العقاري</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg><h2>حاسبة التمويل العقاري</h2>
     <p>سعر الوحدة والدفعة المقدمة والفايدة، والقسط وإجمالي الفايدة.</p>
     <span class="go">احسب التمويل ←</span>
   </a>
   <a class="tool-card" href="/adawatik/car-loan.html">
-    <h2>حاسبة تمويل سيارة</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg><h2>حاسبة تمويل سيارة</h2>
     <p>السعر بعد المقدم والاستبدال، والقسط وإجمالي الفايدة.</p>
     <span class="go">احسب التمويل ←</span>
   </a>
   <a class="tool-card" href="/adawatik/certificate.html">
-    <h2>حاسبة عائد شهادة الادخار</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>حاسبة عائد شهادة الادخار</h2>
     <p>العائد الشهري والتراكمي والفرق بينهم، بالنسبة اللي في عقدك.</p>
     <span class="go">احسب العائد ←</span>
   </a>
   <a class="tool-card" href="/adawatik/credit-card.html">
-    <h2>حاسبة سداد بطاقة الائتمان</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg><h2>حاسبة سداد بطاقة الائتمان</h2>
     <p>كام شهر تحتاج تسدد، وإجمالي الفايدة على الدفعة الشهرية.</p>
     <span class="go">احسب السداد ←</span>
   </a>
   <a class="tool-card" href="/adawatik/tip-split.html">
-    <h2>حاسبة البقشيش وتقسيم الفاتورة</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V7h3.5"/></svg><h2>حاسبة البقشيش وتقسيم الفاتورة</h2>
     <p>البقشيش والإجمالي ونصيب كل واحد، مع تقريب عملي.</p>
     <span class="go">احسب البقشيش ←</span>
   </a>
   <a class="tool-card" href="/adawatik/percentage-change.html">
-    <h2>حاسبة نسبة التغير</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg><h2>حاسبة نسبة التغير</h2>
     <p>الزيادة والنقصان بين رقمين، والفرق بالقيمة، والاتجاه.</p>
     <span class="go">احسب النسبة ←</span>
   </a>
   <a class="tool-card" href="/adawatik/date-diff.html">
-    <h2>حاسبة الفرق بين تاريخين</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 11h18"/></svg><h2>حاسبة الفرق بين تاريخين</h2>
     <p>الفرق بالأيام والأسابيع والشهور وأيام العمل.</p>
     <span class="go">احسب الفرق ←</span>
   </a>
   <a class="tool-card" href="/adawatik/macro-split.html">
-    <h2>حاسبة توزيع الماكروز</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-2 12H6L4 8zm8-4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg><h2>حاسبة توزيع الماكروز</h2>
     <p>بروتينك ودهونك بالجرام، والكارب الباقي من سعراتك.</p>
     <span class="go">احسب الماكروز ←</span>
   </a>
   <a class="tool-card" href="/adawatik/unit-price.html">
-    <h2>حاسبة سعر الوحدة</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>حاسبة سعر الوحدة</h2>
     <p>أنهي عبوة أرخص فعلاً: سعر الكيلو أو اللتر لكل عرض، والفرق بالنسبة.</p>
     <span class="go">قارن العبوات ←</span>
   </a>
   <a class="tool-card" href="/adawatik/discount-vat.html">
-    <h2>حاسبة الخصم والضريبة مع بعض</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>حاسبة الخصم والضريبة مع بعض</h2>
     <p>السعر بعد الخصم، وقيمة الضريبة، والإجمالي، والفرق لو الترتيب اتغير.</p>
     <span class="go">احسب الإجمالي ←</span>
   </a>
   <a class="tool-card" href="/adawatik/savings-goal.html">
-    <h2>حاسبة هدف الادخار</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>حاسبة هدف الادخار</h2>
     <p>المبلغ اللي تحوشه كل شهر عشان توصل لهدفك في تاريخ معين.</p>
     <span class="go">احسب الشهري ←</span>
   </a>
   <a class="tool-card" href="/adawatik/salary-hourly.html">
-    <h2>حاسبة الراتب بالساعة</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>حاسبة الراتب بالساعة</h2>
     <p>من الراتب الشهري لسعر ساعتك، ومن السعر بالساعة للشهري، بساعات أسبوعك.</p>
     <span class="go">اعرف سعر ساعتك ←</span>
   </a>
   <a class="tool-card" href="/adawatik/fuel-cost.html">
-    <h2>حاسبة تكلفة البنزين للمشوار</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>حاسبة تكلفة البنزين للمشوار</h2>
     <p>المسافة واستهلاك عربيتك وسعر اللتر، والتكلفة رايح جاي.</p>
     <span class="go">احسب التكلفة ←</span>
   </a>
   <a class="tool-card" href="/adawatik/loan-extra.html">
-    <h2>حاسبة السداد الإضافي للقرض</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg><h2>حاسبة السداد الإضافي للقرض</h2>
     <p>دفعة زيادة كل شهر: كام شهر بتقصّر، وكام فايدة بتوفر.</p>
     <span class="go">قارن الجدولين ←</span>
   </a>
 </div>
 
 <h2>أدوات الطالب</h2>
-<p>أربع حاسبات للأسئلة اللي بتتكرر قبل الامتحان وبعد النتيجة: معدلك التراكمي، نسبتك وتقديرك، الدرجة المطلوبة في الامتحان، وكام يوم باقي. <a href="/adawatik/student-tools.html">كل أدوات الطالب في صفحة واحدة</a>.</p>
-<div class="tools-grid">
+<p>أربع حاسبات للأسئلة اللي بتتكرر قبل الامتحان وبعد النتيجة: معدلك التراكمي، نسبتك وتقديرك، الدرجة المطلوبة في الامتحان، وكام يوم باقي. <a href="/adawatik/student-tools.html">كل أدوات الطالب في صفحة واحدة</<div class="tools-grid" id="g2">s-grid">
   <a class="tool-card" href="/adawatik/gpa.html">
-    <h2>حاسبة المعدل التراكمي (GPA)</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l4 2"/></svg><h2>حاسبة المعدل التراكمي (GPA)</h2>
     <p>ساعات كل مقرر وتقديره، ونقاطك، والمعدل على مقياس 4.0.</p>
     <span class="go">احسب معدلك ←</span>
   </a>
   <a class="tool-card" href="/adawatik/grade-percent.html">
-    <h2>النسبة المئوية للدرجات</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg><h2>النسبة المئوية للدرجات</h2>
     <p>درجتك من المجموع: نسبتك، والتقدير الشائع، وناقصك كام درجة للنجاح.</p>
     <span class="go">احسب نسبتك ←</span>
   </a>
   <a class="tool-card" href="/adawatik/required-score.html">
-    <h2>الدرجة المطلوبة في الامتحان</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>الدرجة المطلوبة في الامتحان</h2>
     <p>أعمال السنة بوزنها، والامتحان بالباقي: كام محتاج عشان تنجح أو توصل لهدفك.</p>
     <span class="go">اعرف المطلوب ←</span>
   </a>
   <a class="tool-card" href="/adawatik/exam-countdown.html">
-    <h2>كام يوم باقي على الامتحان</h2>
+    <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>كام يوم باقي على الامتحان</h2>
     <p>العد التنازلي بالأيام والأسابيع، وخطة يومية بعدد الدروس الباقية.</p>
     <span class="go">احسب الباقي ←</span>
   </a>
@@ -204,212 +219,211 @@ body > iframe[style*="fixed"], body > div[style*="fixed"]{
   atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
-<div id="ow-tool">
-  <div class="tools-grid">
+<div <div class="tools-grid" id="g3">ss="tools-grid">
     <a class="tool-card" href="/adawatik/leap-year.html" style="border-color:#0f4c5c">
       <!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
-<h2>دليل: ليه عمرك مش 365 × سنينك</h2>
+<svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 11h18"/></svg><h2>دليل: ليه عمرك مش 365 × سنينك</h2>
       <p>السنة الكبيسة: القاعدة كاملة (4 و100 و400)، وحساب عمرك بالأيام، والفرق بين الميلادي والهجري.</p>
       <span class="go">اقرا الدليل ←</span>
     </a>
     <a class="tool-card" href="/adawatik/bmi-guide.html" style="border-color:#0f4c5c">
-      <h2>دليل: إزاي تقرا مؤشر كتلة الجسم</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-2 12H6L4 8zm8-4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg><h2>دليل: إزاي تقرا مؤشر كتلة الجسم</h2>
       <p>حدود منظمة الصحة العالمية (25 و30)، وإيه اللي الرقم مش بيقيسه، وإزاي تقيس صح قبل ما تحسب.</p>
       <span class="go">اقرا الدليل ←</span>
     </a>
     <a class="tool-card" href="/adawatik/age.html">
-      <h2>حاسبة العمر</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 11h18"/></svg><h2>حاسبة العمر</h2>
       <p>عمرك بالسنين والشهور والأيام، وإجمالي الأيام، وعيد ميلادك الجاي، وتاريخ ميلادك بالهجري.</p>
       <span class="go">احسب عمرك ←</span>
     </a>
     <a class="tool-card" href="/adawatik/hijri.html">
-      <h2>محول التاريخ الهجري</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg><h2>محول التاريخ الهجري</h2>
       <p>حوّل أي تاريخ بين الميلادي والهجري في الاتجاهين، بتقويم أم القرى.</p>
       <span class="go">حوّل التاريخ ←</span>
     </a>
     <a class="tool-card" href="/adawatik/discount.html">
-      <h2>الخصم على الخصم</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>الخصم على الخصم</h2>
       <p>خصم 20% وبعده 10% مش 30%. السعر النهائي والخصم الفعلي بالمعادلة.</p>
       <span class="go">احسب الخصم ←</span>
     </a>
     <a class="tool-card" href="/adawatik/margin.html">
-      <h2>الهامش مقابل الزيادة</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>الهامش مقابل الزيادة</h2>
       <p>الفرق بين هامش الربح والزيادة على التكلفة لنفس البيعة، والرقمين مع بعض.</p>
       <span class="go">احسب الهامش ←</span>
     </a>
     <a class="tool-card" href="/adawatik/breakeven.html">
-      <h2>نقطة التعادل</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>نقطة التعادل</h2>
       <p>كام وحدة وكام مبيعات تغطي مصاريفك الثابتة، بهامش الوحدة.</p>
       <span class="go">احسب التعادل ←</span>
     </a>
     <a class="tool-card" href="/adawatik/unit-cost.html">
-      <h2>تكلفة الوحدة الحقيقية</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>تكلفة الوحدة الحقيقية</h2>
       <p>التكلفة الحقيقية للوحدة الواحدة بعد الخامات والشغل والمصاريف الثابتة والهالك. الرقم اللي لازم تبيع فوقه.</p>
 <script>(function(s){s.dataset.zone='12515460',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
       <span class="go">احسب تكلفة الوحدة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/compound-interest.html">
-      <h2>الفايدة المركبة</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>الفايدة المركبة</h2>
       <p>الفايدة المركبة على مبلغ: المبلغ النهائي بعد سنين، والفايدة اللي اتحققت، وعدد مرات التركيب في السنة.</p>
       <span class="go">احسب الفايدة المركبة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/rule-72.html">
-      <h2>قاعدة 72</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>قاعدة 72</h2>
       <p>قاعدة 72 بتقول كام سنة عشان يتضاعف مبلغك. الحاسبة بتقارنها بالرقم الدقيق وتوضح الفرق.</p>
       <span class="go">احسب سنين المضاعفة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/goal-monthly.html">
-      <h2>الدفعة الشهرية للهدف</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>الدفعة الشهرية للهدف</h2>
       <p>عايز توصل لمبلغ معين بعد سنين؟ احسب الدفعة الشهرية اللي توصلك، مع الفايدة اللي هتساعدك.</p>
       <span class="go">احسب الدفعة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/savings-future.html">
-      <h2>قيمة الدفعات الشهرية بعد سنين</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>قيمة الدفعات الشهرية بعد سنين</h2>
       <p>بتحوش مبلغ كل شهر؟ شوف هيبقى كام بعد سنين، وكام دفعته من جيبك وكام جت من الفايدة.</p>
       <span class="go">احسب القيمة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/roi.html">
-      <h2>العائد على الاستثمار وسنوات الاسترداد</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>العائد على الاستثمار وسنوات الاسترداد</h2>
       <p>عائد الاستثمار بالنسبة المئوية، والعائد السنوي المكافئ، وسنين استرداد رأس المال.</p>
       <span class="go">احسب العائد ←</span>
     </a>
     <a class="tool-card" href="/adawatik/inflation.html">
-      <h2>التضخم والقوة الشرائية</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>التضخم والقوة الشرائية</h2>
       <p>المبلغ النهاردة بيساوي كام بعد سنين بتضخم ثابت، والفلوس اللي معاك هتشتري إيه بعد كام سنة.</p>
       <span class="go">احسب أثر التضخم ←</span>
     </a>
     <a class="tool-card" href="/adawatik/real-hourly.html">
-      <h2>أجر ساعتك الحقيقي</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>أجر ساعتك الحقيقي</h2>
       <p>أجر ساعتك بعد ما تحسب المواصلات والوقت الإضافي والخصومات — الرقم اللي بتقارن بيه أي شغل تاني.</p>
       <span class="go">احسب أجر ساعتك ←</span>
     </a>
     <a class="tool-card" href="/adawatik/overtime-pay.html">
-      <h2>أجر الوقت الإضافي</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l4 2"/></svg><h2>أجر الوقت الإضافي</h2>
       <p>أجر ساعة العمل الإضافي من راتبك الشهري، بالنسبة اللي بتدخلها بنفسك، وإجمالي الساعات الإضافية.</p>
       <span class="go">احسب أجر الإضافي ←</span>
     </a>
     <a class="tool-card" href="/adawatik/net-salary.html">
-      <h2>صافي الراتب بالخطوات</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>صافي الراتب بالخطوات</h2>
       <p>من الراتب الإجمالي للصافي اللي بيوصلك: التأمينات والضريبة والخصومات، خطوة بخطوة.</p>
       <span class="go">احسب الصافي ←</span>
     </a>
     <a class="tool-card" href="/adawatik/freelance-rate.html">
-      <h2>سعر ساعتك لو بتشتغل لحسابك</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>سعر ساعتك لو بتشتغل لحسابك</h2>
       <p>السعر اللي لازم تاخده في الساعة عشان الدخل المستهدف يتحقق بعد المصاريف والوقت غير المدفوع.</p>
       <span class="go">احسب سعر الساعة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/net-commission.html">
-      <h2>عمولتك الصافية</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>عمولتك الصافية</h2>
       <p>العمولة قبل الضرايب وبعدها، وصافي اللي بيوصلك من كل بيعة، وكام بيعة توصلك لهدفك.</p>
       <span class="go">احسب العمولة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/paid-time-ratio.html">
-      <h2>نسبة الوقت المدفوع</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg><h2>نسبة الوقت المدفوع</h2>
       <p>كام في المية من ساعات شغلك بتتحاسب عليها فعلاً، والباقي بيروح فين.</p>
       <span class="go">احسب النسبة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/whtr.html">
-      <h2>الخصر إلى الطول</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>الخصر إلى الطول</h2>
       <p>نسبة محيط الخصر لمحيط الطول، وحدودها المعروفة، وإيه اللي النسبة مش بتقيسه.</p>
       <span class="go">احسب النسبة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/bmr.html">
-      <h2>سعرات الراحة (Mifflin-St Jeor)</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>سعرات الراحة (Mifflin-St Jeor)</h2>
       <p>السعرات اللي جسمك بيحرقها وهو ساكن تمامًا، بمعادلة Mifflin-St Jeor المنشورة.</p>
       <span class="go">احسب سعرات الراحة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/tdee.html">
-      <h2>سعرات اليوم حسب نشاطك</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>سعرات اليوم حسب نشاطك</h2>
       <p>سعرات الراحة مضروبة في معامل النشاط، وتقدير السعرات اللي بتحرقها في اليوم.</p>
       <span class="go">احسب سعرات اليوم ←</span>
     </a>
     <a class="tool-card" href="/adawatik/ideal-weight.html">
-      <h2>الوزن المرجعي للطول (Devine)</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-2 12H6L4 8zm8-4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg><h2>الوزن المرجعي للطول (Devine)</h2>
       <p>الوزن المرجعي لطولك بمعادلة Devine، اللي بتستخدم في حساب الجرعات، مع توضيح إنه مش وزن مثالي.</p>
       <span class="go">احسب الوزن المرجعي ←</span>
     </a>
     <a class="tool-card" href="/adawatik/body-fat-navy.html">
-      <h2>نسبة الدهون بالمتر (طريقة البحرية)</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg><h2>نسبة الدهون بالمتر (طريقة البحرية)</h2>
       <p>نسبة الدهون من محيطات الجسم بطريقة البحرية الأمريكية، بمعادلة منشورة وبشريط قياس.</p>
       <span class="go">احسب نسبة الدهون ←</span>
     </a>
     <a class="tool-card" href="/adawatik/hba1c-eag.html">
-      <h2>متوسط السكر من الهيموجلوبين</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>متوسط السكر من الهيموجلوبين</h2>
       <p>تحويل نسبة الهيموجلوبين السكري A1c لمتوسط سكر تقديري بالمليجرام والملليمول.</p>
       <span class="go">احسب متوسط السكر ←</span>
     </a>
     <a class="tool-card" href="/adawatik/paint.html">
-      <h2>كمية الدهان للشقة</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>كمية الدهان للشقة</h2>
       <p>لترات الدهان اللي محتاجها للحيطة أو الأوضة، بعد خصم الشبابيك والأبواب وعدد الأوجه.</p>
       <span class="go">احسب اللترات ←</span>
     </a>
     <a class="tool-card" href="/adawatik/tiles.html">
-      <h2>عدد البلاط</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>عدد البلاط</h2>
       <p>عدد البلاط اللي محتاجه لأرضية، مع نسبة القطع والهالك، وعدد الصناديق.</p>
       <span class="go">احسب عدد البلاط ←</span>
     </a>
     <a class="tool-card" href="/adawatik/cost-per-km.html">
-      <h2>تكلفة الكيلومتر</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>تكلفة الكيلومتر</h2>
       <p>تكلفة الكيلومتر الحقيقية للعربية: بنزين وصيانة وتأمين وإهلاك، مش بنزين بس.</p>
       <span class="go">احسب التكلفة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/kitchen-measures.html">
-      <h2>مقاسات المطبخ وتحويل الوصفات</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg><h2>مقاسات المطبخ وتحويل الوصفات</h2>
       <p>تحويل الكوب والملعقة للجرام والملليلتر، بمعامل كثافة للمكوّن اللي بتقيسه.</p>
       <span class="go">حوّل المقاس ←</span>
     </a>
     <a class="tool-card" href="/adawatik/file-tools/">
-      <h2>أدوات الملفات</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V7h3.5"/></svg><h2>أدوات الملفات</h2>
       <p>اضغط صورك وحوّل صيغتها وغيّر مقاسها وحط عليها علامة مائية وحوّلها PDF، ونظّف نصوصك وترجمها — كلها في المتصفح.</p>
       <span class="go">افتح الأدوات ←</span>
     </a>
     <a class="tool-card" href="/adawatik/electricity-bill.html">
-      <h2>فاتورة الكهرباء بالشرائح</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>فاتورة الكهرباء بالشرائح</h2>
       <p>الفاتورة على شرائح أبريل 2026: كل شريحة لوحدها، ومقابل خدمة العملاء، والقفزة عند 650 كيلوواط.</p>
       <span class="go">احسب فاتورتك ←</span>
     </a>
     <a class="tool-card" href="/adawatik/appliance-kwh.html">
-      <h2>استهلاك الكهرباء لجهاز</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>استهلاك الكهرباء لجهاز</h2>
       <p>كام كيلوواط/ساعة بياخد الجهاز في الشهر، وكام بيتكلف على سعر الكيلوواط اللي بتدفعه.</p>
       <span class="go">احسب الاستهلاك ←</span>
     </a>
     <a class="tool-card" href="/adawatik/zakat.html">
-      <h2>حاسبة الزكاة</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>حاسبة الزكاة</h2>
       <p>نصاب المال بسعر الجرام اللي تكتبه، وزكاة 2.5% لو المال بلغ النصاب وحال عليه الحول.</p>
       <span class="go">احسب زكاتك ←</span>
     </a>
     <a class="tool-card" href="/adawatik/bmi.html">
-      <h2>حاسبة كتلة الجسم</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-2 12H6L4 8zm8-4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg><h2>حاسبة كتلة الجسم</h2>
       <p>مؤشر كتلة الجسم ومدى الوزن الصحي لطولك، بحدود منظمة الصحة العالمية.</p>
       <span class="go">احسب BMI ←</span>
     </a>
     <a class="tool-card" href="/adawatik/pregnancy.html">
-      <h2>حاسبة الحمل</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>حاسبة الحمل</h2>
       <p>تاريخ الولادة المتوقع من أول يوم في آخر دورة، وأسبوع الحمل النهاردة.</p>
       <span class="go">احسبي الموعد ←</span>
     </a>
     <a class="tool-card" href="/adawatik/units.html">
-      <h2>محول الوحدات</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg><h2>محول الوحدات</h2>
       <p>طول، وزن، حرارة، مساحة، وحجم، بمعاملات تحويل مضبوطة.</p>
       <span class="go">حوّل الوحدة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/loan.html">
-      <h2>حاسبة القسط الشهري</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>حاسبة القسط الشهري</h2>
       <p>القسط الشهري وإجمالي الفوايد وإجمالي اللي هتدفعه، بفايدة متناقصة على الرصيد.</p>
       <span class="go">احسب القسط ←</span>
     </a>
     <a class="tool-card" href="/adawatik/vat.html">
-      <h2>حاسبة الضريبة والخصم</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><h2>حاسبة الضريبة والخصم</h2>
       <p>ضريبة القيمة المضافة 14% تُضاف أو تُستخرج من سعر شامل، وحساب الخصم والسعر النهائي.</p>
       <span class="go">احسب الضريبة ←</span>
     </a>
     <a class="tool-card" href="/adawatik/words.html">
-      <h2>عداد الكلمات والحروف</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></svg><h2>عداد الكلمات والحروف</h2>
       <p>عدد كلمات وحروف النص العربي، مع تفصيل الحروف والتشكيل والمسافات.</p>
       <span class="go">عدّ النص ←</span>
     </a>
     <a class="tool-card" href="/adawatik/currency.html">
-      <h2>محول العملات</h2>
+      <svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg><h2>محول العملات</h2>
       <p>الجنيه المصري مقابل الدولار والريال والدرهم واليورو والجنيه الإسترليني، بسعر يومي وتاريخه ظاهر.</p>
       <span class="go">حوّل العملة ←</span>
     </a>
@@ -651,5 +665,25 @@ body > iframe[style*="fixed"], body > div[style*="fixed"]{
 <script src="/ow-rand.js" defer></script>
 <script src="/assets/search.js?v=2" defer></script>
 <script src="/assets/adsense.js" defer></script>
+
+<script>
+(function () {
+  var box = document.getElementById('ow-q');
+  if (!box) return;
+  var cards = [].slice.call(document.querySelectorAll('.tool-card'));
+  var out = document.getElementById('ow-n');
+  function run() {
+    var q = (box.value || '').trim();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var hit = !q || (c.textContent || '').indexOf(q) > -1;
+      if (hit) { c.removeAttribute('hidden'); shown += 1; } else { c.setAttribute('hidden', ''); }
+    });
+    if (out) out.textContent = shown + ' / ' + cards.length;
+  }
+  box.addEventListener('input', run);
+  run();
+})();
+</script>
 </body>
 </html>
