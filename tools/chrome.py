@@ -52,7 +52,7 @@ def icon_for(title):
 
 
 def svg(name):
-    return ('<svg class="tool-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" '
+    return ('<svg class="tool-ico" viewBox="0 0 24 24" width="28" height="28" fill="none" '
             'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
             'stroke-linejoin="round" aria-hidden="true">%s</svg>' % ICONS[name])
 
@@ -60,7 +60,7 @@ def svg(name):
 CSS = """
 <style>
 /* findability chrome: icons, contents, filter. Chrome only, no new copy. */
-.tool-card .tool-ico{display:block;margin:0 0 8px;color:#0b6b52;opacity:.9}
+.tool-card .tool-ico{display:block;margin:0 0 10px;color:#0b6b52;opacity:1;width:28px;height:28px}
 .ow-chrome{max-width:1100px;margin:0 auto 22px;padding:0 18px;font-family:Cairo,system-ui,sans-serif}
 .ow-toc{border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:12px 16px;background:#f7faf9}
 .ow-toc b{display:block;font-size:14px;margin:0 0 8px;color:#0b6b52}
