@@ -25,7 +25,7 @@ def skeleton():
     B = s.index('<title>')
     D = s.index('<body>')
     G = s.index('<!-- ===== عالم واحد')
-    H = s.index('<!-- ===== نهاية فتح الباقة ===== -->') + len('<!-- ===== نهاية فتح الباقة ===== -->')
+    H = s.index('</style>', G) + len('</style>')
     M = s.index('</main>')
     K = s.index('<footer class="site">')
     A2 = s.index('<script src="/adawatik/app.js')
