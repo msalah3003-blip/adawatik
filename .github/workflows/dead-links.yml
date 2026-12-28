@@ -1,0 +1,43 @@
+name: drop five dead calculator links
+# 2026-12-28: /adawatik/en/{bmr,tdee,ideal-weight,leap-year,exam-countdown}.html all return 404.
+# They sit in a list on en/macro-split.html. The five entries are removed and the pages stay
+# recorded as a content opportunity - a link that leads nowhere is worse than no link.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove the five entries
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          dead = ('bmr', 'tdee', 'ideal-weight', 'leap-year', 'exam-countdown')
+          total = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              before = s
+              for d in dead:
+                  s = re.sub(r'[ \t]*<li>\s*<a href="[^"]*/en/%s\.html"[^>]*>.*?</a>\s*</li>\s*\n' % re.escape(d), '', s)
+              if s != before:
+                  p.write_text(s, encoding='utf-8', errors='surrogateescape')
+                  total += 1
+                  print('changed', p)
+          print('files changed', total)
+          PY
+      - name: commit and push with a checked status
+        run: |
+          git config user.name "msalah3003-blip"
+          git config user.email "msalah3003-blip@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -m "en/macro-split: drop five links to pages that do not exist" -m "bmr, tdee, ideal-weight, leap-year and exam-countdown all return 404. Removed from the list; the five calculators stay recorded as a content opportunity." -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          ok=0
+          for i in 1 2 3 4; do git pull --rebase --autostash -q origin main || true; if git push origin HEAD:main; then ok=1; break; fi; sleep 6; done
+          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 4 attempts"; exit 1; fi
+          echo "pushed $(git rev-parse HEAD)"
