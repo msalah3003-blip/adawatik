@@ -127,7 +127,7 @@ function gasCost(m){
     if(units<=0) continue;
     var cost=units*SL[i][2];
     total+=cost;
-    lines.push(nf(units,1)+' م3 × '+nf(SL[i][2],0)+' = '+nf(cost,2));
+    lines.push(nf(units,1)+' متر مكعب × '+nf(SL[i][2],0)+' = '+nf(cost,2));
   }
   return {total:total, lines:lines};
 }
@@ -154,7 +154,7 @@ document.getElementById('go2').addEventListener('click',function(){
   var best=0;
   for(var k=0;k<=5000;k++){ if(gasCost(k).total<=b+0.005) best=k; else break; }
   var r=gasCost(best);
-  var html='<b>استهلاك حوالي '+nf(best,1)+' متر مكعب</b><br>'+nf(b,2)+' جنيه معناها استهلاك '+nf(best,1)+' م3، قيمته '+nf(r.total,2)+' جنيه قبل الرسوم.';
+  var html='<b>استهلاك حوالي '+nf(best,1)+' متر مكعب</b><br>'+nf(b,2)+' جنيه معناها استهلاك '+nf(best,1)+' متر مكعب، قيمته '+nf(r.total,2)+' جنيه قبل الرسوم.';
   window.Adawatik.showResult(OUT,html);
 });
 </script>
