@@ -116,7 +116,24 @@ def build(sp, sk):
     fields_html = '\n'.join(one(f) for f in sp['fields'])
     js = "function compute(v){\n" + sp['compute'] + "\n}\n"
     html = page(sp, sk, fields_html, js)
-    open(os.path.join(HERE, sp['slug'] + '.html'), 'w', encoding='utf-8').write(html)
+    path = os.path.join(HERE, sp['slug'] + '.html')
+    # 2026-12-28 (main): a generator must compare its output with the served page
+    # before it writes. The template drifted from the pages (rewritten descriptions,
+    # the tool block moved, a subscribe section and a downloads block added after the
+    # build), so a blind --all would revert all of that. Refuse, print the first
+    # differing lines, and let a human reconcile the template. --force overrides.
+    if os.path.exists(path) and '--force' not in sys.argv:
+        cur = open(path, encoding='utf-8').read()
+        if cur != html:
+            import difflib
+            d = list(difflib.unified_diff(cur.splitlines(), html.splitlines(),
+                                          fromfile=sp['slug'] + '.html (served)',
+                                          tofile=sp['slug'] + '.html (generated)', lineterm='', n=0))
+            print('REFUSED %s :: %d differing lines, first 6:' % (sp['slug'], len(d)))
+            for line in d[:6]:
+                print('   ' + line[:160])
+            return -1
+    open(path, 'w', encoding='utf-8').write(html)
     return len(html)
 
 
