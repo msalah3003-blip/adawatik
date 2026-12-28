@@ -60,6 +60,16 @@
 
 <div id="ow-tool">
 <div class="card calc">
+    <div class="field" style="margin:0 0 14px">
+      <span style="display:block;margin:0 0 6px;font-weight:700">نوع الفايدة</span>
+      <label style="display:inline-flex;align-items:center;gap:6px;margin-inline-end:18px;font-weight:600">
+        <input type="radio" name="lt" value="dim" checked> متناقصة (على الرصيد المتبقي)
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600">
+        <input type="radio" name="lt" value="flat"> ثابتة (flat)
+      </label>
+      <p style="margin:8px 0 0;font-size:.9rem;color:#475569">النوعين مش نفس الحاجة: على ١٠٠ ألف و٦٠ شهر و١٢٪ الفرق بينهم حوالي ٢٦٬٥٣٣ جنيه في إجمالي السداد. اختار اللي مكتوب في عرض البنك بتاعك.</p>
+    </div>
     <div class="grid">
       <div class="field">
         <label for="p">مبلغ القرض (جنيه)</label>
@@ -237,17 +247,29 @@
     if (!P || P < 1000){ A.showError(out, 'اكتب مبلغ القرض (1000 جنيه على الأقل).'); return; }
     if (isNaN(rate) || rate < 0 || rate > 100){ A.showError(out, 'اكتب فايدة سنوية بين 0 و100.'); return; }
     if (!n || n < 1 || n > 360){ A.showError(out, 'المدة لازم تكون بين شهر و360 شهر.'); return; }
+    var kindEl = document.querySelector('input[name="lt"]:checked');
+    var kind = kindEl ? kindEl.value : 'dim';
     var i = rate / 1200;
-    var m = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
-    var total = m * n;
+    var m, total, note;
+    if (kind === 'flat') {
+      var years = n / 12;
+      var interestFlat = P * (rate / 100) * years;
+      total = P + interestFlat;
+      m = total / n;
+      note = 'الحساب بفايدة ثابتة (flat) على أصل المبلغ طول المدة. دي الطريقة اللي بيستخدمها بعض البنوك في القروض الشخصية.';
+    } else {
+      m = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+      total = m * n;
+      note = 'الحساب بفايدة متناقصة على الرصيد المتبقي: الفايدة بتتحسب على اللي فاضل من القرض، فبتقل كل شهر.';
+    }
     var interest = total - P;
     A.showResult(out,
-      '<div class="big">القسط الشهري: ' + A.n(m, 0) + ' جنيه</div><ul>' +
+      '<div class="big">القسط الشهري: ' + A.n(m, 2) + ' جنيه</div><ul>' +
       '<li>إجمالي المدفوع: <strong>' + A.n(total, 0) + ' جنيه</strong></li>' +
       '<li>إجمالي الفوايد: <strong>' + A.n(interest, 0) + ' جنيه</strong></li>' +
       '<li>نسبة الفوايد من القرض: ' + A.n(interest / P * 100, 1) + '%</li>' +
       '<li>المدة: ' + n + ' شهر (' + A.n(n / 12, 1) + ' سنة)</li></ul>' +
-      '<p style="margin:10px 0 0;font-size:15px">الحساب بفايدة متناقصة على الرصيد. لو البنك بيحسب فايدة ثابتة (flat) الرقم هيبقى أعلى، راجع نوع الفايدة مع البنك.</p>');
+      '<p style="margin:10px 0 0;font-size:15px">' + note + ' إحنا منحسبش نسبة الفايدة — النسبة اللي بتكتبها هي اللي في عرض البنك، والرقم تقديري مش نصيحة.</p>');
   });
 })();
 </script>
