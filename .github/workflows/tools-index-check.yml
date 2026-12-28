@@ -1,0 +1,52 @@
+name: tools-index-check
+
+# صفحة /adawatik/ هي «كل الأدوات». الأداة الجديدة بتتنسى منها بسهولة،
+# وده بيخلي الزائر يدخل الفهرس وميلاقيش الأداة اللي إحنا لسه منشرينها.
+# الخطوة دي بتفشل لو فيه ملف أداة في الجذر مش متلينك من index.html.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '.github/workflows/tools-index-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every tool page is linked from index.html
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, os, re, sys
+          index = open('index.html', encoding='utf-8').read()
+          linked = set(re.findall(r'href="/adawatik/([a-z0-9._-]+\.html)"', index))
+          linked |= set(re.findall(r'href="([a-z0-9._-]+\.html)"', index))
+
+          # صفحات مش أدوات: صفحات الموقع نفسه وملفات القوالب والنسخ المكررة.
+          skip = {
+              'index.html', 'all-pages.html', 'archive.html', 'about.html',
+              'contact.html', 'privacy.html', 'disclaimer.html', '404.html',
+              '_block_ar.html', '_block_en.html', 'preview-package-gate.html',
+          }
+          missing = []
+          for p in sorted(glob.glob('*.html')):
+              if p in skip:
+                  continue
+              if p not in linked:
+                  missing.append(p)
+
+          if missing:
+              print('::error::tool pages missing from index.html: ' + ', '.join(missing))
+              for p in missing:
+                  print('  - ' + p)
+              sys.exit(1)
+          print('ok: %d tool pages, all linked from index.html' % len(glob.glob('*.html')))
+          PY
