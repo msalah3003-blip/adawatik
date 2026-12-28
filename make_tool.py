@@ -82,6 +82,7 @@ def page(sp, sk, fields_html, js):
   </div>
 </div><!-- /ow-tool -->
 {sp['sections']}
+{sp.get('related','')}
 </main>
 """
     scripts = f"""{sk['footer']}<script src="/adawatik/app.js?v=2"></script>
