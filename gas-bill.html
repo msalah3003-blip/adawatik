@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+
+
+<link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-180.png">
+<meta property="og:image" content="https://msalah3003-blip.github.io/oneworld-explained/brand/8-og-1200x630-032cd484.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة فاتورة الغاز الطبيعي المنزلية بالشرائح — أدواتك · عالم واحد</title>
+<meta name="description" content="فاتورة الغاز الطبيعي المنزلية: الحساب خطوة خطوة على الشرائح الثلاث (6 و8 و12 جنيه للمتر)، والحساب العكسي من الفاتورة للاستهلاك.">
+<meta property="og:title" content="حاسبة فاتورة الغاز الطبيعي المنزلية">
+<meta property="og:description" content="فاتورة الغاز الطبيعي المنزلية: الحساب خطوة خطوة على الشرائح الثلاث (6 و8 و12 جنيه للمتر)، والحساب العكسي من الفاتورة للاستهلاك.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة فاتورة الغاز الطبيعي المنزلية", "url": "https://msalah3003-blip.github.io/adawatik/gas-bill.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
+</script>
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/gas-bill.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/gas-bill.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/gas-bill.html">
+</head>
+<body>
+<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" style="font-weight:700">العربية</span></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">كل الأدوات</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+    <a href="/adawatik/contact.html">تواصل</a>
+    <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / فاتورة الغاز</p>
+  <h1>فاتورة الغاز الطبيعي المنزلية بالشرائح</h1>
+  <p class="lead">الغاز المنزلي بيتحسب على ثلاث شرائح، وكل متر مكعب بياخد سعر شريحته. اكتب استهلاكك، أو اكتب قيمة الفاتورة وهيطلعلك الاستهلاك.</p>
+
+<div id="ow-tool">
+  <div class="card calc">
+    <div class="grid">
+      <div class="field"><label for="m3">استهلاك الشهر (متر مكعب)</label><input type="number" id="m3" inputmode="decimal" step="any" placeholder="40"></div>
+      <div class="field"><label for="extra">رسوم ودمغة من فاتورتك (اختياري)</label><input type="number" id="extra" inputmode="decimal" step="any" placeholder="سيبها فاضية لو مش عارفها"></div>
+    </div>
+    <div class="actions"><button type="button" id="go">احسب الفاتورة</button></div>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+  </div>
+</div><!-- /ow-tool -->
+
+<div id="ow-tool2" style="margin-top:18px">
+  <div class="card calc">
+    <div class="grid">
+      <div class="field"><label for="bill">أو: الفاتورة عندك كام جنيه؟</label><input type="number" id="bill" inputmode="decimal" step="any" placeholder="300"></div>
+    </div>
+    <div class="actions"><button type="button" id="go2">اعكس الحساب</button></div>
+    <div class="result" id="out2" hidden aria-live="polite"></div>
+  </div>
+</div><!-- /ow-tool2 -->
+
+  <h2>الشرائح الثلاث</h2>
+  <table>
+    <tr><th>الاستهلاك الشهري</th><th>سعر المتر المكعب</th></tr>
+    <tr><td>من صفر لحد 30 متر</td><td>6 جنيهات</td></tr>
+    <tr><td>أكتر من 30 لحد 60 متر</td><td>8 جنيهات</td></tr>
+    <tr><td>أكتر من 60 متر</td><td>12 جنيهًا</td></tr>
+  </table>
+  <p>الأسعار دي سارية من مارس 2026، وقبلها كانت 5 و6 و9 جنيهات للمتر.</p>
+
+  <h2>مثال بالأرقام</h2>
+  <p>40 متر مكعب: أول 30 متر × 6 = 180 جنيه، والعشرة اللي بعدهم × 8 = 80 جنيه، يبقى <b>260 جنيه</b> قبل أي رسوم.</p>
+  <p>ولو الاستهلاك 75 متر: 30×6 = 180، و30×8 = 240، و15×12 = 180، يبقى <b>600 جنيه</b>.</p>
+
+  <h2>خد بالك</h2>
+  <p>الحساب ده للاستهلاك بس. الفاتورة الحقيقية بيزيد عليها رسوم خدمة العملاء والدمغة والضرائب، ودي مفيش رقم رسمي منشور واحد نقدر نتحقق منه، عشان كده فيه خانة فوق تكتب فيها الرقم اللي في فاتورتك لو عارفه.</p>
+
+  <h2>المصادر</h2>
+  <ul>
+    <li>قرار لجنة تسعير المواد البترولية في مارس 2026: الأسعار بقت 6 و8 و12 جنيهًا للمتر بدل 5 و6 و9، بحدود 30 و60 متر مكعب (القاهرة مباشر، ديسمبر ٢٠٢٦).</li>
+    <li>الوطن، ١ ديسمبر ٢٠٢٦: نفس الشرائح الثلاث، وبتقول إن الفاتورة بيزيد عليها رسوم خدمة ودمغة وضرائب.</li>
+    <li>فُلوس، ٢٣ أكتوبر ٢٠٢٦: جدول الشرائح وأمثلة الحساب.</li>
+    <li>جهاز تنظيم أنشطة سوق الغاز: دليل «إرشادات فهم فاتورة الغاز الطبيعي» (المحتوى صورة، مفيهوش أرقام نصية).</li>
+  </ul>
+  <p style="font-size:14px;opacity:.8">آخر تحقق: ٢٨ ديسمبر ٢٠٢٦. الحساب بيتم في متصفحك.</p>
+
+<section class="read-more-inline" style="margin:26px 0 0;padding:16px 18px;background:#f7f7f8;border:1px solid #e6e6e8;border-radius:14px">
+  <h2 style="font-size:19px;margin:0 0 10px">اقرأ كمان</h2>
+  <ul style="margin:0;padding-inline-start:20px;line-height:1.9">
+      <li><a href="/adawatik/electricity-bill.html">حاسبة فاتورة الكهرباء المنزلية بالشرائح</a></li>
+      <li><a href="/adawatik/appliance-kwh.html">حاسبة استهلاك الكهرباء لجهاز</a></li>
+      <li><a href="/adawatik/net-salary.html">حاسبة صافي الراتب بالخطوات</a></li>
+  </ul>
+</section>
+</div>
+</main>
+
+<footer class="site">
+<div class="wrap wide">
+  <span>أدواتك — حاسبات ومحولات بالعربي.</span>
+  <a href="/adawatik/about.html">عن الموقع</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="/adawatik/contact.html">تواصل</a>
+  <span class="spacer">آخر تحديث: 6 ديسمبر 2026</span>
+</div><!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+
+<p class="ow-network-link" style="margin:18px 0 0;font-size:14px"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">على رأس كل دقيقة — أخبار مشروحة بالعربي بمصادرها</a></p>
+<p class="twin-blog-link" style="margin:18px 0 0;font-size:14px"><a href="https://adawatik-tools.blogspot.com/">نسخة بلوجر من أدواتك — نفس الأدوات بنفس الشرح</a></p>
+</footer>
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+function nf(x,d){ if(!isFinite(x)) return '—'; return Number(x.toFixed(d)).toLocaleString('en-US'); }
+function gasCost(m){
+  var SL=[[0,30,6],[30,60,8],[60,Infinity,12]], total=0, lines=[], i;
+  for(i=0;i<SL.length;i++){
+    if(m<=SL[i][0]) break;
+    var units=Math.min(m,SL[i][1])-SL[i][0];
+    if(units<=0) continue;
+    var cost=units*SL[i][2];
+    total+=cost;
+    lines.push(nf(units,1)+' م3 × '+nf(SL[i][2],0)+' = '+nf(cost,2));
+  }
+  return {total:total, lines:lines};
+}
+document.getElementById('go').addEventListener('click',function(){
+  var OUT=document.getElementById('out');
+  var m=parseFloat(document.getElementById('m3').value);
+  var ex=parseFloat(document.getElementById('extra').value);
+  if(!isFinite(ex)||ex<0) ex=0;
+  if(!isFinite(m)||m<0){ window.Adawatik.showError(OUT,'اكتب استهلاك الشهر بالمتر المكعب.'); return; }
+  if(m>10000){ window.Adawatik.showError(OUT,'الرقم كبير جداً، راجع عدادك.'); return; }
+  var r=gasCost(m);
+  var html='<b>الفاتورة: '+nf(r.total+ex,2)+' جنيه</b><br>';
+  for(var i=0;i<r.lines.length;i++) html+=r.lines[i]+'<br>';
+  if(ex>0) html+='رسوم ودمغة: '+nf(ex,2)+' جنيه<br>';
+  if(m<=30) html+='الشريحة اللي بعدها بتبدأ عند 30 متر مكعب';
+  else if(m<=60) html+='الشريحة اللي بعدها بتبدأ عند 60 متر مكعب';
+  else html+='إنت في الشريحة التالتة (فوق 60 متر)';
+  window.Adawatik.showResult(OUT,html);
+});
+document.getElementById('go2').addEventListener('click',function(){
+  var OUT=document.getElementById('out2');
+  var b=parseFloat(document.getElementById('bill').value);
+  if(!isFinite(b)||b<0){ window.Adawatik.showError(OUT,'اكتب قيمة الفاتورة بالجنيه.'); return; }
+  var best=0;
+  for(var k=0;k<=5000;k++){ if(gasCost(k).total<=b+0.005) best=k; else break; }
+  var r=gasCost(best);
+  var html='<b>استهلاك حوالي '+nf(best,1)+' متر مكعب</b><br>'+nf(b,2)+' جنيه معناها استهلاك '+nf(best,1)+' م3، قيمته '+nf(r.total,2)+' جنيه قبل الرسوم.';
+  window.Adawatik.showResult(OUT,html);
+});
+</script>
+
+</body>
+</html>
