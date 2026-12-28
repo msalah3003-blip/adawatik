@@ -1,0 +1,64 @@
+name: gold-price-cross-check
+
+# حاسبة الذهب بتقرا السعر وقت العرض من gold-api، ومفيش رقم مكتوب في الـHTML.
+# الخطوة دي بتحمي من حالة واحدة: إن المصدر يبقى غلط أو متجمّد من غير ما حد ياخد باله.
+#
+# القاعدة (من #1498/#1502): نقارن gold-api (سبوت) بـ Yahoo GC=F (فيوتشرز).
+# الفرق الطبيعي بينهم أقل من ٠٫٥٪، فالحد ٢٪ بيمسك العطل مش التذبذب.
+# لو الفرق أكبر من ٢٪ أو أي مصدر وقع → الـworkflow بيفشل بصوت عالي.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gold.html'
+      - '.github/workflows/gold-check.yml'
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cross-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Compare gold-api spot against Yahoo GC=F
+        run: |
+          set -euo pipefail
+          UA='Mozilla/5.0 (compatible; gold-check/1.0)'
+
+          SPOT_JSON=$(curl -sfL --retry 3 --retry-delay 4 -A "$UA" \
+            'https://api.gold-api.com/price/XAU' || true)
+          if [ -z "$SPOT_JSON" ]; then
+            echo "::error::gold-api returned nothing — the page will show 'price unavailable'"
+            exit 1
+          fi
+          SPOT=$(printf '%s' "$SPOT_JSON" | grep -oE '"price"[[:space:]]*:[[:space:]]*[0-9.]+' | head -1 | grep -oE '[0-9.]+$')
+          UPDATED=$(printf '%s' "$SPOT_JSON" | grep -oE '"updatedAt"[[:space:]]*:[[:space:]]*"[^"]+"' | head -1 | sed 's/.*"\([^"]*\)"$/\1/')
+          echo "spot=$SPOT updatedAt=$UPDATED"
+
+          FUT_JSON=$(curl -sfL --retry 3 --retry-delay 4 -A "$UA" \
+            'https://query1.finance.yahoo.com/v8/finance/chart/GC=F?interval=1d&range=1d' || true)
+          FUT=$(printf '%s' "$FUT_JSON" | grep -oE '"regularMarketPrice"[[:space:]]*:[[:space:]]*[0-9.]+' | head -1 | grep -oE '[0-9.]+$')
+          if [ -z "$FUT" ]; then
+            echo "::error::Yahoo GC=F returned no price — cannot cross-check"
+            exit 1
+          fi
+          echo "futures=$FUT"
+
+          DIFF=$(python3 - "$SPOT" "$FUT" <<'PY'
+          import sys
+          s, f = float(sys.argv[1]), float(sys.argv[2])
+          print(abs(s - f) / f * 100)
+          PY
+          )
+          echo "diff=${DIFF}%"
+          if python3 -c "import sys; sys.exit(0 if float('$DIFF') <= 2.0 else 1)"; then
+            echo "OK: within 2%"
+          else
+            echo "::error::gold-api and Yahoo GC=F differ by ${DIFF}% (limit 2%) — price source suspect"
+            exit 1
+          fi
