@@ -4,3 +4,8 @@
 # preview-package-gate.html: an internal QA gate for the generated tool pages.
 # It is live (200) but it is not content for readers, so it stays unindexed.
 preview-package-gate.html
+
+# all-pages.html: an index of links the sitemap already declares. Listing it
+# would tell a crawler the site has a page whose content is the link list,
+# which is not content. The pages it links to are in the sitemap themselves.
+all-pages.html
