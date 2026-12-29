@@ -63,6 +63,16 @@ body > iframe[style*="fixed"], body > div[style*="fixed"]{
 <main><div class="wrap wide">
   <h1>حاسبات ومحولات بالعربي</h1>
   <p class="lead">60 أداة تشتغل في متصفحك من غير تسجيل ومن غير ما ترفع بياناتك لأي مكان، وكلها مفتوحة من غير اشتراك في أي قناة. كل أداة مكتوب فيها إزاي الرقم بيتحسب، ومصدر المعادلة، وتاريخ آخر تحديث.</p>
+<section class="price-today" aria-label="سعر اليوم" style="margin:26px 0 8px;padding:18px;border:1px solid rgba(0,0,0,.12);border-radius:16px;background:#f7faf9">
+  <h2 style="margin:0 0 4px;font-size:22px">سعر اليوم</h2>
+  <p style="margin:0 0 14px;font-size:15px;color:#4b5b57">الأرقام اللي الناس بتدوّر عليها كل يوم — السعر بيتقرا وقت فتح الصفحة، ومصدره وتاريخ تحديثه مكتوبين جوّه.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+    <a href="/adawatik/gold.html" style="display:block;padding:14px 16px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:12px;text-decoration:none;color:#0f172a;font-weight:800">سعر الذهب اليوم<span style="display:block;margin-top:4px;font-weight:400;font-size:14px;color:#4b5b57">عيار ٢١ و٢٤ و٢٢ و١٨ و١٤ بالجنيه</span></a>
+    <a href="/adawatik/price-eur.html" style="display:block;padding:14px 16px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:12px;text-decoration:none;color:#0f172a;font-weight:800">سعر اليورو اليوم<span style="display:block;margin-top:4px;font-weight:400;font-size:14px;color:#4b5b57">بالجنيه المصري ووقت التحديث</span></a>
+    <a href="/adawatik/price-sar.html" style="display:block;padding:14px 16px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:12px;text-decoration:none;color:#0f172a;font-weight:800">سعر الريال السعودي اليوم<span style="display:block;margin-top:4px;font-weight:400;font-size:14px;color:#4b5b57">بالجنيه المصري ووقت التحديث</span></a>
+    <a href="/adawatik/electricity-price.html" style="display:block;padding:14px 16px;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:12px;text-decoration:none;color:#0f172a;font-weight:800">سعر الكهرباء في مصر<span style="display:block;margin-top:4px;font-weight:400;font-size:14px;color:#4b5b57">الشرائح السبعة بأرقام أغسطس 2026</span></a>
+  </div>
+</section>
 <!-- chrome:start -->
 <style>
 /* findability chrome: icons, contents, filter. Chrome only, no new copy. */
@@ -409,22 +419,6 @@ body > iframe[style*="fixed"], body > div[style*="fixed"]{
       <svg class="tool-ico" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 .4 2 1.4 3 2 3 0-3 0-5 1-8z"/></svg><h2>فاتورة الغاز الطبيعي</h2>
       <p>الشرائح الثلاث من مارس 2026: 6 و8 و12 جنيه للمتر، وكل متر بسعر شريحته، والحساب العكسي من الفاتورة للاستهلاك.</p>
       <span class="go">احسب فاتورتك ←</span>
-    </a>
-    
-    <a class="tool-card" href="/adawatik/electricity-price.html">
-      <svg class="tool-ico" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><h2>سعر الكهرباء في مصر</h2>
-      <p>شرائح الكهرباء المنزلية بأسعار أغسطس ٢٠٢٦ بالسنت والقرش: ٦٨ قرش لأول ٥٠ كيلوواط، و٨٧٫٣٦ بعدها، وصولًا إلى ٢٨٩ قرشًا فوق ١٠٠٠.</p>
-      <span class="go">شوف الشرائح ←</span>
-    </a>
-    <a class="tool-card" href="/adawatik/price-eur.html">
-      <svg class="tool-ico" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15 9.5A3.5 3.5 0 0 0 9 12a3.5 3.5 0 0 0 6 2.5M8.5 11h5M8.5 13h5"/></svg><h2>سعر اليورو اليوم</h2>
-      <p>سعر اليورو بالجنيه المصري من مصدر صرف مباشر، مع وقت تحديث السعر وجدول فروق البنوك.</p>
-      <span class="go">شوف السعر ←</span>
-    </a>
-    <a class="tool-card" href="/adawatik/price-sar.html">
-      <svg class="tool-ico" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 15c1-1 2-1.5 3-1.5s2 .5 3 1.5M9 9.5h6M9 12h4"/></svg><h2>سعر الريال السعودي اليوم</h2>
-      <p>سعر الريال السعودي بالجنيه المصري من مصدر صرف مباشر، مع وقت تحديث السعر وجدول فروق البنوك.</p>
-      <span class="go">شوف السعر ←</span>
     </a>
     <a class="tool-card" href="/adawatik/appliance-kwh.html">
       <svg class="tool-ico" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h2m3 0h3"/></svg><h2>استهلاك الكهرباء لجهاز</h2>
