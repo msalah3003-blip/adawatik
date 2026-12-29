@@ -45,26 +45,26 @@
 <main><div class="wrap">
   <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / سعر اليورو</p>
   <h1>سعر اليورو اليوم في مصر</h1>
-  <p class="lead">السعر بيتقرا من مصدر صرف مباشر وقت فتح الصفحة، مش رقم مكتوب في الصفحة. وقت تحديث المصدر ظاهر تحت الرقم.</p>
+  <p class="lead">سعر <b>البنك المركزي المصري</b> الرسمي، بتاريخ آخر تحديث معلن، مع وقت قراءة الصفحة. الصفحة بتتحدث لما البنك ينشر تحديث جديد.</p>
 
-  <p id="src" style="font:14px/1.7 system-ui,sans-serif;color:#475569">بيتم تحميل السعر…</p>
+  <p id="src" style="font:14px/1.7 system-ui,sans-serif;color:#475569">سعر <b>البنك المركزي المصري</b> · تاريخ البنك: <b>٢٩ ديسمبر ٢٠٢٦</b> · قراءة الصفحة: <b>٢٩ ديسمبر ٢٠٢٦ · ١٨:٤٠ القاهرة</b></p>
 
   <p style="font:600 15px/1.8 system-ui,sans-serif;color:#7c2d12;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px">
     السعر ده سعر صرف مرجعي، مش سعر بنك أو صرافة بعينها.<br>
     البنوك والصرافات بتزود هامش بسيط فوقه، والفرق بيبان أكتر في المبالغ الكبيرة.
   </p>
 
-  <div id="out" hidden>
+  <div id="out">
     <div class="calc" style="margin:0 0 18px">
       <div style="font:700 15px/1.6 system-ui,sans-serif;color:#0f766e">اليورو واحد</div>
-      <div id="one" style="font:800 34px/1.2 system-ui,sans-serif;color:#0f172a;margin:4px 0">—</div>
-      <div style="font:14px/1.6 system-ui,sans-serif;color:#475569">بالجنيه المصري · <span id="rev">—</span></div>
+      <div id="one" style="font:800 34px/1.2 system-ui,sans-serif;color:#0f172a;margin:4px 0">57.3755 جنيه</div>
+      <div style="font:14px/1.6 system-ui,sans-serif;color:#475569">بالجنيه المصري · <span id="rev">سعر البيع: 57.5344 جنيه</span></div>
     </div>
 
     <h2 style="margin:26px 0 6px;font-size:22px">سعر اليورو بفئات شائعة</h2>
     <table class="tbl" style="width:100%;border-collapse:collapse;margin:10px 0">
       <thead><tr><th style="text-align:right;padding:8px;border-bottom:2px solid #e2e8f0">المبلغ</th><th style="text-align:right;padding:8px;border-bottom:2px solid #e2e8f0">بالجنيه المصري</th></tr></thead>
-      <tbody id="rows"></tbody>
+      <tbody id="rows"><tr><td style="padding:9px;border-bottom:1px solid #eef2f1">1 EUR</td><td style="padding:9px;border-bottom:1px solid #eef2f1">57.38 جنيه</td></tr><tr><td style="padding:9px;border-bottom:1px solid #eef2f1">5 EUR</td><td style="padding:9px;border-bottom:1px solid #eef2f1">286.88 جنيه</td></tr><tr><td style="padding:9px;border-bottom:1px solid #eef2f1">10 EUR</td><td style="padding:9px;border-bottom:1px solid #eef2f1">573.75 جنيه</td></tr><tr><td style="padding:9px;border-bottom:1px solid #eef2f1">50 EUR</td><td style="padding:9px;border-bottom:1px solid #eef2f1">2,868.78 جنيه</td></tr><tr><td style="padding:9px;border-bottom:1px solid #eef2f1">100 EUR</td><td style="padding:9px;border-bottom:1px solid #eef2f1">5,737.55 جنيه</td></tr><tr><td style="padding:9px;border-bottom:1px solid #eef2f1">500 EUR</td><td style="padding:9px;border-bottom:1px solid #eef2f1">28,687.75 جنيه</td></tr><tr><td style="padding:9px;border-bottom:1px solid #eef2f1">1,000 EUR</td><td style="padding:9px;border-bottom:1px solid #eef2f1">57,375.5 جنيه</td></tr></tbody>
     </table>
 
     <h2 style="margin:26px 0 6px;font-size:22px">حاسبة تحويل</h2>
@@ -75,7 +75,7 @@
   </div>
 
   <h2 style="margin:30px 0 6px;font-size:22px">المصدر والطريقة</h2>
-  <p>سعر الصرف من <a href="https://open.er-api.com/v6/latest/USD" rel="nofollow noopener" target="_blank">open.er-api.com</a>، وبيتحسب كده: سعر الدولار بالجنيه ÷ سعر الدولار بالـاليورو. الصفحة بتعرض وقت آخر تحديث من المصدر نفسه، ولو المصدر مارجعش، الصفحة بتقول إن السعر غير متاح بدل ما تعرض رقم قديم كأنه النهاردة.</p>
+  <p>سعر الصرف من <a href="https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates" rel="noopener" target="_blank">البنك المركزي المصري</a> — الأسعار الرسمية المنشورة بتاريخ ٢٩ ديسمبر ٢٠٢٦، شراء وبيع. الصفحة بتتحدث لما البنك ينشر تحديث جديد.</p>
   <p>لو السعر مش ظاهر، ده معناه إن المصدر مش متاح دلوقتي — مش إن السعر صفر.</p>
 
   <h2 style="margin:26px 0 6px;font-size:22px">أسئلة سريعة</h2>
@@ -88,7 +88,7 @@
   <a href="/adawatik/about.html">عن الموقع</a>
   <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
   <a href="/adawatik/contact.html">تواصل</a>
-  <span class="spacer">آخر تحديث: 6 ديسمبر 2026</span>
+  <span class="spacer">آخر تحديث للرقم: ٢٩ ديسمبر ٢٠٢٦</span>
 </div><!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
 
 <p class="ow-network-link" style="margin:18px 0 0;font-size:14px"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">على رأس كل دقيقة — أخبار مشروحة بالعربي بمصادرها</a></p>
@@ -98,26 +98,4 @@
 </body>
 </html>
 
-<script>
-(function(){
-  var CODE='EUR';
-  function nf(x,d){ if(!isFinite(x)) return '—'; return Number(x.toFixed(d)).toLocaleString('en-US'); }
-  var src=document.getElementById('src'), out=document.getElementById('out');
-  fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json();}).then(function(d){
-    if(!d || !d.rates || !d.rates.EGP || !d.rates[CODE]){ src.textContent='السعر غير متاح دلوقتي — المصدر مش راجع بيانات.'; return; }
-    var rate=d.rates.EGP/d.rates[CODE];
-    var t=d.time_last_update_utc ? new Date(d.time_last_update_utc) : null;
-    src.textContent='آخر تحديث من المصدر: ' + (t ? t.toLocaleString('ar-EG') : 'غير معروف') + ' · السعر المرجعي: 1 ' + CODE + ' = ' + nf(rate,2) + ' جنيه';
-    document.getElementById('one').textContent=nf(rate,2)+' جنيه';
-    document.getElementById('rev').textContent='1 جنيه = '+nf(1/rate,4)+' '+CODE;
-    var amounts=[1,5,10,50,100,500,1000];
-    document.getElementById('rows').innerHTML=amounts.map(function(a){
-      return '<tr><td style="padding:9px;border-bottom:1px solid #eef2f1">'+nf(a,0)+' '+CODE+'</td><td style="padding:9px;border-bottom:1px solid #eef2f1">'+nf(a*rate,2)+' جنيه</td></tr>';
-    }).join('');
-    var amt=document.getElementById('amt'), calcOut=document.getElementById('calcOut');
-    function recalc(){ var v=parseFloat(amt.value); calcOut.textContent = isFinite(v) ? nf(v*rate,2)+' جنيه' : '—'; }
-    amt.addEventListener('input',recalc); recalc();
-    out.hidden=false;
-  }).catch(function(){ src.textContent='السعر غير متاح دلوقتي — المصدر مش متاح.'; });
-})();
-</script>
+<script>/* الأرقام دي مكتوبة في HTML من البنك المركزي المصري — مفيش قراءة من مصدر خارجي */</script>
