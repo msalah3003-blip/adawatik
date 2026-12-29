@@ -46,7 +46,7 @@
 <main><div class="wrap">
   <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / محول العملات</p>
   <h1>حاسبة تحويل العملات</h1>
-  <p class="lead">سعر الصرف بيتقرأ من مصدر مباشر، وتاريخ تحديث السعر بيظهر تحت النتيجة. السعر ده مرجعي، وسعر البنك أو الصرافة بيختلف عنه بشوية.</p>
+  <p class="lead">سعر الصرف من البنك المركزي المصري بتاريخ معلن، وتاريخه بيظهر تحت النتيجة. السعر ده مرجعي، وسعر البنك أو الصرافة بيختلف عنه بشوية.</p>
 
 
 <div dir="ltr" style="text-align:center;margin:18px auto;max-width:300px;overflow:hidden;">
@@ -211,7 +211,8 @@
 
 
 <section class="read-more-inline" style="margin:26px 0 0;padding:16px 18px;background:#f7f7f8;border:1px solid #e6e6e8;border-radius:14px">
-  <h2 style="font-size:19px;margin:0 0 10px">اقرأ كمان</h2>
+  <p style="margin:18px 0;padding:12px 14px;background:#f2f5f4;border:1px solid #dbe4e8;border-radius:10px;font-size:14.5px;line-height:1.9"><b>عايز سعر عملة واحدة بالتفصيل؟</b> <a href="/adawatik/price-eur.html">سعر اليورو</a> · <a href="/adawatik/price-sar.html">سعر الريال السعودي</a> · <a href="/adawatik/gold.html">سعر الذهب عالميًا محوَّل</a></p>
+<h2 style="font-size:19px;margin:0 0 10px">اقرأ كمان</h2>
   <ul style="margin:0;padding-inline-start:20px;line-height:1.9">
       <li><a href="/adawatik/vat.html">حاسبة الضريبة والخصم</a></li>
       <li><a href="/adawatik/loan.html">حاسبة القسط الشهري</a></li>
@@ -259,18 +260,18 @@
     if (isNaN(amt) || amt < 0){ A.showError(out, 'اكتب مبلغ صحيح.'); return; }
     var f = from.value, t = to.value;
     A.showResult(out, '<div class="big">جاري جلب السعر...</div>');
-    fetch('https://open.er-api.com/v6/latest/' + f).then(function(r){ return r.json(); }).then(function(d){
-      if (d.result !== 'success' || !d.rates || !d.rates[t]) throw new Error('no rate');
-      var rate = d.rates[t], res = amt * rate;
-      var when = d.time_last_update_utc ? new Date(d.time_last_update_utc) : null;
-      var dateStr = when ? A.dateAr(when) : fmtDate(d.time_last_update_unix ? new Date(d.time_last_update_unix * 1000) : null);
+    Promise.resolve().then(function(){
+      var CBE={USD:[53.7375,53.8762],EUR:[57.3755,57.5344],GBP:[68.7303,68.9238],SAR:[14.3163,14.3555],AED:[14.6308,14.6694],KWD:[173.2071,173.7102],QAR:[14.7037,14.8146],EGP:[1,1]};
+      if(!CBE[f] || !CBE[t]) throw new Error('no rate');
+      var rate = CBE[f][0] / CBE[t][1], res = amt * rate;
+      var dateStr = '٢٩ ديسمبر ٢٠٢٦ (البنك المركزي المصري)';
       A.showResult(out,
         '<div class="big">' + A.n(amt, 2) + ' ' + f + ' = ' + A.n(res, 2) + ' ' + t + '</div><ul>' +
         '<li>سعر الصرف: 1 ' + f + ' = <strong>' + A.n(rate, 4) + ' ' + t + '</strong></li>' +
         '<li>آخر تحديث للسعر عند المصدر: <strong>' + dateStr + '</strong></li>' +
-        '<li>سعر مرجعي (mid-market)، سعر البنك بيختلف.</li></ul>');
+        '<li>سعر البنك المركزي (شراء/بيع)، والصرافة بتزود هامش فوقه.</li></ul>');
     }).catch(function(){
-      A.showError(out, 'تعذّر جلب سعر الصرف دلوقتي. جرّب تاني بعد شوية، أو راجع سعر البنك مباشرة.');
+      A.showError(out, 'السعر مش متاح من البنك المركزي للعملة دي. جرّب الدولار أو اليورو أو الريال، أو شوف صفحات الأسعار.');
     });
   });
 })();

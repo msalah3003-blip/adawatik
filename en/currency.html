@@ -250,16 +250,16 @@
     if (isNaN(amt) || amt < 0){ A.showError(out, 'Enter a valid amount.'); return; }
     var f = from.value, t = to.value;
     A.showResult(out, '<div class="big">Fetching the rate...</div>');
-    fetch('https://open.er-api.com/v6/latest/' + f).then(function(r){ return r.json(); }).then(function(d){
-      if (d.result !== 'success' || !d.rates || !d.rates[t]) throw new Error('no rate');
-      var rate = d.rates[t], res = amt * rate;
-      var when = d.time_last_update_utc ? new Date(d.time_last_update_utc) : null;
-      var dateStr = when ? A.date(when) : fmtDate(d.time_last_update_unix ? new Date(d.time_last_update_unix * 1000) : null);
+    Promise.resolve().then(function(){
+      var CBE={USD:[53.7375,53.8762],EUR:[57.3755,57.5344],GBP:[68.7303,68.9238],SAR:[14.3163,14.3555],AED:[14.6308,14.6694],KWD:[173.2071,173.7102],QAR:[14.7037,14.8146],EGP:[1,1]};
+      if(!CBE[f] || !CBE[t]) throw new Error('no rate');
+      var rate = CBE[f][0] / CBE[t][1], res = amt * rate;
+      var dateStr = '29 December 2026 (Central Bank of Egypt)';
       A.showResult(out,
         '<div class="big">' + A.n(amt, 2) + ' ' + f + ' = ' + A.n(res, 2) + ' ' + t + '</div><ul>' +
         '<li>Exchange rate: 1 ' + f + ' = <strong>' + A.n(rate, 4) + ' ' + t + '</strong></li>' +
         '<li>Rate last updated by the source: <strong>' + dateStr + '</strong></li>' +
-        '<li>Reference (mid-market) rate; your bank will differ.</li></ul>');
+        '<li>Central Bank of Egypt rate (buy/sell); exchanges add a margin.</li></ul>');
     }).catch(function(){
       A.showError(out, "Could not fetch the exchange rate just now. Try again in a while, or check your bank's rate directly.");
     });
