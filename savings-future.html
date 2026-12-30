@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/adawatik/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة قيمة الدفعات الشهرية بعد سنين","url":"https://msalah3003-blip.github.io/adawatik/savings-future.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"description":"بتحوش مبلغ كل شهر؟ شوف هيبقى كام بعد سنين، وكام دفعته من جيبك وكام جت من الفايدة، والفرق لو زودت المبلغ كل سنة، والفرق بين الحساب بالفايدة ومن غيرها."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"كل الأدوات","item":"https://msalah3003-blip.github.io/adawatik/"},{"@type":"ListItem","position":2,"name":"حاسبة قيمة الدفعات الشهرية بعد سنين","item":"https://msalah3003-blip.github.io/adawatik/savings-future.html"}]}]}
+{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة قيمة الدفعات الشهرية بعد سنين","url":"https://msalah3003-blip.github.io/adawatik/savings-future.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"description":"بتحوش مبلغ كل شهر؟ شوف هيبقى كام بعد سنين، وكام دفعته من جيبك وكام جت من الفايدة، والفرق لو زودت المبلغ كل سنة، والفرق بين الحساب بالفايدة ومن غيرها."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"كل الأدوات","item":"https://msalah3003-blip.github.io/adawatik/"},{"@type":"ListItem","position":2,"name":"حاسبة قيمة الدفعات الشهرية بعد سنين","item":"https://msalah3003-blip.github.io/adawatik/savings-future.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الدفعة بتحصل في أول الشهر ولا آخره؟","acceptedAnswer":{"@type":"Answer","text":"الحسبة بتفترض آخر كل شهر. لو بتحوش في أول الشهر، الرقم بيكبر شوية لأن كل دفعة بتاخد فايدة شهر زيادة."}},{"@type":"Question","name":"أقدر أزوّد الدفعة كل سنة؟","acceptedAnswer":{"@type":"Answer","text":"الحاسبة دي بتفترض مبلغ ثابت. لو بتزوّد الدفعة سنويًا، محتاج سيناريو تاني والرقم هيطلع أعلى."}},{"@type":"Question","name":"القيمة بعد سنين بتتحسب إزاي؟","acceptedAnswer":{"@type":"Answer","text":"الدفعة الشهرية × ((١ + الفايدة الشهرية)^عدد الشهور − ١) ÷ الفايدة الشهرية. ١٠٠٠ كل شهر لمدة ٥ سنين بفايدة ١٢٪ = ٨١٦٦٩.٦٧."}}]}]}
 </script>
 <link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/savings-future.html">
 <link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/savings-future.html">
@@ -94,7 +94,14 @@
   <p>1000 كل شهر لمدة 5 سنين بفايدة 12%: 60 دفعة، والقيمة <b>81669.67</b>. دفعت من جيبك 60000، والفايدة ضافت 21669.</p>
   <h2>خد بالك</h2>
   <p>الحسبة بتفترض إن الدفعة بتحصل في آخر كل شهر، وإن النسبة ثابتة. لو بتحوش في أول الشهر، الرقم بيكبر شوية. ولو بتزيد الدفعة كل سنة، استخدم سيناريو تاني — الحاسبة دي بتفترض مبلغ ثابت.</p>
-  <h2>المصدر</h2>
+    <h2>أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>الدفعة بتحصل في أول الشهر ولا آخره؟</summary><p>الحسبة بتفترض آخر كل شهر. لو بتحوش في أول الشهر، الرقم بيكبر شوية لأن كل دفعة بتاخد فايدة شهر زيادة.</p></details>
+    <details><summary>أقدر أزوّد الدفعة كل سنة؟</summary><p>الحاسبة دي بتفترض مبلغ ثابت. لو بتزوّد الدفعة سنويًا، محتاج سيناريو تاني والرقم هيطلع أعلى.</p></details>
+    <details><summary>القيمة بعد سنين بتتحسب إزاي؟</summary><p>الدفعة الشهرية × ((١ + الفايدة الشهرية)^عدد الشهور − ١) ÷ الفايدة الشهرية. ١٠٠٠ كل شهر لمدة ٥ سنين بفايدة ١٢٪ = ٨١٦٦٩.٦٧.</p></details>
+  </div>
+
+<h2>المصدر</h2>
   <p>معادلة حسابية بحتة، مفيش جهة مرجعية خارجية. الحساب كله بيتم في متصفحك ومفيش أرقام بتتبعت لأي مكان.</p>
 
 
