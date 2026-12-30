@@ -151,6 +151,23 @@
     box.querySelector('.pro-share-text').addEventListener('click', function () { copy(resultText(tool), this); });
     box.querySelector('.pro-share-link').addEventListener('click', function () { copy(shareLink(tool), this); });
 
+    /* زرار المشاركة جزء من النتيجة: يختفي معاها لحد أول تفاعل */
+    var hiddenAtLoad = !!tool.querySelector('[data-pro-result].pro-hide');
+    if (hiddenAtLoad) {
+      box.classList.add('pro-hide');
+      var reveal = function () {
+        box.classList.remove('pro-hide');
+        var moreEl = tool.parentNode && tool.parentNode.querySelector('.pro-more');
+        if (moreEl) moreEl.classList.remove('pro-hide');
+        tool.removeEventListener('input', reveal, true);
+        tool.removeEventListener('change', reveal, true);
+        tool.removeEventListener('click', reveal, true);
+      };
+      tool.addEventListener('input', reveal, true);
+      tool.addEventListener('change', reveal, true);
+      tool.addEventListener('click', reveal, true);
+    }
+
     var rel = document.querySelectorAll('.related a');
     if (rel.length) {
       var more = document.createElement('div');
@@ -160,6 +177,7 @@
         links.push('<a href="' + rel[i].getAttribute('href') + '">' + rel[i].textContent.trim() + '</a>');
       }
       more.innerHTML = '<b>حاسبة تانية:</b> ' + links.join(' · ');
+      if (hiddenAtLoad) more.classList.add('pro-hide');
       box.parentNode.insertBefore(more, box.nextSibling);
     }
   }
