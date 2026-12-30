@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة النوم: مواعيد النوم والاستيقاظ على دورات النوم · أدواتك</title>
+<meta name="description" content="اكتب ميعاد صحوك أو نومك، وتطلعلك المواعيد اللي تصحى فيها بين دورات النوم (٩٠ دقيقة) مش في نصها، مع ٤ و٥ و٦ دورات وساعات النوم لكل واحدة. وكل الحساب في متصفحك.">
+<meta name="theme-color" content="#0f766e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css?v=2">
+<link rel="icon" href="/adawatik/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/adawatik/assets/brand/favicon-180.png">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/sleep.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/sleep.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/sleep.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدواتك">
+<meta property="og:title" content="حاسبة النوم: مواعيد النوم والاستيقاظ">
+<meta property="og:description" content="مواعيد تصحى فيها بين دورات النوم، من ٣ لـ٦ دورات، بساعاتها ووقت النوم المناسب لكل واحدة.">
+<meta property="og:url" content="https://msalah3003-blip.github.io/adawatik/sleep.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"حاسبة النوم ودورات النوم","url":"https://msalah3003-blip.github.io/adawatik/sleep.html","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"كل الأدوات","item":"https://msalah3003-blip.github.io/adawatik/"},{"@type":"ListItem","position":2,"name":"حاسبة النوم","item":"https://msalah3003-blip.github.io/adawatik/sleep.html"}]}]}
+</script>
+<style>
+.seg{display:inline-flex;background:#eef2f0;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;padding:9px 16px;border-radius:9px;font-size:15.5px;font-weight:700}
+.seg button[aria-pressed="true"]{background:#fff;color:#0b4f49;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:hover{filter:none;color:#0b4f49}
+.timeline{margin-top:18px}
+.tl-bar{display:flex;gap:4px}
+.tl-bar div{flex:1;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#0b4f49;background:#d7ece8}
+.tl-bar div:nth-child(even){background:#c3e3dd}
+.tl-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));margin-top:16px}
+.sl{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;position:relative}
+.sl.best{border-color:#0f766e;background:#e6f2f0}
+.sl .badge{position:absolute;inset-inline-end:10px;top:10px;font-size:11.5px;font-weight:800;color:#0b4f49;background:#fff;border:1px solid #cfe6e2;border-radius:999px;padding:1px 8px}
+.sl .big{font-size:26px;font-weight:800;color:#0b4f49;line-height:1.25;font-variant-numeric:tabular-nums}
+.sl .cyc{font-size:13px;color:var(--muted)}
+.sl .dur{font-size:14.5px;font-weight:700;margin-top:2px}
+.sl .day{font-size:12px;color:#9d2b47;margin-top:2px}
+.warn{margin-top:14px}
+@media(max-width:520px){.cards{grid-template-columns:repeat(2,1fr)}.seg button{padding:8px 12px;font-size:14.5px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">كل الأدوات</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+    <a href="/adawatik/contact.html">تواصل</a>
+    <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / حاسبة النوم</p>
+  <h1>حاسبة النوم: تصحى امتى وتنام امتى</h1>
+  <p class="lead">النوم بيمشي في دورات حوالي ٩٠ دقيقة. لو صحيت في نص دورة، بتحس بالدخة حتى لو نمت ساعات كفاية. اكتب ميعاد صحوك أو نومك، وشوف المواعيد اللي تصحى فيها بين الدورات.</p>
+
+<div id="ow-tool">
+  <div class="card calc">
+    <div class="seg" role="group" aria-label="نوع الحساب">
+      <button type="button" id="modeWake" aria-pressed="true">عايز أصحى الساعة</button>
+      <button type="button" id="modeSleep" aria-pressed="false">هنام الساعة</button>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="t" id="tLabel">ميعاد الصحيان</label>
+        <input type="time" id="t" value="07:00" step="60">
+        <small id="tHint">الساعة اللي المنبه هيقومك فيها.</small>
+      </div>
+      <div class="field">
+        <label for="lat">بتاخد كام دقيقة عشان تنام؟</label>
+        <input type="number" id="lat" inputmode="numeric" min="0" max="60" step="5" value="15">
+        <small>من ساعة ما تنام في السرير لحد النوم الفعلي. ١٥ دقيقة رقم واقعي.</small>
+      </div>
+    </div>
+    <div class="actions"><button type="button" id="go">احسب مواعيد النوم</button></div>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+
+    <div class="cards" id="cards"></div>
+    <div class="timeline" id="timeline"></div>
+    <p class="warn" id="warn" style="font-size:14px;color:var(--muted)"></p>
+  </div>
+</div><!-- /ow-tool -->
+
+  <h2>إزاي بنحسب</h2>
+  <p>دورة النوم هي اللي بتمشي فيها من نوم خفيف لنوم عميق لـREM وترجع. في الليلة الطبيعية بتمر بـ٤ لـ٦ دورات، ومتوسط الدورة حوالي ٩٠ دقيقة، وأول دورة في الليلة بتكون أقصر (٧٠ لـ١٠٠ دقيقة) والدورات اللي بعدها بتبقى ٩٠ لـ١٢٠. الحاسبة بتستخدم ٩٠ دقيقة، وبتضيف الوقت اللي بتاخده عشان تنام قبل ما تبدأ أول دورة.</p>
+  <p>الحاسبة بتديك ٦ و٥ و٤ و٣ دورات. الكبار محتاجين من ٧ لـ٩ ساعات في الليلة، يعني ٥ أو ٦ دورات هي اللي بتغطي الرقم ده، والباقي للاختيار لما تكون مضغوط.</p>
+
+  <h2>ليه الصحوة في نص الدورة بتتعب</h2>
+  <p>لما المنبه بيرن وانت في نوم عميق، الجسم بيصحى من مرحلة صعبة، فبتحس بدخة وصداع وتقل في أول ساعة. الصحوة بين دورتين بتخليك تصحى من نوم أخف، فالإحساس مختلف حتى لو الساعات أقل بنص ساعة.</p>
+
+  <h2>حاجات تخلي النوم أسهل</h2>
+  <p>نفس ميعاد النوم والصحوة كل يوم، حتى في الويك إند، هو أهم حاجة. ابعد عن الشاشات والكافيين قبل النوم بفترة، وخلّي الأوضة مظلمة وباردة، وطلع من السرير لو ما نمتش في ٢٠ دقيقة وارجع لما تحس بالنعاس. ولو الأرق مستمر أسابيع، أو في شخير عالي مع تعب بالنهار، دي حاجة تتكلم فيها مع دكتور.</p>
+
+  <div class="note warn"><strong>تنبيه:</strong> الحاسبة تقدير عام على متوسط ٩٠ دقيقة للدورة، مش تشخيص ولا خطة علاج. احتياجك للساعات بيختلف بالسن والنشاط والحالة الصحية.</div>
+
+  <h2>أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>يعني إيه «دورة نوم»؟</summary><p>مرحلة كاملة بتعدي فيها من نوم خفيف (N1 وN2) لنوم عميق (N3) لنوم حركة العين السريعة (REM)، وبعدها بتصحى صحوة قصيرة أو بتدخل الدورة اللي بعدها. طولها في المتوسط ٩٠ دقيقة.</p></details>
+    <details><summary>أحسب على ٥ دورات ولا ٦؟</summary><p>لو بتنام ٧ لـ٩ ساعات، ٥ أو ٦ دورات مناسبين. جرّب أسبوع على ٥ وشوف إحساسك، ولو لسه تعبان جرّب ٦. الرقم اللي يخليك تصحى نشيط هو الصح ليك.</p></details>
+    <details><summary>ليه الحاسبة بتضيف ربع ساعة؟</summary><p>لأن مفيش حد بينام في اللحظة اللي بيحط راسه فيها على المخدة. الوقت ده اسمه «وقت النوم الكامن»، وبتقدر تغيّره من ٠ لـ٦٠ دقيقة حسب حالتك.</p></details>
+    <details><summary>لو صحيت قبل المنبه بدقايق؟</summary><p>ده غالبًا لأنك خلصت دورة. سيبها، مفيش داعي ترجع تنام لو حاسس إنك مرتاح، لأن الرجوع في نص دورة جديدة بيخليك تقوم متعب.</p></details>
+    <details><summary>بياناتي بتتبعت لحد؟</summary><p>لأ. مفيش سيرفر ولا API، والمواعيد بتتحسب في متصفحك، ومفيش حاجة بتتسجل.</p></details>
+  </div>
+
+  <div class="source">
+    <b>المصادر:</b> NHS، صفحة الأرق: البالغين محتاجين من ٧ لـ٩ ساعات نوم في الليلة (<a href="https://www.nhs.uk/conditions/insomnia/" rel="nofollow noopener" target="_blank">nhs.uk</a>). Sleep Foundation، مراحل النوم: من ٤ لـ٦ دورات في الليلة، ومتوسط الدورة ٩٠ دقيقة، وأول دورة من ٧٠ لـ١٠٠ دقيقة (<a href="https://www.sleepfoundation.org/stages-of-sleep" rel="nofollow noopener" target="_blank">sleepfoundation.org</a>). آخر تحديث للصفحة: ٣٠ ديسمبر ٢٠٢٦.
+  </div>
+
+  <div class="related">
+    <h3>أدوات قريبة</h3>
+    <ul>
+      <li><a href="/adawatik/bmr.html">حاسبة سعرات الراحة</a></li>
+      <li><a href="/adawatik/bmi.html">حاسبة كتلة الجسم</a></li>
+      <li><a href="/adawatik/exam-countdown.html">كام يوم باقي على الامتحان</a></li>
+      <li><a href="/adawatik/date-diff.html">حاسبة الفرق بين تاريخين</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site">
+<div class="wrap wide">
+  <span>أدواتك — حاسبات ومحولات بالعربي.</span>
+  <a href="/adawatik/about.html">عن الموقع</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="/adawatik/contact.html">تواصل</a>
+  <span class="spacer">آخر تحديث: ٣٠ ديسمبر ٢٠٢٦</span>
+</div>
+</footer>
+
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  'use strict';
+  var CYCLE = 90;      // دقائق
+  var OPTIONS = [6, 5, 4, 3];
+  var BEST = [5, 6];   // ٧ لـ٩ ساعات
+
+  // ---- pure core ----
+  function parseHM(v){
+    if (!v || v.indexOf(':') < 0) return null;
+    var p = v.split(':');
+    var h = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (!isFinite(h) || !isFinite(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
+    return h * 60 + m;
+  }
+  function fmt(min){
+    min = ((min % 1440) + 1440) % 1440;
+    var h = Math.floor(min / 60), m = min % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function durWords(mins){
+    var h = Math.floor(mins / 60), m = mins % 60;
+    var s = h === 1 ? 'ساعة' : (h === 2 ? 'ساعتين' : (h <= 10 ? h + ' ساعات' : h + ' ساعة'));
+    if (m === 30) s += ' ونص';
+    else if (m) s += ' و' + m + ' دقيقة';
+    return s;
+  }
+  function planSleepAt(sleepMin, latency){
+    return OPTIONS.map(function(c){
+      var wake = sleepMin + latency + c * CYCLE;
+      return {cycles: c, time: wake, minutes: c * CYCLE, crossed: wake >= 1440};
+    });
+  }
+  function planWakeAt(wakeMin, latency){
+    return OPTIONS.map(function(c){
+      var bed = wakeMin - latency - c * CYCLE;
+      return {cycles: c, time: bed, minutes: c * CYCLE, crossed: bed < 0};
+    });
+  }
+  // ---- pure core end ----
+
+  var el = function(id){ return document.getElementById(id); };
+  var mode = 'wake';
+
+  function setMode(m){
+    mode = m;
+    el('modeWake').setAttribute('aria-pressed', m === 'wake' ? 'true' : 'false');
+    el('modeSleep').setAttribute('aria-pressed', m === 'sleep' ? 'true' : 'false');
+    el('tLabel').textContent = m === 'wake' ? 'ميعاد الصحيان' : 'ميعاد النوم في السرير';
+    el('tHint').textContent = m === 'wake' ? 'الساعة اللي المنبه هيقومك فيها.' : 'الساعة اللي هتحط راسك على المخدة فيها.';
+    el('go').textContent = m === 'wake' ? 'احسب مواعيد النوم' : 'احسب مواعيد الصحيان';
+    render();
+  }
+
+  function render(){
+    var t = parseHM(el('t').value);
+    var lat = Math.round(parseFloat(el('lat').value));
+    var out = el('out');
+    if (t === null) { out.hidden = false; out.className = 'result error'; out.innerHTML = 'اكتب ميعاد صحيح بصيغة ساعة:دقيقة.'; el('cards').innerHTML = ''; el('timeline').innerHTML = ''; return; }
+    if (!isFinite(lat) || lat < 0 || lat > 60) { out.hidden = false; out.className = 'result error'; out.innerHTML = 'وقت الدخول في النوم لازم يكون بين ٠ و٦٠ دقيقة.'; el('cards').innerHTML = ''; el('timeline').innerHTML = ''; return; }
+    out.hidden = true;
+
+    var rows = mode === 'wake' ? planWakeAt(t, lat) : planSleepAt(t, lat);
+    var html = '';
+    rows.forEach(function(r){
+      var best = BEST.indexOf(r.cycles) >= 0;
+      var label = mode === 'wake' ? 'تنام الساعة' : 'تصحى الساعة';
+      html += '<div class="sl' + (best ? ' best' : '') + '">'
+            + (best ? '<span class="badge">الأفضل</span>' : '')
+            + '<div class="cyc">' + label + '</div>'
+            + '<div class="big">' + fmt(r.time) + '</div>'
+            + '<div class="dur">' + durWords(r.minutes) + '</div>'
+            + '<div class="cyc">' + r.cycles + ' دورات</div>'
+            + (r.crossed ? '<div class="day">' + (mode === 'wake' ? 'اليوم اللي قبله' : 'اليوم اللي بعده') + '</div>' : '')
+            + '</div>';
+    });
+    el('cards').innerHTML = html;
+
+    var top = rows[0]; // ٦ دورات
+    var startMin = mode === 'wake' ? top.time : t + lat;
+    var endMin = mode === 'wake' ? t : top.time;
+    var segs = '';
+    for (var i = 0; i < top.cycles; i++) segs += '<div>' + (i + 1) + '</div>';
+    el('timeline').innerHTML = '<div class="tl-bar">' + segs + '</div>'
+      + '<div class="tl-ends"><span>نوم ' + fmt(startMin) + '</span>'
+      + '<span>صحوة ' + fmt(endMin) + '</span></div>';
+
+    var hours = top.minutes / 60;
+    var total = top.minutes;
+    var msg = '';
+    if (hours < 7) msg = 'أطول خيار هنا ' + durWords(total) + '، وده أقل من ٧ ساعات. لو ده بيحصل كل يوم، حاول تقدّم ميعاد النوم.';
+    else if (hours > 9) msg = 'أطول خيار هنا ' + durWords(total) + '، وده أكتر من ٩ ساعات. النوم الزيادة المنتظم ممكن يكون علامة على حاجة تانية.';
+    else msg = 'أطول خيار هنا ' + durWords(total) + '، جوّه المدى اللي NHS بتقول عليه للبالغين (٧ لـ٩ ساعات).';
+    el('warn').textContent = msg;
+  }
+
+  function boot(){
+    el('go').addEventListener('click', render);
+    el('modeWake').addEventListener('click', function(){ setMode('wake'); });
+    el('modeSleep').addEventListener('click', function(){ setMode('sleep'); });
+    el('t').addEventListener('change', render);
+    el('lat').addEventListener('change', render);
+    setMode('wake');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/search.js?v=2" defer></script>
+</body>
+</html>
