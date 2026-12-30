@@ -100,15 +100,18 @@ def karat_links(active):
 
 
 def hero(big_key, unit, extra_grid=True):
-    g = '<div class="gd-grid">' if extra_grid else ""
+    g = ''
     if extra_grid:
-        g += ('<div>جرام ٢٤<b><span data-g="k24">—</span> ج.م</b></div>'
-              '<div>جرام ٢١<b><span data-g="k21">—</span> ج.م</b></div>'
-              '<div>جرام ١٨<b><span data-g="k18">—</span> ج.م</b></div>'
-              '<div>الجنيه الذهب (٨ جم ٢١)<b><span data-g="pound21">—</span> ج.م</b></div>'
-              '<div>الأونصة عالميًا<b><span data-g="xau_usd">—</span> $</b></div>'
-              '<div>الدولار<b><span data-g="usd_egp">—</span> ج.م</b></div>'
-              '</div>')
+        g = ('<div class="gd-sub-h">العيارات (ج.م للجرام)</div><div class="gd-grid">'
+             '<div>عيار ٢٤<b><span data-g="k24">—</span></b></div>'
+             '<div>عيار ٢١<b><span data-g="k21">—</span></b></div>'
+             '<div>عيار ١٨<b><span data-g="k18">—</span></b></div>'
+             '</div>'
+             '<div class="gd-sub-h">بيانات السوق</div><div class="gd-grid">'
+             '<div>الجنيه الذهب (٨ جم عيار ٢١)<b><span data-g="pound21">—</span> ج.م</b></div>'
+             '<div>الأونصة عالميًا<b><span data-g="xau_usd">—</span> $</b></div>'
+             '<div>الدولار<b><span data-g="usd_egp">—</span> ج.م</b></div>'
+             '</div>')
     return ('<div class="gd-hero"><div class="gd-big"><span data-g="%s">—</span> <small>%s</small></div>'
             '<div class="gd-sub">سعر خام محسوب · آخر قراءة: <span data-stamp dir="ltr">—</span></div>'
             '<div data-diff="%s" class="gd-chg flat">—</div>%s</div>' % (big_key, unit, big_key, g))
@@ -152,16 +155,20 @@ def index_page():
 <div class="gd-hero"><div class="gd-big"><span data-g="k21">—</span> <small>ج.م · جرام عيار ٢١</small></div>
 <div class="gd-sub">سعر خام محسوب · آخر قراءة: <span data-stamp dir="ltr">—</span></div>
 <div data-diff="k21" class="gd-chg flat">—</div>
+<div class="gd-sub-h">العيارات (ج.م للجرام) — كل رقم ليه صفحة</div>
 <div class="gd-grid">
-<div>جرام عيار ٢١ (الرقم الكبير فوق)<b><span data-g="k21">—</span> ج.م</b></div>
-<div>جرام عيار ٢٤<b><span data-g="k24">—</span> ج.م</b></div>
-<div>جرام عيار ٢٢<b><span data-g="k22">—</span> ج.م</b></div>
-<div>جرام عيار ١٨<b><span data-g="k18">—</span> ج.م</b></div>
-<div>جرام عيار ١٤<b><span data-g="k14">—</span> ج.م</b></div>
-<div>الجنيه الذهب<b><span data-g="pound21">—</span> ج.م</b></div>
-<div>جرام الفضة<b><span data-g="silver_g">—</span> ج.م</b></div>
-<div>الأونصة عالميًا<b><span data-g="xau_usd">—</span> $</b></div>
+<div>عيار ٢١ (زي الرقم الكبير فوق)<b><span data-g="k21">—</span></b></div>
+<div>عيار ٢٤<b><span data-g="k24">—</span></b></div>
+<div>عيار ٢٢<b><span data-g="k22">—</span></b></div>
+<div>عيار ١٨<b><span data-g="k18">—</span></b></div>
+<div>عيار ١٤<b><span data-g="k14">—</span></b></div>
+</div>
+<div class="gd-sub-h">بيانات السوق</div>
+<div class="gd-grid">
+<div>الجنيه الذهب (٨ جم عيار ٢١)<b><span data-g="pound21">—</span> ج.م</b></div>
+<div>الأونصة عالمياً<b><span data-g="xau_usd">—</span> $</b></div>
 <div>أونصة الفضة<b><span data-g="xag_usd">—</span> $</b></div>
+<div>جرام الفضة<b><span data-g="silver_g">—</span> ج.م</b></div>
 <div>الدولار<b><span data-g="usd_egp">—</span> ج.م</b></div>
 </div></div>
 """ + METHOD + karat_links("index.html") + """
