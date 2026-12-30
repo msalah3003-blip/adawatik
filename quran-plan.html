@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطة ختم القرآن: كام صفحة في اليوم وتخلص امتى · أدواتك</title>
+<meta name="description" content="حدد المدة اللي عايز تختم فيها القرآن، وتعرف كام صفحة في اليوم وكام جزء في الأسبوع وتاريخ الختام، أو حدد وردك اليومي وتعرف هتختم امتى. والحساب كله في متصفحك.">
+<meta name="theme-color" content="#0f766e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css?v=2">
+<link rel="icon" href="/adawatik/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/adawatik/assets/brand/favicon-180.png">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/quran-plan.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/quran-plan.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/quran-plan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدواتك">
+<meta property="og:title" content="خطة ختم القرآن">
+<meta property="og:description" content="كام صفحة في اليوم، وكام جزء في الأسبوع، وتاريخ الختام، وخطة أسبوع بأسبوع.">
+<meta property="og:url" content="https://msalah3003-blip.github.io/adawatik/quran-plan.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"خطة ختم القرآن","url":"https://msalah3003-blip.github.io/adawatik/quran-plan.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"كل الأدوات","item":"https://msalah3003-blip.github.io/adawatik/"},{"@type":"ListItem","position":2,"name":"خطة ختم القرآن","item":"https://msalah3003-blip.github.io/adawatik/quran-plan.html"}]}]}
+</script>
+<style>
+.seg{display:inline-flex;background:#eef2f0;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{background:transparent;color:var(--muted);border:0;padding:9px 14px;border-radius:9px;font-size:15px;font-weight:700}
+.seg button[aria-pressed="true"]{background:#fff;color:#0b4f49;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:hover{filter:none;color:#0b4f49}
+.field[hidden]{display:none}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff}
+.tile .k{font-size:13px;color:var(--muted);margin-bottom:4px}
+.tile .v{font-size:20px;font-weight:800;color:#0b4f49;line-height:1.35;font-variant-numeric:tabular-nums}
+.tile .s{font-size:13px;color:var(--muted)}
+.tile.main{background:#e6f2f0;border-color:#cfe6e2}
+.bar{height:12px;border-radius:8px;background:#eef2f0;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:#0f766e;width:0}
+table.plan td,table.plan th{font-variant-numeric:tabular-nums;font-size:14.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">كل الأدوات</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+    <a href="/adawatik/contact.html">تواصل</a>
+    <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / خطة ختم القرآن</p>
+  <h1>خطة ختم القرآن</h1>
+  <p class="lead">حدد المدة اللي عايز تختم فيها، وتعرف وردك اليومي بالصفحة وبالجزء، وتاريخ الختام، وخطة أسبوع بأسبوع. أو حدد وردك اليومي وتعرف هتختم امتى.</p>
+
+<div id="ow-tool">
+  <div class="card calc">
+    <div class="seg" role="group" aria-label="نوع الحساب">
+      <button type="button" id="mDays" aria-pressed="true">عايز أخلص في مدة</button>
+      <button type="button" id="mPages" aria-pressed="false">عندي ورد يومي</button>
+    </div>
+
+    <div class="grid">
+      <div class="field"><label for="start">تاريخ البداية</label><input type="date" id="start"><small>افتراضي: النهارده.</small></div>
+      <div class="field" id="fDays"><label for="days">المدة (بالأيام)</label><input type="number" id="days" inputmode="numeric" min="1" max="3650" step="1" value="30"><small>٣٠ يوم = جزء في اليوم تقريبًا.</small></div>
+      <div class="field" id="fPages" hidden><label for="perDay">وردك في اليوم (صفحات)</label><input type="number" id="perDay" inputmode="numeric" min="1" max="604" step="1" value="20"></div>
+      <div class="field"><label for="pages">عدد صفحات المصحف</label><input type="number" id="pages" inputmode="numeric" min="1" max="2000" step="1" value="604"><small>مصحف المدينة ٦٠٤ صفحة و٣٠ جزء.</small></div>
+      <div class="field"><label for="done">وصلت لصفحة (اختياري)</label><input type="number" id="done" inputmode="numeric" min="0" max="2000" step="1" value="0"><small>سيبه صفر لو لسه بادئ.</small></div>
+    </div>
+    <div class="actions"><button type="button" id="go">اعمل الخطة</button></div>
+    <div class="result error" id="out" hidden></div>
+
+    <div class="tiles" id="tiles"></div>
+    <div class="bar"><i id="bar"></i></div>
+
+    <h3 style="margin:20px 0 6px;font-size:16px">الخطة أسبوع بأسبوع</h3>
+    <table class="plan">
+      <thead><tr><th>الأسبوع</th><th>من صفحة</th><th>لصفحة</th><th>صفحات</th><th>ينتهي يوم</th></tr></thead>
+      <tbody id="weeks"></tbody>
+    </table>
+  </div>
+</div><!-- /ow-tool -->
+
+  <h2>إزاي بنحسب</h2>
+  <p>الورد اليومي = (عدد الصفحات − اللي خلصته) ÷ عدد الأيام، وبعدها بنقرب لفوق عشان تخلص في الميعاد أو قبله، مش بعده. والأجزاء = الصفحات ÷ ٦٠٤ × ٣٠، لأن المصحف ٣٠ جزء.</p>
+  <p>لو مدة ٣٠ يوم: الورد حوالي ٢٠ صفحة في اليوم، يعني جزء في اليوم. ولو ٦٠ يوم: ١٠ صفحات، يعني نص جزء. ولو ٩٠ يوم: حوالي ٧ صفحات.</p>
+
+  <h2>حاجات تخلي الخطة تثبت</h2>
+  <p>حدد وقت ثابت في اليوم، وربط الورد بحاجة ثابتة زي بعد صلاة أو قبل النوم. ولو فاتك يوم، متحاولش تعوّضه كله في يوم واحد، وزّعه على باقي الأيام. ولو الورد كبير، اقسّمه على مرتين في اليوم، الصبح وبعد العصر.</p>
+
+  <h2>أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>المصحف كام صفحة وكام جزء؟</summary><p>مصحف المدينة ٦٠٤ صفحة و٣٠ جزء، والجزء ٢٠ صفحة. لو بتستخدم مصحف بترقيم مختلف، غيّر عدد الصفحات في الخانة فوق والحساب هيتمشي على مصحفك.</p></details>
+    <details><summary>ينفع أحسب على أساس الأجزاء بدل الصفحات؟</summary><p>أيوه، نفس الحساب: الأجزاء المطلوبة = (٣٠ − اللي خلصته) ÷ الأيام. الحاسبة بتوريك الرقمين مع بعض.</p></details>
+    <details><summary>لو بدأت متأخر، الحساب بيتظبط؟</summary><p>اكتب تاريخ البداية الصح واكتب الصفحة اللي وصلتلها، والحاسبة هتوزّع الباقي على الأيام المتبقية.</p></details>
+    <details><summary>بياناتي بتتبعت لحد؟</summary><p>لأ. مفيش سيرفر ولا API، والخطة بتتحسب في متصفحك ومش بتتسجل.</p></details>
+  </div>
+
+  <div class="source">
+    <b>المصدر:</b> عدد صفحات مصحف المدينة ٦٠٤ صفحة و٣٠ جزء (الجزء ٢٠ صفحة)، وحساب الورد قسمة حسابية بسيطة. آخر تحديث للصفحة: ٣٠ ديسمبر ٢٠٢٦.
+  </div>
+
+  <div class="related">
+    <h3>أدوات قريبة</h3>
+    <ul>
+      <li><a href="/adawatik/hijri.html">محول التاريخ الهجري</a></li>
+      <li><a href="/adawatik/zakat.html">حاسبة الزكاة</a></li>
+      <li><a href="/adawatik/date-diff.html">الفرق بين تاريخين</a></li>
+      <li><a href="/adawatik/exam-countdown.html">عد تنازلي للامتحان</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site">
+<div class="wrap wide">
+  <span>أدواتك — حاسبات ومحولات بالعربي.</span>
+  <a href="/adawatik/about.html">عن الموقع</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="/adawatik/contact.html">تواصل</a>
+  <span class="spacer">آخر تحديث: ٣٠ ديسمبر ٢٠٢٦</span>
+</div>
+</footer>
+
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  'use strict';
+  var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var AR_DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+  // ---- pure core ----
+  function ymd(y,m,d){ return {y:y,m:m,d:d}; }
+  function toUTC(o){ return Date.UTC(o.y,o.m-1,o.d); }
+  function fromUTC(t){ var x=new Date(t); return ymd(x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()); }
+  function addDays(o,n){ return fromUTC(toUTC(o)+n*86400000); }
+  function diffDays(a,b){ return Math.round((toUTC(b)-toUTC(a))/86400000); }
+  function key(o){ return o.y+'-'+(o.m<10?'0':'')+o.m+'-'+(o.d<10?'0':'')+o.d; }
+  function fmt(o){ return o.d+' '+AR_MONTHS[o.m-1]+' '+o.y; }
+  function planByDays(start, totalPages, done, days){
+    var left = Math.max(0, totalPages - done);
+    if (!(days > 0) || left === 0) return {perDay:0, finish:start, left:left, days:days};
+    var perDay = Math.ceil(left / days);
+    return {perDay:perDay, finish:addDays(start, days), left:left, days:days};
+  }
+  function planByPages(start, totalPages, done, perDay){
+    var left = Math.max(0, totalPages - done);
+    if (!(perDay > 0)) return {days:0, finish:start, left:left, perDay:perDay};
+    var days = Math.ceil(left / perDay);
+    return {days:days, finish:addDays(start, days), left:left, perDay:perDay};
+  }
+  function juzOf(pages, total){ return (pages / total) * 30; }
+  // ---- pure core end ----
+
+  var el = function(id){ return document.getElementById(id); };
+  var mode = 'days';
+
+  function setMode(m){
+    mode = m;
+    el('mDays').setAttribute('aria-pressed', m === 'days' ? 'true' : 'false');
+    el('mPages').setAttribute('aria-pressed', m === 'pages' ? 'true' : 'false');
+    el('fDays').hidden = m !== 'days';
+    el('fPages').hidden = m !== 'pages';
+    el('go').textContent = m === 'days' ? 'اعمل الخطة' : 'احسب الختام';
+    render();
+  }
+
+  function render(){
+    var out = el('out');
+    var total = parseInt(el('pages').value, 10) || 604;
+    var done = parseInt(el('done').value, 10) || 0;
+    var sv = el('start').value;
+    var start = sv && sv.length === 10 ? (function(){ var p = sv.split('-'); return ymd(+p[0], +p[1], +p[2]); })() : (function(){ var t = new Date(); return ymd(t.getFullYear(), t.getMonth()+1, t.getDate()); })();
+    if (total < 1) { out.hidden=false; out.textContent='عدد الصفحات لازم يكون أكبر من صفر.'; return; }
+    if (done < 0 || done >= total) { out.hidden=false; out.textContent='الصفحة اللي وصلتلها لازم تكون أقل من عدد الصفحات.'; return; }
+
+    var r;
+    if (mode === 'days') {
+      var days = parseInt(el('days').value, 10);
+      if (!isFinite(days) || days < 1) { out.hidden=false; out.textContent='المدة لازم تكون يوم واحد على الأقل.'; return; }
+      r = planByDays(start, total, done, days);
+    } else {
+      var perDay = parseInt(el('perDay').value, 10);
+      if (!isFinite(perDay) || perDay < 1) { out.hidden=false; out.textContent='الورد اليومي لازم يكون صفحة واحدة على الأقل.'; return; }
+      r = planByPages(start, total, done, perDay);
+    }
+    out.hidden = true;
+
+    var left = r.left;
+    var perDay = mode === 'days' ? r.perDay : r.perDay;
+    var daysTotal = mode === 'days' ? r.days : r.days;
+    var juzLeft = juzOf(left, total);
+    var juzPerDay = daysTotal > 0 ? juzLeft / daysTotal : 0;
+    var tiles = ''
+      + '<div class="tile main"><div class="k">وردك اليومي</div><div class="v">' + perDay + ' صفحة</div><div class="s">حوالي ' + (juzPerDay >= 1 ? juzPerDay.toFixed(1) + ' جزء' : (juzPerDay*20).toFixed(1) + ' صفحة من الجزء') + ' في اليوم</div></div>'
+      + '<div class="tile"><div class="k">تاريخ الختام المتوقع</div><div class="v">' + fmt(r.finish) + '</div><div class="s">' + AR_DAYS[new Date(toUTC(r.finish)).getUTCDay()] + ' · بعد ' + daysTotal + ' يوم</div></div>'
+      + '<div class="tile"><div class="k">الباقي</div><div class="v">' + left + ' صفحة</div><div class="s">' + juzLeft.toFixed(1) + ' جزء</div></div>'
+      + '<div class="tile"><div class="k">اللي خلصته</div><div class="v">' + done + ' صفحة</div><div class="s">' + (done/total*100).toFixed(0) + '% من المصحف</div></div>';
+    el('tiles').innerHTML = tiles;
+    el('bar').style.width = Math.min(100, done / total * 100) + '%';
+
+    var rows = '', weekStart = done + 1, week = 1;
+    var perWeek = perDay * 7;
+    while (weekStart <= total && week <= 60) {
+      var weekEnd = Math.min(total, weekStart + perWeek - 1);
+      var endDay = addDays(start, week * 7);
+      rows += '<tr><td>' + week + '</td><td>' + weekStart + '</td><td>' + weekEnd + '</td><td>' + (weekEnd - weekStart + 1) + '</td><td>' + fmt(endDay) + '</td></tr>';
+      weekStart = weekEnd + 1; week++;
+    }
+    el('weeks').innerHTML = rows;
+  }
+
+  function boot(){
+    var t = new Date();
+    el('start').value = t.getFullYear() + '-' + (t.getMonth()<9?'0':'') + (t.getMonth()+1) + '-' + (t.getDate()<10?'0':'') + t.getDate();
+    ['days','perDay','pages','done','start'].forEach(function(id){ el(id).addEventListener('input', render); });
+    el('go').addEventListener('click', render);
+    el('mDays').addEventListener('click', function(){ setMode('days'); });
+    el('mPages').addEventListener('click', function(){ setMode('pages'); });
+    setMode('days');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/search.js?v=2" defer></script>
+</body>
+</html>
