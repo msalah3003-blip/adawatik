@@ -96,9 +96,110 @@
     tool.addEventListener('click', first, true);
   }
 
+
+  /* ===== نتيجة قابلة للمشاركة + سطر «حاسبة تانية» ===== */
+  function inputsOf(tool) {
+    return Array.prototype.slice.call(tool.querySelectorAll('input,select,textarea')).filter(function (i) {
+      return i.id && i.type !== 'button' && i.type !== 'submit';
+    });
+  }
+  function buildHash(tool) {
+    var params = [];
+    inputsOf(tool).forEach(function (i) {
+      if (i.value !== '' && i.value !== undefined) params.push(encodeURIComponent(i.id) + '=' + encodeURIComponent(i.value));
+    });
+    return params.join('&');
+  }
+  function shareLink(tool) {
+    var h = buildHash(tool);
+    return location.origin + location.pathname + (h ? '#' + h : '');
+  }
+  function resultText(tool) {
+    var blocks = tool.querySelectorAll('[data-pro-result]:not(.pro-share)');
+    var parts = [];
+    for (var i = 0; i < blocks.length && parts.length < 4; i++) {
+      var t = (blocks[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t) parts.push(t);
+    }
+    var title = (document.querySelector('h1') || {}).textContent || document.title;
+    return title.trim() + '\n' + parts.join(' — ') + '\n' + shareLink(tool);
+  }
+  function copy(txt, btn) {
+    function done() { if (btn) { var o = btn.textContent; btn.textContent = 'اتنسخ ✓'; setTimeout(function () { btn.textContent = o; }, 1400); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallback(txt, done); });
+    } else fallback(txt, done);
+  }
+  function fallback(txt, done) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function shareBlock(tool) {
+    if (tool.querySelector('.pro-share')) return;
+    var marks = tool.querySelectorAll('[data-pro-result]');
+    if (!marks.length) return;
+    var last = marks[marks.length - 1];
+    var box = document.createElement('div');
+    box.className = 'pro-share';
+    box.setAttribute('data-pro-result', '');
+    box.innerHTML = '<button type="button" class="pro-share-text">شارك النتيجة</button>'
+      + '<button type="button" class="ghost pro-share-link">انسخ لينك النتيجة</button>';
+    last.parentNode.insertBefore(box, last.nextSibling);
+    box.querySelector('.pro-share-text').addEventListener('click', function () { copy(resultText(tool), this); });
+    box.querySelector('.pro-share-link').addEventListener('click', function () { copy(shareLink(tool), this); });
+
+    var rel = document.querySelectorAll('.related a');
+    if (rel.length) {
+      var more = document.createElement('div');
+      more.className = 'pro-more';
+      var links = [];
+      for (var i = 0; i < rel.length && links.length < 3; i++) {
+        links.push('<a href="' + rel[i].getAttribute('href') + '">' + rel[i].textContent.trim() + '</a>');
+      }
+      more.innerHTML = '<b>حاسبة تانية:</b> ' + links.join(' · ');
+      box.parentNode.insertBefore(more, box.nextSibling);
+    }
+  }
+  function restoreFromHash(tool) {
+    if (!location.hash || location.hash.length < 3) return false;
+    var raw = location.hash.slice(1);
+    var any = false;
+    raw.split('&').forEach(function (pair) {
+      var kv = pair.split('=');
+      if (kv.length !== 2) return;
+      var node = document.getElementById(decodeURIComponent(kv[0]));
+      if (!node) return;
+      node.value = decodeURIComponent(kv[1]);
+      node.dispatchEvent(new Event('input', {bubbles: true}));
+      node.dispatchEvent(new Event('change', {bubbles: true}));
+      any = true;
+    });
+    return any;
+  }
+  function wireShare() {
+    var tool = document.getElementById('ow-tool');
+    if (!tool) return;
+    shareBlock(tool);
+    var restored = restoreFromHash(tool);
+    if (restored) {
+      var empty = document.querySelector('.empty-state');
+      if (empty) empty.classList.add('pro-hide');
+      Array.prototype.forEach.call(tool.querySelectorAll('[data-pro-result]'), function (n) { n.classList.remove('pro-hide'); });
+    }
+    var t = null;
+    tool.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { history.replaceState(null, '', '#' + buildHash(tool)); }, 350);
+    });
+  }
+
   function boot() {
     scan(document);
     emptyState();
+    wireShare();
     if (reduce || !window.MutationObserver) return;
     var mo = new MutationObserver(function (muts) {
       for (var i = 0; i < muts.length; i++) {

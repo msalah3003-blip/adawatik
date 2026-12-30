@@ -102,3 +102,14 @@ body.acc-teal{--accent:#0f766e;--accent-ink:#fff;--accent-soft:#ccfbf1}
 .btn-acc{background:var(--accent)!important}
 body.acc-indigo{--accent:#4338ca;--accent-ink:#fff;--accent-soft:#eef0ff}
 body.acc-cyan{--accent:#0e7490;--accent-ink:#fff;--accent-soft:#e0f2fe}
+
+/* ===== ٣) نتيجة قابلة للمشاركة + سطر «حاسبة تانية» ===== */
+.pro-share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed #d7dde3}
+.pro-share button{font:inherit;font-size:14.5px;font-weight:800;padding:10px 16px;border-radius:11px;cursor:pointer;
+  background:var(--accent);color:#fff;border:1px solid transparent}
+.pro-share button.ghost{background:#fff;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,#fff)}
+.pro-share .done{font-size:13.5px;font-weight:800;color:#0b4f49}
+.pro-more{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.pro-more b{color:var(--ink)}
+.pro-more a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.pro-more a:hover{border-bottom-color:var(--accent)}
