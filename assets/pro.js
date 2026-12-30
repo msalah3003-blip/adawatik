@@ -74,8 +74,31 @@
   }
 
   /* مراقبة تغيّر النصوص داخل [data-count] عشان العدّاد يشتغل مع أي تحديث */
+  /* الحالة الفاضية: النتايج مستخبية لحد أول تفاعل، واللوحة المصممة ظاهرة */
+  function emptyState() {
+    var box = document.querySelector('.empty-state');
+    var res = document.querySelectorAll('[data-pro-result]');
+    if (!box || !res.length) return;
+    function showEmpty(on) {
+      box.classList.toggle('pro-hide', !on);
+      for (var i = 0; i < res.length; i++) res[i].classList.toggle('pro-hide', on);
+    }
+    showEmpty(true);
+    var tool = document.getElementById('ow-tool') || document.body;
+    function first() {
+      showEmpty(false);
+      tool.removeEventListener('input', first, true);
+      tool.removeEventListener('change', first, true);
+      tool.removeEventListener('click', first, true);
+    }
+    tool.addEventListener('input', first, true);
+    tool.addEventListener('change', first, true);
+    tool.addEventListener('click', first, true);
+  }
+
   function boot() {
     scan(document);
+    emptyState();
     if (reduce || !window.MutationObserver) return;
     var mo = new MutationObserver(function (muts) {
       for (var i = 0; i < muts.length; i++) {

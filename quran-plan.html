@@ -45,7 +45,7 @@
 table.plan td,table.plan th{font-variant-numeric:tabular-nums;font-size:14.5px}
 </style>
 </head>
-<body>
+<body class="acc-teal">
 <header class="top"><div class="wrap wide">
   <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
   <nav class="main">
@@ -57,9 +57,12 @@ table.plan td,table.plan th{font-variant-numeric:tabular-nums;font-size:14.5px}
 </div></header>
 
 <main><div class="wrap">
+  <div class="hero reveal">
+    <div class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5z"/></svg></div>
   <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / خطة ختم القرآن</p>
   <h1>خطة ختم القرآن</h1>
   <p class="lead">حدد المدة اللي عايز تختم فيها، وتعرف وردك اليومي بالصفحة وبالجزء، وتاريخ الختام، وخطة أسبوع بأسبوع. أو حدد وردك اليومي وتعرف هتختم امتى.</p>
+  </div>
 
 <div id="ow-tool">
   <div class="card calc reveal">
@@ -76,15 +79,19 @@ table.plan td,table.plan th{font-variant-numeric:tabular-nums;font-size:14.5px}
       <div class="field"><label for="done">وصلت لصفحة (اختياري)</label><input type="number" id="done" inputmode="numeric" min="0" max="2000" step="1" value="0"><small>سيبه صفر لو لسه بادئ.</small></div>
     </div>
     <div class="actions"><button type="button" id="go">اعمل الخطة</button></div>
+    <div class="empty-state">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22" stroke-dasharray="4 6"/><path d="M24 34h16M24 40h10"/><path d="M32 12v6M32 46v6M12 32h6M46 32h6"/></svg>
+      <b>حدّد مدتك أو وردك اليومي</b><span>هتعرف وردك وتاريخ الختام وخطة أسبوع بأسبوع.</span>
+    </div>
     <div class="result error" id="out" hidden></div>
 
-    <div class="tiles" id="tiles"></div>
-    <div class="bar"><i id="bar"></i></div>
+    <div data-pro-result class="tiles" id="tiles"></div>
+    <div data-pro-result class="bar"><i id="bar"></i></div>
 
     <h3 style="margin:20px 0 6px;font-size:16px">الخطة أسبوع بأسبوع</h3>
     <table class="plan">
       <thead><tr><th>الأسبوع</th><th>من صفحة</th><th>لصفحة</th><th>صفحات</th><th>ينتهي يوم</th></tr></thead>
-      <tbody id="weeks"></tbody>
+      <tbody data-pro-result id="weeks"></tbody>
     </table>
   </div>
 </div><!-- /ow-tool -->

@@ -50,7 +50,7 @@
 @media(max-width:520px){.cards{grid-template-columns:repeat(2,1fr)}.seg button{padding:8px 12px;font-size:14.5px}}
 </style>
 </head>
-<body>
+<body class="acc-purple">
 <header class="top"><div class="wrap wide">
   <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
   <nav class="main">
@@ -62,9 +62,12 @@
 </div></header>
 
 <main><div class="wrap">
+  <div class="hero reveal">
+    <div class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/><path d="M15 4.5h4l-4 4h4"/></svg></div>
   <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / حاسبة النوم</p>
   <h1>حاسبة النوم: تصحى امتى وتنام امتى</h1>
   <p class="lead">النوم بيمشي في دورات حوالي ٩٠ دقيقة. لو صحيت في نص دورة، بتحس بالدخة حتى لو نمت ساعات كفاية. اكتب ميعاد صحوك أو نومك، وشوف المواعيد اللي تصحى فيها بين الدورات.</p>
+  </div>
 
 <div id="ow-tool">
   <div class="card calc reveal">
@@ -86,11 +89,15 @@
       </div>
     </div>
     <div class="actions"><button type="button" id="go">احسب مواعيد النوم</button></div>
+    <div class="empty-state">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22" stroke-dasharray="4 6"/><path d="M24 34h16M24 40h10"/><path d="M32 12v6M32 46v6M12 32h6M46 32h6"/></svg>
+      <b>حدّد ميعاد صحوك أو نومك</b><span>هتشوف ٤ مواعيد بين دورات النوم، مش في نصها.</span>
+    </div>
     <div class="result" id="out" hidden aria-live="polite"></div>
 
-    <div class="cards" id="cards"></div>
-    <div class="timeline" id="timeline"></div>
-    <p class="warn" id="warn" style="font-size:14px;color:var(--muted)"></p>
+    <div data-pro-result class="cards" id="cards"></div>
+    <div data-pro-result class="timeline" id="timeline"></div>
+    <p data-pro-result class="warn" id="warn" style="font-size:14px;color:var(--muted)"></p>
   </div>
 </div><!-- /ow-tool -->
 

@@ -46,7 +46,7 @@
 table.mini td,table.mini th{font-variant-numeric:tabular-nums;font-size:14.5px}
 </style>
 </head>
-<body>
+<body class="acc-green">
 <header class="top"><div class="wrap wide">
   <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
   <nav class="main">
@@ -58,9 +58,12 @@ table.mini td,table.mini th{font-variant-numeric:tabular-nums;font-size:14.5px}
 </div></header>
 
 <main><div class="wrap">
+  <div class="hero reveal">
+    <div class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M4 11h16M8 15h3"/></svg></div>
   <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / التقسيط مقابل الكاش</p>
   <h1>التقسيط مقابل الكاش: أغلى بكام؟</h1>
   <p class="lead">التقسيط مش زيادة في السعر بس، هو فايدة بتتحسب على المبلغ اللي لسه ما دفعتهوش. اكتب عرض التقسيط اللي قدامك، وشوف الزيادة الحقيقية والفايدة السنوية قبل ما تمضي.</p>
+  </div>
 
 <div id="ow-tool">
   <div class="card calc reveal">
@@ -72,12 +75,16 @@ table.mini td,table.mini th{font-variant-numeric:tabular-nums;font-size:14.5px}
       <div class="field"><label for="fees">مصاريف إدارية (اختياري)</label><input type="number" id="fees" inputmode="decimal" min="0" step="any" value="0"><small>دمغة أو إداري أو تأمين بيتضاف مع أول دفعة.</small></div>
     </div>
     <div class="actions"><button type="button" id="go">احسب التقسيط</button></div>
+    <div class="empty-state">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22" stroke-dasharray="4 6"/><path d="M24 34h16M24 40h10"/><path d="M32 12v6M32 46v6M12 32h6M46 32h6"/></svg>
+      <b>اكتب عرض التقسيط اللي قدامك</b><span>هتشوف الزيادة الحقيقية والفايدة السنوية قبل ما تمضي.</span>
+    </div>
     <div class="result error" id="out" hidden></div>
 
-    <div class="tiles" id="tiles"></div>
-    <div class="bar"><i class="p1" id="b1" style="width:50%"></i><i class="p2" id="b2" style="width:50%"></i></div>
-    <div class="bar-lbl"><span><i style="background:#0f766e"></i>اللي بيدفعه فعلًا في السلعة</span><span><i style="background:#e0a54b"></i>الزيادة على الكاش</span></div>
-    <div class="verdict" id="verdict">—</div>
+    <div data-pro-result class="tiles" id="tiles"></div>
+    <div data-pro-result class="bar"><i class="p1" id="b1" style="width:50%"></i><i class="p2" id="b2" style="width:50%"></i></div>
+    <div data-pro-result class="bar-lbl"><span><i style="background:#0f766e"></i>اللي بيدفعه فعلًا في السلعة</span><span><i style="background:#e0a54b"></i>الزيادة على الكاش</span></div>
+    <div data-pro-result class="verdict" id="verdict">—</div>
   </div>
 
   <div class="card calc reveal" style="margin-top:16px">

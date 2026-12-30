@@ -45,7 +45,7 @@
 .ex button span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
 </style>
 </head>
-<body>
+<body class="acc-gold">
 <header class="top"><div class="wrap wide">
   <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
   <nav class="main">
@@ -57,9 +57,12 @@
 </div></header>
 
 <main><div class="wrap">
+  <div class="hero reveal">
+    <div class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 12l3 3-3 3"/></svg></div>
   <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / تفقيط المبلغ</p>
   <h1>تفقيط المبلغ: من الأرقام للكلام</h1>
   <p class="lead">اكتب المبلغ بالأرقام، ويطلعلك مكتوب بالحروف العربي زي ما بيتكتب في الشيك أو العقد، بالقروش واسم العملة، وجاهز للنسخ.</p>
+  </div>
 
 <div id="ow-tool">
   <div class="card calc reveal">
@@ -81,9 +84,13 @@
       </div>
     </div>
     <div class="actions"><button type="button" id="go">اكتب المبلغ بالحروف</button></div>
+    <div class="empty-state">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22" stroke-dasharray="4 6"/><path d="M24 34h16M24 40h10"/><path d="M32 12v6M32 46v6M12 32h6M46 32h6"/></svg>
+      <b>اكتب المبلغ بالأرقام</b><span>هيطلعلك مكتوب بالحروف جاهز للشيك أو العقد.</span>
+    </div>
     <div class="result error" id="out" hidden></div>
 
-    <div class="tq-out" id="box" hidden>
+    <div class="tq-out" id="box" data-pro-result hidden>
       <div class="lbl">المبلغ بالحروف</div>
       <div class="words" id="words">—</div>
       <div class="digits" id="digits">—</div>
@@ -93,7 +100,7 @@
       </div>
     </div>
 
-    <div class="tq-parts" id="parts" hidden></div>
+    <div class="tq-parts" id="parts" data-pro-result hidden></div>
 
     <h3 style="margin:20px 0 6px;font-size:16px">جرّب مبالغ جاهزة</h3>
     <div class="ex" id="examples"></div>

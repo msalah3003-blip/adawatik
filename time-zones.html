@@ -72,7 +72,7 @@
 @media(max-width:520px){.planner{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.clock{padding:46px 14px 12px}}
 </style>
 </head>
-<body>
+<body class="acc-sky">
 <header class="top"><div class="wrap wide">
   <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
   <nav class="main">
@@ -84,9 +84,12 @@
 </div></header>
 
 <main><div class="wrap">
+  <div class="hero reveal">
+    <div class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2M3 12h2M19 12h2"/></svg></div>
   <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / فرق التوقيت</p>
   <h1>فرق التوقيت بين مدينتين</h1>
   <p class="lead">اختار مدينتك والمدينة التانية: الساعة عند الطرفين دلوقتي، والفرق بينهم، وأحسن ٣ مواعيد لاجتماع يناسب الاتنين. والتوقيت الصيفي محسوب لوحده.</p>
+  </div>
 
 <div id="ow-tool">
   <div class="card calc reveal">
@@ -122,7 +125,7 @@
       </div>
     </div>
 
-    <div class="diff" id="diffBox" aria-live="polite">
+    <div class="diff" id="diffBox" data-pro-result aria-live="polite">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h14l-3.5-3.5M21 15H7l3.5 3.5"/></svg>
       <div>
         <div class="n" id="diffNum">…</div>
@@ -147,7 +150,7 @@
       </select>
     </div>
     <div class="best" id="bestBox"></div>
-    <div class="planner" id="planner" aria-label="مخطط الساعات"></div>
+    <div class="planner" id="planner" data-pro-result aria-label="مخطط الساعات"></div>
     <div class="legend">
       <span><i style="background:#8fcfc6"></i>ساعة شغل عند الاتنين</span>
       <span><i style="background:#e6c88a"></i>قريبة من الشغل عند واحد منهم</span>

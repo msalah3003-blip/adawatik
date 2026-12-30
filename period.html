@@ -55,7 +55,7 @@
 @media(max-width:520px){.pd-tiles{grid-template-columns:repeat(2,1fr)}.days span{font-size:12.5px;padding:5px 0}}
 </style>
 </head>
-<body>
+<body class="acc-pink">
 <header class="top"><div class="wrap wide">
   <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
   <nav class="main">
@@ -67,9 +67,12 @@
 </div></header>
 
 <main><div class="wrap">
+  <div class="hero reveal">
+    <div class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
   <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / حاسبة الدورة الشهرية</p>
   <h1>حاسبة الدورة الشهرية والتبويض</h1>
   <p class="lead">اكتبي أول يوم في آخر دورة وطول دورتك، وتطلعلك الدورة الجاية، والتبويض المتوقع، ونافذة الخصوبة، وتقويم ٣ شهور ملوّن. كل الحساب في متصفحك، ومفيش حاجة بتتبعت لأي مكان.</p>
+  </div>
 
 <div id="ow-tool">
   <div class="card calc reveal">
@@ -91,15 +94,19 @@
       </div>
     </div>
     <div class="actions"><button type="button" id="go">احسبي الدورة والتبويض</button></div>
+    <div class="empty-state">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22" stroke-dasharray="4 6"/><path d="M24 34h16M24 40h10"/><path d="M32 12v6M32 46v6M12 32h6M46 32h6"/></svg>
+      <b>ابدأي بتاريخ آخر دورة</b><span>هتطلعلك الدورة الجاية والتبويض المتوقع وتقويم ٣ شهور.</span>
+    </div>
     <div class="result" id="out" hidden aria-live="polite"></div>
 
-    <div class="pd-tiles" id="tiles"></div>
+    <div data-pro-result class="pd-tiles" id="tiles"></div>
   </div>
 
   <div class="card calc reveal" style="margin-top:16px">
     <h2 style="margin-top:0;font-size:22px">تقويم ٣ شهور</h2>
     <p style="color:var(--muted);font-size:15.5px;margin:0">الأيام الملوّنة متوقعة من طول دورتك، مش قراءة لساعة التبويض بالظبط.</p>
-    <div class="pd-cal" id="cal"></div>
+    <div data-pro-result class="pd-cal" id="cal"></div>
     <div class="legend2">
       <span><i style="background:#fbdde3"></i>أيام النزيف المتوقعة</span>
       <span><i style="background:#d7ece8"></i>نافذة الخصوبة</span>
@@ -112,7 +119,7 @@
     <h2 style="margin-top:0;font-size:22px">الدورات الجاية</h2>
     <table class="pd-table">
       <thead><tr><th>الدورة</th><th>أول يوم</th><th>آخر يوم نزيف</th><th>التبويض المتوقع</th></tr></thead>
-      <tbody id="cycles"></tbody>
+      <tbody data-pro-result id="cycles"></tbody>
     </table>
     <p class="pd-note" style="color:var(--muted);font-size:14.5px;margin:0">التبويض بيتحسب ١٤ يوم قبل أول يوم الدورة الجاية. الدراسات بتقول من ١٠ لـ١٦ يوم، فالتاريخ ده تقدير.</p>
   </div>

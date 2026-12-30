@@ -45,7 +45,7 @@
 .total small{font-weight:400;color:var(--muted)}
 </style>
 </head>
-<body>
+<body class="acc-blue">
 <header class="top"><div class="wrap wide">
   <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
   <nav class="main">
@@ -57,9 +57,12 @@
 </div></header>
 
 <main><div class="wrap">
+  <div class="hero reveal">
+    <div class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M12 9l-6 5v6M12 9l6 5v6"/><circle cx="12" cy="3.5" r="1.2"/></svg></div>
   <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / تقسيم مبلغ على نسب</p>
   <h1>تقسيم مبلغ على نسب</h1>
   <p class="lead">مبلغ وأصحاب بنسب أو أسهم مختلفة. الحاسبة بتطلع نصيب كل واحد بالقرش، وبتوزّع فرق التقريب عشان المجموع يساوي المبلغ بالظبط، مش أقل ولا أكتر.</p>
+  </div>
 
 <div id="ow-tool">
   <div class="card calc reveal">
@@ -74,10 +77,14 @@
       <button type="button" id="add" class="ghost" style="background:#fff;color:#0f766e;border:1px solid #bcd8d4">+ ضيف شخص</button>
       <button type="button" id="go">قسّم المبلغ</button>
     </div>
+    <div class="empty-state">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22" stroke-dasharray="4 6"/><path d="M24 34h16M24 40h10"/><path d="M32 12v6M32 46v6M12 32h6M46 32h6"/></svg>
+      <b>اكتب المبلغ وأصحاب النسب</b><span>هيطلع نصيب كل واحد بالقرش والمجموع يقفل بالظبط.</span>
+    </div>
     <div class="result error" id="out" hidden></div>
 
-    <div class="out-list" id="list"></div>
-    <div class="total" id="total"></div>
+    <div data-pro-result class="out-list" id="list"></div>
+    <div data-pro-result class="total" id="total"></div>
   </div>
 </div><!-- /ow-tool -->
 
