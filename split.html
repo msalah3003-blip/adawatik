@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/adawatik/style.css?v=2">
+<link rel="stylesheet" href="/adawatik/assets/pro.css?v=1">
 <link rel="icon" href="/adawatik/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/adawatik/assets/brand/favicon-180.png">
@@ -61,7 +62,7 @@
   <p class="lead">مبلغ وأصحاب بنسب أو أسهم مختلفة. الحاسبة بتطلع نصيب كل واحد بالقرش، وبتوزّع فرق التقريب عشان المجموع يساوي المبلغ بالظبط، مش أقل ولا أكتر.</p>
 
 <div id="ow-tool">
-  <div class="card calc">
+  <div class="card calc reveal">
     <div class="grid">
       <div class="field"><label for="amount">المبلغ</label><input type="number" id="amount" inputmode="decimal" min="0" step="any" value="10000"></div>
       <div class="field"><label for="unit">النسب أو الأسهم</label><select id="unit"><option value="pct" selected>نسبة مئوية (%)</option><option value="part">أسهم (أي أرقام)</option></select><small>لو الأسهم، مش لازم تجمع ١٠٠، أي أوزان متساوية أو مختلفة.</small></div>
@@ -183,7 +184,7 @@
       var pc = sharePct(weights[i], weights);
       html += '<div class="person">'
         + '<span class="nm">' + (p.n || 'بدون اسم') + '</span>'
-        + '<span class="amt">' + money(parts[i]) + '</span>'
+        + '<span class="amt" data-count>' + money(parts[i]) + '</span>'
         + '<span class="track"><i style="width:' + (maxPct > 0 ? (pc / maxPct * 100) : 0).toFixed(1) + '%"></i></span>'
         + '<span class="sh">' + (pc * 100).toFixed(1) + '% من المبلغ · وزن ' + (weights[i] || 0) + '</span>'
         + '</div>';
@@ -223,6 +224,7 @@
 })();
 </script>
 <script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/adawatik/assets/pro.js?v=1" defer></script>
 <script src="/assets/search.js?v=2" defer></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/adawatik/style.css?v=2">
+<link rel="stylesheet" href="/adawatik/assets/pro.css?v=1">
 <link rel="icon" href="/adawatik/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/adawatik/assets/brand/favicon-180.png">
@@ -61,7 +62,7 @@
   <p class="lead">اكتب المبلغ بالأرقام، ويطلعلك مكتوب بالحروف العربي زي ما بيتكتب في الشيك أو العقد، بالقروش واسم العملة، وجاهز للنسخ.</p>
 
 <div id="ow-tool">
-  <div class="card calc">
+  <div class="card calc reveal">
     <div class="grid">
       <div class="field">
         <label for="amt">المبلغ بالأرقام</label>
@@ -269,9 +270,9 @@
     var nf = r.intPart.toLocaleString('en-US');
     el('digits').textContent = nf + (r.frac ? '.' + (r.frac < 10 ? '0' + r.frac : r.frac) : '') + ' ' + (CURR[code] ? CURR[code].name : code);
     el('parts').hidden = false;
-    el('parts').innerHTML = '<div><b>' + toArabicDigits(nf) + '</b><small>بالأرقام العربية</small></div>'
-      + '<div><b>' + (r.intPart) + '</b><small>الجزء الصحيح</small></div>'
-      + '<div><b>' + r.frac + '</b><small>الكسور (من ١٠٠)</small></div>'
+    el('parts').innerHTML = '<div><b data-count>' + nf + '</b><small>بالأرقام العربية</small></div>'
+      + '<div><b data-count>' + (r.intPart) + '</b><small>الجزء الصحيح</small></div>'
+      + '<div><b data-count>' + r.frac + '</b><small>الكسور (من ١٠٠)</small></div>'
       + '<div><b>' + r.text.split(' ').length + '</b><small>كلمة في النص</small></div>';
     el('box').setAttribute('data-text', r.text);
     el('box').setAttribute('data-both', r.text + ' (' + nf + (r.frac ? '.' + (r.frac < 10 ? '0' + r.frac : r.frac) : '') + ' ' + code + ')');
@@ -318,6 +319,7 @@
 })();
 </script>
 <script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/adawatik/assets/pro.js?v=1" defer></script>
 <script src="/assets/search.js?v=2" defer></script>
 </body>
 </html>

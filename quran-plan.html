@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/adawatik/style.css?v=2">
+<link rel="stylesheet" href="/adawatik/assets/pro.css?v=1">
 <link rel="icon" href="/adawatik/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/adawatik/assets/brand/favicon-180.png">
@@ -61,7 +62,7 @@ table.plan td,table.plan th{font-variant-numeric:tabular-nums;font-size:14.5px}
   <p class="lead">حدد المدة اللي عايز تختم فيها، وتعرف وردك اليومي بالصفحة وبالجزء، وتاريخ الختام، وخطة أسبوع بأسبوع. أو حدد وردك اليومي وتعرف هتختم امتى.</p>
 
 <div id="ow-tool">
-  <div class="card calc">
+  <div class="card calc reveal">
     <div class="seg" role="group" aria-label="نوع الحساب">
       <button type="button" id="mDays" aria-pressed="true">عايز أخلص في مدة</button>
       <button type="button" id="mPages" aria-pressed="false">عندي ورد يومي</button>
@@ -198,10 +199,10 @@ table.plan td,table.plan th{font-variant-numeric:tabular-nums;font-size:14.5px}
     var juzLeft = juzOf(left, total);
     var juzPerDay = daysTotal > 0 ? juzLeft / daysTotal : 0;
     var tiles = ''
-      + '<div class="tile main"><div class="k">وردك اليومي</div><div class="v">' + perDay + ' صفحة</div><div class="s">حوالي ' + (juzPerDay >= 1 ? juzPerDay.toFixed(1) + ' جزء' : (juzPerDay*20).toFixed(1) + ' صفحة من الجزء') + ' في اليوم</div></div>'
+      + '<div class="tile main"><div class="k">وردك اليومي</div><div class="v" data-count>' + perDay + ' صفحة</div><div class="s">حوالي ' + (juzPerDay >= 1 ? juzPerDay.toFixed(1) + ' جزء' : (juzPerDay*20).toFixed(1) + ' صفحة من الجزء') + ' في اليوم</div></div>'
       + '<div class="tile"><div class="k">تاريخ الختام المتوقع</div><div class="v">' + fmt(r.finish) + '</div><div class="s">' + AR_DAYS[new Date(toUTC(r.finish)).getUTCDay()] + ' · بعد ' + daysTotal + ' يوم</div></div>'
-      + '<div class="tile"><div class="k">الباقي</div><div class="v">' + left + ' صفحة</div><div class="s">' + juzLeft.toFixed(1) + ' جزء</div></div>'
-      + '<div class="tile"><div class="k">اللي خلصته</div><div class="v">' + done + ' صفحة</div><div class="s">' + (done/total*100).toFixed(0) + '% من المصحف</div></div>';
+      + '<div class="tile"><div class="k">الباقي</div><div class="v" data-count>' + left + ' صفحة</div><div class="s">' + juzLeft.toFixed(1) + ' جزء</div></div>'
+      + '<div class="tile"><div class="k">اللي خلصته</div><div class="v" data-count>' + done + ' صفحة</div><div class="s">' + (done/total*100).toFixed(0) + '% من المصحف</div></div>';
     el('tiles').innerHTML = tiles;
     el('bar').style.width = Math.min(100, done / total * 100) + '%';
 
@@ -230,6 +231,7 @@ table.plan td,table.plan th{font-variant-numeric:tabular-nums;font-size:14.5px}
 })();
 </script>
 <script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/adawatik/assets/pro.js?v=1" defer></script>
 <script src="/assets/search.js?v=2" defer></script>
 </body>
 </html>
