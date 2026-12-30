@@ -1,0 +1,13 @@
+/* طباعة PDF — خط مثبّت على الجهاز + قفل الـligatures.
+   السبب: خطوط الويب بتتضمّن Type 3 بجدول تحويل بايظ، فالنص المستخرج بيطلع غلط
+   (ب←ر، ش←ر، «الله»←«هللا»، كلمات مقطوعة). الخط المثبّت بيتضمّن CID TrueType بـToUnicode سليم.
+   متحقَّق على Linux/DejaVu · محتاج تحقق على ويندوز/ماك (Tahoma/Segoe UI/Geeza Pro). */
+@media print{
+  body, body *{
+    font-family:Tahoma,"Segoe UI",Arial,"Geeza Pro","Noto Naskh Arabic","DejaVu Sans",sans-serif !important;
+    font-feature-settings:"liga" 0,"dlig" 0,"calt" 0,"rlig" 0 !important;
+    font-variant-ligatures:none !important;
+  }
+  /* التشكيل بيتقدّم في استخراج النص، والـATS بيحب نص نضيف */
+  .no-tashkeel, .no-tashkeel *{font-variant-ligatures:none}
+}
