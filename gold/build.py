@@ -113,7 +113,7 @@ def hero(big_key, unit, extra_grid=True):
              '<div>الدولار<b><span data-g="usd_egp">—</span> ج.م</b></div>'
              '</div>')
     return ('<div class="gd-hero"><div class="gd-big"><span data-g="%s">—</span> <small>%s</small></div>'
-            '<div class="gd-sub">سعر خام محسوب · آخر قراءة: <span data-stamp dir="ltr">—</span></div>'
+            '<div class="gd-sub"><b style="color:#8a6d1f">سعر خام محسوب — مش سعر محل</b> · آخر قراءة: <span data-stamp dir="ltr">—</span></div>'
             '<div data-diff="%s" class="gd-chg flat">—</div>%s</div>' % (big_key, unit, big_key, g))
 
 
@@ -153,7 +153,7 @@ def index_page():
 <h1>سعر الذهب والفضة النهاردة في مصر</h1>
 <p class="lead">سعر الجرام لكل عيار، والجنيه الذهب، والأونصة عالميًا، والدولار مقابل الجنيه. كل رقم اسمه «سعر خام محسوب» وطريقته مكتوبة، والمصنعية بتتضاف في المحل.</p>
 <div class="gd-hero"><div class="gd-big"><span data-g="k21">—</span> <small>ج.م · جرام عيار ٢١</small></div>
-<div class="gd-sub">سعر خام محسوب · آخر قراءة: <span data-stamp dir="ltr">—</span></div>
+<div class="gd-sub"><b style="color:#8a6d1f">سعر خام محسوب — مش سعر محل</b> · آخر قراءة: <span data-stamp dir="ltr">—</span></div>
 <div data-diff="k21" class="gd-chg flat">—</div>
 <div class="gd-sub-h">العيارات (ج.م للجرام) — كل رقم ليه صفحة</div>
 <div class="gd-grid">
@@ -243,7 +243,7 @@ def silver_page():
             '<h1>سعر الفضة النهاردة في مصر</h1>'
             '<p class="lead">سعر جرام الفضة الخام محسوب من أونصة الفضة العالمية وسعر الدولار. المصنعية بتتضاف في المحل.</p>'
             '<div class="gd-hero"><div class="gd-big"><span data-g="silver_g">—</span> <small>ج.م · جرام فضة خام</small></div>'
-            '<div class="gd-sub">سعر خام محسوب · آخر قراءة: <span data-stamp dir="ltr">—</span></div>'
+            '<div class="gd-sub"><b style="color:#8a6d1f">سعر خام محسوب — مش سعر محل</b> · آخر قراءة: <span data-stamp dir="ltr">—</span></div>'
             '<div class="gd-grid"><div>أونصة الفضة عالميًا<b><span data-g="xag_usd">—</span> $</b></div>'
             '<div>الدولار<b><span data-g="usd_egp">—</span> ج.م</b></div>'
             '<div>جرام الذهب عيار ٢١<b><span data-g="k21">—</span> ج.م</b></div></div></div>')
