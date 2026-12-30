@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة مدة الفيديو أو الخطاب من عدد الكلمات · أدواتك</title>
+<meta name="description" content="الصق نصك أو اكتب عدد الكلمات وسرعة كلامك، وتعرف المدة بالدقيقة والثانية قبل ما تسجل. أو اكتب المدة اللي عايزها وتعرف محتاج كام كلمة. والحساب في متصفحك.">
+<meta name="theme-color" content="#0f766e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css?v=2">
+<link rel="icon" href="/adawatik/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/adawatik/assets/brand/favicon-180.png">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/script-length.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/script-length.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/script-length.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدواتك">
+<meta property="og:title" content="حاسبة مدة الفيديو أو الخطاب من عدد الكلمات">
+<meta property="og:description" content="المدة بالدقيقة والثانية من عدد كلمات نصك وسرعة كلامك، أو عدد الكلمات المطلوب لمدة معينة.">
+<meta property="og:url" content="https://msalah3003-blip.github.io/adawatik/script-length.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"حاسبة مدة الفيديو من عدد الكلمات","url":"https://msalah3003-blip.github.io/adawatik/script-length.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"كل الأدوات","item":"https://msalah3003-blip.github.io/adawatik/"},{"@type":"ListItem","position":2,"name":"حاسبة مدة الفيديو من عدد الكلمات","item":"https://msalah3003-blip.github.io/adawatik/script-length.html"}]}]}
+</script>
+<style>
+.seg{display:inline-flex;background:#eef2f0;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{background:transparent;color:var(--muted);border:0;padding:9px 14px;border-radius:9px;font-size:15px;font-weight:700}
+.seg button[aria-pressed="true"]{background:#fff;color:#0b4f49;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:hover{filter:none;color:#0b4f49}
+textarea{min-height:110px;resize:vertical;line-height:1.9}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff}
+.tile .k{font-size:13px;color:var(--muted);margin-bottom:4px}
+.tile .v{font-size:21px;font-weight:800;color:#0b4f49;line-height:1.3;font-variant-numeric:tabular-nums}
+.tile .s{font-size:13px;color:var(--muted)}
+.tile.main{background:#e6f2f0;border-color:#cfe6e2}
+.bar{height:12px;border-radius:8px;background:#eef2f0;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:#0f766e;width:0}
+.bar-lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.rates{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:12px}
+.rates div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.rates b{display:block;font-size:18px;color:#0b4f49;font-variant-numeric:tabular-nums}
+.rates small{color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">كل الأدوات</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+    <a href="/adawatik/contact.html">تواصل</a>
+    <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / مدة الفيديو من النص</p>
+  <h1>مدة الفيديو أو الخطاب من عدد الكلمات</h1>
+  <p class="lead">الصق نصك أو اكتب عدد كلماته، وحدّد سرعة كلامك، وتعرف المدة بالدقيقة والثانية قبل ما تسجل. وفي الاتجاه التاني: عايز فيديو ٨ دقايق؟ الحاسبة تقولك محتاج كام كلمة.</p>
+
+<div id="ow-tool">
+  <div class="card calc">
+    <div class="seg" role="group" aria-label="نوع الحساب">
+      <button type="button" id="mWords" aria-pressed="true">عندي نص، عايز المدة</button>
+      <button type="button" id="mTime" aria-pressed="false">عندي مدة، عايز عدد الكلمات</button>
+    </div>
+
+    <div id="paneWords">
+      <div class="field" style="margin-bottom:12px">
+        <label for="text">الصق النص هنا (اختياري)</label>
+        <textarea id="text" placeholder="الصق السكربت أو الخطاب، والحاسبة تعدّ الكلمات لوحدها."></textarea>
+        <small>أو سيب الخانة دي واكتب عدد الكلمات تحت على طول.</small>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="wc">عدد الكلمات</label>
+          <input type="number" id="wc" inputmode="numeric" min="0" step="1" value="1300">
+          <small>بيتحدّث لوحده لما تلصق نص.</small>
+        </div>
+        <div class="field">
+          <label for="wpm">سرعة الكلام (كلمة في الدقيقة)</label>
+          <input type="number" id="wpm" inputmode="numeric" min="60" max="220" step="5" value="130">
+          <small>بطيء ١١٠، عادي ١٣٠، سريع ١٦٠. الأرقام دي تقديرات شائعة، وظبطها على كلامك انت.</small>
+        </div>
+      </div>
+    </div>
+
+    <div id="paneTime" hidden>
+      <div class="grid">
+        <div class="field">
+          <label for="mm">المدة المطلوبة (دقايق)</label>
+          <input type="number" id="mm" inputmode="numeric" min="0" max="600" step="1" value="8">
+        </div>
+        <div class="field">
+          <label for="ss">وزيادة (ثواني)</label>
+          <input type="number" id="ss" inputmode="numeric" min="0" max="59" step="5" value="0">
+        </div>
+        <div class="field">
+          <label for="wpm2">سرعة الكلام (كلمة في الدقيقة)</label>
+          <input type="number" id="wpm2" inputmode="numeric" min="60" max="220" step="5" value="130">
+        </div>
+      </div>
+    </div>
+
+    <div class="actions"><button type="button" id="go">احسب</button></div>
+    <div class="result error" id="out" hidden></div>
+
+    <div class="tiles" id="tiles"></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="bar-lbl"><span id="barL">—</span><span id="barR">—</span></div>
+    <div class="rates" id="rates"></div>
+  </div>
+</div><!-- /ow-tool -->
+
+  <h2>إزاي بنحسب</h2>
+  <p>المدة = عدد الكلمات ÷ سرعة الكلام × ٦٠. يعني نص من ١٣٠٠ كلمة بسرعة ١٣٠ كلمة في الدقيقة بياخد ١٠ دقايق بالظبط. وفي الاتجاه التاني، عدد الكلمات = المدة بالثواني ÷ ٦٠ × سرعة الكلام.</p>
+  <p>الحاسبة بتعدّ الكلمات على المسافات، وبتحسب الكلمة اللي فيها حروف أو أرقام، وبتتجاهل علامات الترقيم لوحدها. الأرقام والمصطلحات الإنجليزية بتتعد كلمة واحدة زي أي كلمة.</p>
+
+  <h2>ليه سرعة الكلام بتفرق</h2>
+  <p>سرعة الكلام العادية في الشرح حوالي ١٣٠ كلمة في الدقيقة. القراءة السريعة للخبر بتوصل ١٦٠، والشرح الهادي باللهجة المصرية بينزل لـ١١٠. الفرق بين البطيء والسريع في نص ١٣٠٠ كلمة يقدر يوصل دقيقتين ونص، وده الفرق بين فيديو ١٠ دقايق وفيديو ١٢ ونص.</p>
+  <p>خد بالك إن المدة دي للنص اللي بيتقال بس. المقاطع اللي فيها سكتة، أو شرح على الشاشة، أو موسيقى، بتزوّد المدة الفعلية. زوّد ١٠ لـ٢٠٪ فوق الناتج لو الفيديو فيه فواصل.</p>
+
+  <h2>استخدامه في إيه</h2>
+  <p>سكربت يوتيوب: تعرف قبل التسجيل إذا الفيديو هيعدّي ٨ دقايق (شرط الإعلانات الوسطية على يوتيوب) أو لسه قصير. وخطبة الجمعة أو محاضرة: تعدّل النص عشان يملا الوقت بالظبط. وعرض تقديمي: تظبط عدد الشرائح على الوقت المتاح.</p>
+
+  <h2>أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>النص باللهجة المصرية، السرعة تبقى كام؟</summary><p>الشرح باللهجة العادية غالبًا بين ١٢٠ و١٣٥. سجّل دقيقة من كلامك وعدّ كلماتها، واستخدم الرقم ده، هيبقى أدق من أي تقدير.</p></details>
+    <details><summary>ليه الناتج أقل من المدة الحقيقية؟</summary><p>لأن الحساب للنص المتكلم بس. السكتات، والوقفات للتفكير، والفواصل البصرية، والموسيقى، كلها بتضيف وقت. زوّد ١٠ لـ٢٠٪ لو الفيديو فيه حاجات من دي.</p></details>
+    <details><summary>بيعدّ الأرقام والكلمات الإنجليزية؟</summary><p>أيوه، كل واحدة منهم بتتعد كلمة واحدة. ولو عايز عدد الكلمات والحروف بالتفصيل، فيه عداد الكلمات في نفس الموقع.</p></details>
+    <details><summary>النص بيتخزن أو بيتبعت؟</summary><p>لأ. مفيش سيرفر ولا API، والنص بيتعد في متصفحك ومش بيتسجل ولا بيتبعت.</p></details>
+  </div>
+
+  <div class="source">
+    <b>المصدر:</b> معادلة حسابية بحتة (عدد الكلمات ÷ السرعة × ٦٠)، ومعدلات الكلام المذكورة تقديرات شائعة للشرح والمحاضرات. مفيش جهة خارجية بتراقب الأرقام. آخر تحديث للصفحة: ٣٠ ديسمبر ٢٠٢٦.
+  </div>
+
+  <div class="related">
+    <h3>أدوات قريبة</h3>
+    <ul>
+      <li><a href="/adawatik/words.html">عداد الكلمات والحروف</a></li>
+      <li><a href="/adawatik/date-diff.html">حاسبة الفرق بين تاريخين</a></li>
+      <li><a href="/adawatik/exam-countdown.html">كام يوم باقي على الامتحان</a></li>
+      <li><a href="/adawatik/sleep.html">حاسبة النوم</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site">
+<div class="wrap wide">
+  <span>أدواتك — حاسبات ومحولات بالعربي.</span>
+  <a href="/adawatik/about.html">عن الموقع</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="/adawatik/contact.html">تواصل</a>
+  <span class="spacer">آخر تحديث: ٣٠ ديسمبر ٢٠٢٦</span>
+</div>
+</footer>
+
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  'use strict';
+  // ---- pure core ----
+  function countWords(text){
+    if (!text) return 0;
+    var toks = String(text).replace(/[\u200c-\u200f\u202a-\u202e]/g, ' ').split(/\s+/);
+    var n = 0;
+    for (var i = 0; i < toks.length; i++) {
+      if (/[A-Za-z0-9\u0660-\u0669\u0621-\u064A]/.test(toks[i])) n++;
+    }
+    return n;
+  }
+  function secondsFor(words, wpm){
+    if (!(wpm > 0)) return 0;
+    return Math.round(words / wpm * 60);
+  }
+  function wordsFor(seconds, wpm){
+    if (!(wpm > 0)) return 0;
+    return Math.round(seconds / 60 * wpm);
+  }
+  function durWords(total){
+    total = Math.max(0, Math.round(total));
+    var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+    var out = [];
+    if (h) out.push(h === 1 ? 'ساعة' : (h === 2 ? 'ساعتين' : (h <= 10 ? h + ' ساعات' : h + ' ساعة')));
+    if (m) out.push(m === 1 ? 'دقيقة' : (m === 2 ? 'دقيقتين' : (m <= 10 ? m + ' دقايق' : m + ' دقيقة')));
+    if (s) out.push(s === 1 ? 'ثانية' : (s === 2 ? 'ثانيتين' : (s <= 10 ? s + ' ثواني' : s + ' ثانية')));
+    return out.length ? out.join(' و') : 'صفر';
+  }
+  function clock(total){
+    total = Math.max(0, Math.round(total));
+    var m = Math.floor(total / 60), s = total % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  // ---- pure core end ----
+
+  var el = function(id){ return document.getElementById(id); };
+  var mode = 'words';
+
+  function setMode(m){
+    mode = m;
+    el('mWords').setAttribute('aria-pressed', m === 'words' ? 'true' : 'false');
+    el('mTime').setAttribute('aria-pressed', m === 'time' ? 'true' : 'false');
+    el('paneWords').hidden = m !== 'words';
+    el('paneTime').hidden = m !== 'time';
+    el('go').textContent = m === 'words' ? 'احسب المدة' : 'احسب عدد الكلمات';
+    render();
+  }
+
+  function render(){
+    var out = el('out');
+    var tiles = el('tiles');
+    if (mode === 'words') {
+      var wc = parseInt(el('wc').value, 10);
+      var wpm = parseFloat(el('wpm').value);
+      if (!isFinite(wc) || wc < 0) { out.hidden = false; out.textContent = 'اكتب عدد كلمات صحيح.'; tiles.innerHTML = ''; el('rates').innerHTML = ''; return; }
+      if (!isFinite(wpm) || wpm < 60 || wpm > 220) { out.hidden = false; out.textContent = 'سرعة الكلام لازم تكون بين ٦٠ و٢٢٠ كلمة في الدقيقة.'; tiles.innerHTML = ''; el('rates').innerHTML = ''; return; }
+      out.hidden = true;
+      var sec = secondsFor(wc, wpm);
+      tiles.innerHTML = '<div class="tile main"><div class="k">المدة المتوقعة</div><div class="v">' + durWords(sec) + '</div><div class="s">' + clock(sec) + ' دقيقة:ثانية</div></div>'
+        + '<div class="tile"><div class="k">عدد الكلمات</div><div class="v">' + wc.toLocaleString('en-US') + '</div><div class="s">كلمة</div></div>'
+        + '<div class="tile"><div class="k">السرعة</div><div class="v">' + wpm + '</div><div class="s">كلمة في الدقيقة</div></div>'
+        + '<div class="tile"><div class="k">لو الفيديو فيه فواصل</div><div class="v">' + durWords(Math.round(sec * 1.15)) + '</div><div class="s">بعد زيادة ١٥٪</div></div>';
+      var r = '';
+      [[110, 'بطيء'],[130, 'عادي'],[160, 'سريع']].forEach(function(p){
+        r += '<div><b>' + clock(secondsFor(wc, p[0])) + '</b><small>' + p[1] + ' · ' + p[0] + ' كلمة/دقيقة</small></div>';
+      });
+      el('rates').innerHTML = r;
+      el('barL').textContent = 'النص: ' + wc.toLocaleString('en-US') + ' كلمة';
+      el('barR').textContent = 'المدة: ' + clock(sec);
+      el('bar').style.width = Math.min(100, sec / 600 * 100) + '%';
+    } else {
+      var mm = parseInt(el('mm').value, 10) || 0;
+      var ss = parseInt(el('ss').value, 10) || 0;
+      var wpm2 = parseFloat(el('wpm2').value);
+      if (mm < 0 || ss < 0 || ss > 59) { out.hidden = false; out.textContent = 'المدة لازم تكون أرقام موجبة، والثواني أقل من ٦٠.'; tiles.innerHTML = ''; el('rates').innerHTML = ''; return; }
+      if (!isFinite(wpm2) || wpm2 < 60 || wpm2 > 220) { out.hidden = false; out.textContent = 'سرعة الكلام لازم تكون بين ٦٠ و٢٢٠ كلمة في الدقيقة.'; tiles.innerHTML = ''; el('rates').innerHTML = ''; return; }
+      out.hidden = true;
+      var total = mm * 60 + ss;
+      var need = wordsFor(total, wpm2);
+      tiles.innerHTML = '<div class="tile main"><div class="k">محتاج حوالي</div><div class="v">' + need.toLocaleString('en-US') + ' كلمة</div><div class="s">لمدة ' + durWords(total) + '</div></div>'
+        + '<div class="tile"><div class="k">المدة</div><div class="v">' + clock(total) + '</div><div class="s">دقيقة:ثانية</div></div>'
+        + '<div class="tile"><div class="k">لو كلامك أبطأ</div><div class="v">' + wordsFor(total, Math.max(60, wpm2 - 20)).toLocaleString('en-US') + '</div><div class="s">كلمة عند ' + Math.max(60, wpm2 - 20) + ' كلمة/دقيقة</div></div>'
+        + '<div class="tile"><div class="k">لو كلامك أسرع</div><div class="v">' + wordsFor(total, Math.min(220, wpm2 + 30)).toLocaleString('en-US') + '</div><div class="s">كلمة عند ' + Math.min(220, wpm2 + 30) + ' كلمة/دقيقة</div></div>';
+      el('rates').innerHTML = '';
+      el('barL').textContent = 'المدة المستهدفة: ' + clock(total);
+      el('barR').textContent = 'الكلمات: ' + need.toLocaleString('en-US');
+      el('bar').style.width = Math.min(100, total / 600 * 100) + '%';
+    }
+  }
+
+  function boot(){
+    el('text').addEventListener('input', function(){
+      var n = countWords(this.value);
+      if (n > 0) { el('wc').value = n; render(); }
+    });
+    ['wc','wpm','mm','ss','wpm2'].forEach(function(id){ el(id).addEventListener('input', render); });
+    el('go').addEventListener('click', render);
+    el('mWords').addEventListener('click', function(){ setMode('words'); });
+    el('mTime').addEventListener('click', function(){ setMode('time'); });
+    setMode('words');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/search.js?v=2" defer></script>
+</body>
+</html>
