@@ -100,3 +100,5 @@ body.acc-teal{--accent:#0f766e;--accent-ink:#fff;--accent-soft:#ccfbf1}
 .empty-state span{color:var(--muted);font-size:14.5px}
 .pro-hide{display:none!important}
 .btn-acc{background:var(--accent)!important}
+body.acc-indigo{--accent:#4338ca;--accent-ink:#fff;--accent-soft:#eef0ff}
+body.acc-cyan{--accent:#0e7490;--accent-ink:#fff;--accent-soft:#e0f2fe}
