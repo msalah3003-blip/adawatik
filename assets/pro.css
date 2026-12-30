@@ -102,6 +102,8 @@ body.acc-teal{--accent:#0f766e;--accent-ink:#fff;--accent-soft:#ccfbf1}
 .btn-acc{background:var(--accent)!important}
 body.acc-indigo{--accent:#4338ca;--accent-ink:#fff;--accent-soft:#eef0ff}
 body.acc-cyan{--accent:#0e7490;--accent-ink:#fff;--accent-soft:#e0f2fe}
+body.acc-rose{--accent:#9f1239;--accent-ink:#fff;--accent-soft:#ffe4e6}
+body.acc-lime{--accent:#4d7c0f;--accent-ink:#fff;--accent-soft:#ecfccb}
 
 /* ===== ٣) نتيجة قابلة للمشاركة + سطر «حاسبة تانية» ===== */
 .pro-share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed #d7dde3}
