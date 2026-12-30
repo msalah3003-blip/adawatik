@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة وقت الوصول للرحلة: توصل امتى · أدواتك</title>
+<meta name="description" content="اكتب المسافة ومتوسط سرعتك ووقت الاستراحات وميعاد الانطلاق، وتعرف وقت الوصول بالظبط، وتأثير كل ١٠ كم/س على الميعاد.">
+<meta name="theme-color" content="#9f1239">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css?v=2">
+<link rel="stylesheet" href="/adawatik/assets/pro.css?v=3">
+<link rel="icon" href="/adawatik/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/adawatik/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/adawatik/assets/brand/favicon-180.png">
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/trip-time.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/trip-time.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/trip-time.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدواتك">
+<meta property="og:title" content="حاسبة وقت الوصول للرحلة">
+<meta property="og:description" content="وقت الوصول بالظبط من المسافة والسرعة والاستراحات، وتأثير السرعة على الميعاد.">
+<meta property="og:url" content="https://msalah3003-blip.github.io/adawatik/trip-time.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"حاسبة وقت الوصول للرحلة","url":"https://msalah3003-blip.github.io/adawatik/trip-time.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"كل الأدوات","item":"https://msalah3003-blip.github.io/adawatik/"},{"@type":"ListItem","position":2,"name":"حاسبة وقت الوصول للرحلة","item":"https://msalah3003-blip.github.io/adawatik/trip-time.html"}]}]}
+</script>
+<style>
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff}
+.tile .k{font-size:13px;color:var(--muted);margin-bottom:4px}
+.tile .v{font-size:21px;font-weight:800;color:#881337;line-height:1.3;font-variant-numeric:tabular-nums}
+.tile .s{font-size:13px;color:var(--muted)}
+.tile.main{background-image:linear-gradient(135deg,#fff1f2,#ffe4e6);border-color:#fecdd3}
+.tile.main .v{color:#9f1239}
+.road{position:relative;height:56px;margin-top:18px;border-radius:12px;background:#f3f4f6;overflow:hidden}
+.road::before{content:"";position:absolute;top:50%;left:0;right:0;height:4px;transform:translateY(-50%);
+  background:repeating-linear-gradient(90deg,#cbd5e1 0 18px,transparent 18px 34px)}
+.road .car{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:22px;transition:left .6s cubic-bezier(.22,.7,.3,1)}
+.road .flag{position:absolute;top:6px;inset-inline-end:10px;font-size:18px}
+.road-lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+table.mini td,table.mini th{font-variant-numeric:tabular-nums;font-size:14.5px}
+</style>
+</head>
+<body class="acc-rose">
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">كل الأدوات</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+    <a href="/adawatik/contact.html">تواصل</a>
+    <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="hero reveal">
+    <div class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V9l4-4 4 4v10"/><path d="M13 12h6v7"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M3 19h2M11 19h4M19 19h2"/></svg></div>
+    <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / وقت الوصول</p>
+    <h1>حاسبة وقت الوصول للرحلة</h1>
+    <p class="lead">اكتب المسافة ومتوسط سرعتك ووقت الاستراحات وميعاد الانطلاق، وتعرف توصل الساعة كام بالظبط، وتأثير كل ١٠ كم/س على الميعاد.</p>
+  </div>
+
+<div id="ow-tool">
+  <div class="card calc reveal">
+    <div class="grid">
+      <div class="field"><label for="km">المسافة (كم)</label><input type="number" id="km" inputmode="decimal" min="1" step="any" value="220"></div>
+      <div class="field"><label for="speed">متوسط السرعة (كم/س)</label><input type="number" id="speed" inputmode="decimal" min="10" max="200" step="any" value="95"><small>المتوسط الحقيقي، مش سرعة العداد.</small></div>
+      <div class="field"><label for="stops">وقت الاستراحات (دقايق)</label><input type="number" id="stops" inputmode="numeric" min="0" max="600" step="5" value="30"></div>
+      <div class="field"><label for="start">ميعاد الانطلاق</label><input type="time" id="start" value="08:00"></div>
+    </div>
+    <div class="actions"><button type="button" id="go">احسب وقت الوصول</button></div>
+    <div class="result error" id="out" hidden></div>
+
+    <div class="empty-state">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 46h40"/><path d="M18 46V28l8-8 8 8v18"/><path d="M34 34h12v12"/><circle cx="21" cy="46" r="3"/><circle cx="42" cy="46" r="3"/></svg>
+      <b>اكتب تفاصيل رحلتك</b><span>هتعرف وقت الوصول وتأثير السرعة على الميعاد.</span>
+    </div>
+
+    <div data-pro-result class="tiles" id="tiles"></div>
+    <div data-pro-result class="road"><span class="flag">🏁</span><span class="car" id="car" style="left:0%">🚗</span></div>
+    <div data-pro-result class="road-lbl"><span id="lblFrom">—</span><span id="lblTo">—</span></div>
+
+    <div data-pro-result style="margin-top:18px">
+      <h3 style="margin:0 0 6px;font-size:16px">لو غيرت سرعتك</h3>
+      <table class="mini">
+        <thead><tr><th>السرعة</th><th>مدة السواقة</th><th>وقت الوصول</th><th>الفرق عنك</th></tr></thead>
+        <tbody id="altRows"></tbody>
+      </table>
+    </div>
+  </div>
+</div><!-- /ow-tool -->
+
+  <h2>إزاي بنحسب</h2>
+  <p>مدة السواقة = المسافة ÷ متوسط السرعة. ووقت الوصول = ميعاد الانطلاق + مدة السواقة + وقت الاستراحات. الحاسبة بتتعامل مع عبور منتصف الليل، فلو انطلقت ١١ بالليل ووصلت بعد ساعتين، بتقولك ١ الصبح و«اليوم التالي».</p>
+  <p>المتوسط الحقيقي مش سرعة العداد: الزحمة، والمداخل والمخارج، والوقوف في المطبات، بتقلل المتوسط. على الطريق الصحراوي متوسط ١٠٠–١١٠ واقعي، وجوّه المدينة ٤٠–٦٠.</p>
+
+  <h2>السرعة بتوفر وقت قد إيه؟</h2>
+  <p>الفرق مش خطي زي ما الناس بتفتكر. من ٩٠ لـ١٠٠ كم/س بتوفر حوالي ١٠٪ من الوقت، لكن من ١٢٠ لـ١٣٠ بتوفر ٧٪ بس، وبتزود استهلاك البنزين والمخاطرة أكتر من كده. الجدول تحت بيوريك الأرقام لرحلتك انت.</p>
+
+  <h2>أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>أعرف متوسط سرعتي منين؟</summary><p>من رحلة سابقة على نفس الطريق: اقسم المسافة على الوقت اللي قعدته في السواقة (من غير الاستراحات). أول مرة، خد ٩٠ كم/س على الطريق السريع كتقدير آمن.</p></details>
+    <details><summary>ليه الحاسبة بتضيف الاستراحات لوحدها؟</summary><p>لأنها جزء من وقت الوصول. سيبها صفر لو مش هتستريح، وحددها بالدقايق لو هتوقف مرتين أو تلاتة.</p></details>
+    <details><summary>وقت الوصول ده بتوقيت إيه؟</summary><p>بتوقيت ساعتك انت، لأن المسافة والسرعة الاتنين محليين. مفيش تحويل لمناطق زمنية هنا.</p></details>
+    <details><summary>بياناتي بتتبعت لحد؟</summary><p>لأ. مفيش سيرفر ولا API، والحساب في متصفحك.</p></details>
+  </div>
+
+  <div class="source">
+    <b>المصدر:</b> معادلة الحركة البسيطة (المسافة ÷ السرعة)، وتقديرات المتوسط على الطرق السريعة داخل مصر. آخر تحديث للصفحة: ٣٠ ديسمبر ٢٠٢٦.
+  </div>
+
+  <div class="related">
+    <h3>أدوات قريبة</h3>
+    <ul>
+      <li><a href="/adawatik/fuel-cost.html">تكلفة البنزين للمشوار</a></li>
+      <li><a href="/adawatik/cost-per-km.html">تكلفة الكيلومتر</a></li>
+      <li><a href="/adawatik/time-zones.html">فرق التوقيت بين مدينتين</a></li>
+      <li><a href="/adawatik/date-diff.html">الفرق بين تاريخين</a></li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site">
+<div class="wrap wide">
+  <span>أدواتك — حاسبات ومحولات بالعربي.</span>
+  <a href="/adawatik/about.html">عن الموقع</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="/adawatik/contact.html">تواصل</a>
+  <span class="spacer">آخر تحديث: ٣٠ ديسمبر ٢٠٢٦</span>
+</div>
+</footer>
+
+<script src="/adawatik/app.js?v=2"></script>
+<script>
+(function(){
+  'use strict';
+  // ---- pure core ----
+  function parseHM(v){ if(!v||v.indexOf(':')<0) return null; var p=v.split(':'); var h=+p[0], m=+p[1]; return (h>=0&&h<24&&m>=0&&m<60)? h*60+m : null; }
+  function fmt(min){ min=((Math.round(min)%1440)+1440)%1440; var h=Math.floor(min/60), m=Math.round(min)%60; return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
+  function durWords(min){
+    min = Math.round(min);
+    var h = Math.floor(min/60), m = min%60, out=[];
+    if (h) out.push(h===1?'ساعة':(h===2?'ساعتين':(h<=10?h+' ساعات':h+' ساعة')));
+    if (m) out.push(m===1?'دقيقة':(m===2?'دقيقتين':(m<=10?m+' دقايق':m+' دقيقة')));
+    return out.length?out.join(' و'):'صفر';
+  }
+  function plan(km, speed, stops, startMin){
+    var drive = km / speed * 60;
+    var total = drive + stops;
+    var arrive = startMin + total;
+    return {drive: drive, total: total, arrive: arrive, nextDay: arrive >= 1440, dayShift: Math.floor(arrive/1440)};
+  }
+  // ---- pure core end ----
+
+  var el = function(id){ return document.getElementById(id); };
+
+  function render(){
+    var km = parseFloat(el('km').value), speed = parseFloat(el('speed').value),
+        stops = parseFloat(el('stops').value) || 0, st = parseHM(el('start').value);
+    var out = el('out');
+    if (!(km > 0)) { out.hidden=false; out.textContent='اكتب مسافة صحيحة بالكيلومتر.'; return; }
+    if (!(speed >= 10) || speed > 200) { out.hidden=false; out.textContent='متوسط السرعة لازم يكون بين ١٠ و٢٠٠ كم/س.'; return; }
+    if (stops < 0) { out.hidden=false; out.textContent='وقت الاستراحات لازم يكون صفر أو أكثر.'; return; }
+    if (st === null) { out.hidden=false; out.textContent='اكتب ميعاد انطلاق صحيح.'; return; }
+    out.hidden = true;
+
+    var p = plan(km, speed, stops, st);
+    var dayWord = p.dayShift === 1 ? ' (اليوم التالي)' : (p.dayShift > 1 ? ' (بعد ' + p.dayShift + ' يوم)' : '');
+    var tiles = ''
+      + '<div class="tile main"><div class="k">وقت الوصول</div><div class="v" data-count>' + fmt(p.arrive) + '</div><div class="s">' + (p.nextDay ? 'اليوم التالي' : 'نفس اليوم') + '</div></div>'
+      + '<div class="tile"><div class="k">إجمالي الرحلة</div><div class="v">' + durWords(p.total) + '</div><div class="s">سواقة + استراحات</div></div>'
+      + '<div class="tile"><div class="k">مدة السواقة</div><div class="v">' + durWords(p.drive) + '</div><div class="s">على ' + speed + ' كم/س</div></div>'
+      + '<div class="tile"><div class="k">الاستراحات</div><div class="v">' + (stops ? durWords(stops) : 'بدون') + '</div><div class="s">' + (stops ? 'وقت متوقف' : 'رحلة متصلة') + '</div></div>';
+    el('tiles').innerHTML = tiles;
+
+    el('car').style.left = '100%';
+    el('lblFrom').textContent = 'انطلاق ' + fmt(st);
+    el('lblTo').textContent = 'وصول ' + fmt(p.arrive) + dayWord;
+
+    var rows = '';
+    [-20, -10, 0, 10, 20].forEach(function(d){
+      var s = Math.max(10, Math.min(200, speed + d));
+      var q = plan(km, s, stops, st);
+      var diff = q.total - p.total;
+      var diffTxt = d === 0 ? '—' : (diff < 0 ? 'أسرع ' + durWords(-diff) : 'أبطأ ' + durWords(diff));
+      rows += '<tr><td>' + s + ' كم/س</td><td>' + durWords(q.drive) + '</td><td>' + fmt(q.arrive) + '</td><td>' + diffTxt + '</td></tr>';
+    });
+    el('altRows').innerHTML = rows;
+  }
+
+  function boot(){
+    ['km','speed','stops','start'].forEach(function(id){ el(id).addEventListener('input', render); el(id).addEventListener('change', render); });
+    el('go').addEventListener('click', render);
+    render();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script src="/adawatik/assets/pro.js?v=3" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/search.js?v=2" defer></script>
+</body>
+</html>
