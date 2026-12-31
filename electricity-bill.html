@@ -49,6 +49,10 @@
 
   <p style="margin:14px 0 0;padding:11px 14px;border-radius:10px;background:#fff8e1;border:1px solid #f0d68a;font-size:14.5px;line-height:1.85"><b>مصدر الأرقام:</b> اللي بتحسب بيه هنا هو <b>إعلان أغسطس ٢٠٢٦</b> — <b>التعريفة السارية من أغسطس ٢٠٢٦، ولسه مطبقة في ديسمبر ٢٠٢٦</b> (+١٢٪ على كل شريحة ما عدا الأولى). <b>الجدول الرسمي المنشور على موقع جهاز تنظيم مرفق الكهرباء لسه جدول أبريل ٢٠٢٦</b>، والآلة الرسمية لسه بتحسب بأرقام أبريل. الجدولين جنب بعض تحت.</p>
 
+  <p style="margin:12px 0 0;padding:12px 15px;border-radius:10px;background:#fdecea;border:1px solid #f0b5ae;font-size:15px;line-height:1.85">
+    <b>الصفحة دي أداة تقدير، مش مرجع رسمي.</b> أرقام «أغسطس ٢٠٢٦» <b>محسوبة</b> (+١٢٪ على جدول أبريل الرسمي، والشريحة الأولى مثبّتة) — <b>مش منقولة من جدول رسمي منشور</b>، لأن الجهاز لسه مناشر جدول أغسطس. الرقم المنقول حرفيًا الوحيد على الصفحة هو <b>عمود أبريل ٢٠٢٦</b>.
+  </p>
+
   <div id="ow-tool">
     <div class="card calc">
       <div class="grid">
@@ -65,6 +69,55 @@
       <div class="result" id="out" hidden aria-live="polite"></div>
     </div>
   </div><!-- /ow-tool -->
+
+  <p style="margin:16px 0 0;padding:12px 15px;background:#eef6f4;border:1px solid #bfe0d9;border-radius:12px;font-size:15.5px;line-height:1.8">
+    <b>التعريفة موحدة على كل شركات التوزيع — اللي بيختلف اسم الشركة مش السعر.</b>
+    الجدول اللي فوق وطني وبتطبّقه شركات التوزيع التسع كلها. اللي بيتغيّر من منطقة لمنطقة هو
+    <b>اسم الشركة اللي بتحاسبك</b> ومكان فرع الإيرادات، مش سعر الكيلوواط.
+    <span style="display:block;font-size:13.5px;color:#4b5b57;margin-top:6px">
+      المصدر: إعلان تعريفة أغسطس ٢٠٢٦ — «جميع شركات توزيع الكهرباء بدأت تنفيذ الأسعار الجديدة».
+      <a href="https://www.masrawy.com/news/news_egypt/details/2026/8/1/3026311/" target="_blank" rel="noopener">مصراوي، ١ أغسطس ٢٠٢٦</a>.
+      ونطاق كل شركة من صفحة الجهاز الرسمية:
+      <a href="https://egyptera.org/ar/GeographicalScope.aspx" target="_blank" rel="noopener">النطاق الجغرافي لشركات التوزيع — جهاز تنظيم مرفق الكهرباء</a>.
+    </span>
+  </p>
+
+  <h2 id="company">شركة التوزيع بتاعتك: اختار منطقتك</h2>
+  <p>السعر واحد في التلاتة. اللي هيتغيّر هنا هو <strong>اسم الشركة ومناطقها</strong>، عشان تعرف تروح فين لو محتاج فرع إيرادات أو اعتراض على قراءة.</p>
+  <div class="card calc" style="margin-top:10px">
+    <div class="field" style="max-width:420px">
+      <label for="region">منطقتك</label>
+      <select id="region" style="width:100%;padding:12px;border:1px solid #cfd8d5;border-radius:10px;font-size:16px;background:#fff">
+        <option value="">— اختار —</option>
+        <option value="north">شمال القاهرة</option>
+        <option value="south">جنوب القاهرة</option>
+        <option value="delta">جنوب الدلتا</option>
+      </select>
+    </div>
+    <div id="region-out" hidden aria-live="polite" style="margin-top:14px;padding:14px 16px;border:1px solid #dbe4e8;border-radius:12px;background:#fbfdfc;font-size:15.5px;line-height:1.9"></div>
+  </div>
+  <script>
+  (function(){
+    var AREAS = {
+      north: {name:'شركة شمال القاهرة لتوزيع الكهرباء',
+        areas:'أحياء شبرا، الساحل، روض الفرج، الزيتون، الشرابية، حدائق القبة، الزاوية الحمراء، مصر الجديدة، النزهة، شرق وغرب مدينة نصر، عين شمس، السلام، الوايلي، باب الشعرية، مدينة العبور، مدينة القاهرة الجديدة — وجزء من القليوبية: شرق وغرب شبرا الخيمة، الخانكة، مدينة القناطر الخيرية.'},
+      south: {name:'شركة جنوب القاهرة لتوزيع الكهرباء',
+        areas:'أحياء عابدين، غرب القاهرة، وسط القاهرة، منشية ناصر، الموسكي، التبين، حلوان، ١٥ مايو، المعادي، البساتين ودار السلام، السيدة زينب، مصر القديمة، الخليفة والمقطم — والجيزة: العجوزة، الدقي، الهرم، بولاق، العمرانية، شمال وجنوب الجيزة، ٦ أكتوبر، الشيخ زايد، الواحات البحرية، ومراكز ريف الجيزة.'},
+      delta: {name:'شركة جنوب الدلتا لتوزيع الكهرباء',
+        areas:'القليوبية (ما عدا امتداد القاهرة الكبرى)، والمنوفية (ما عدا مدينة السادات والقرى التابعة لها ومركز الخطاطبة)، والغربية.'}
+    };
+    var sel = document.getElementById('region'), out = document.getElementById('region-out');
+    sel.addEventListener('change', function(){
+      var v = AREAS[sel.value];
+      if(!v){ out.hidden = true; out.innerHTML=''; return; }
+      out.hidden = false;
+      out.innerHTML = '<div style="font-weight:800;font-size:17px;margin-bottom:6px">' + v.name + '</div>' +
+        '<div><b>مناطقها:</b> ' + v.areas + '</div>' +
+        '<div style="margin-top:8px;color:#4b5b57">سعر الكيلوواط هو نفسه في كل الشركات — الشرائح فوق تنطبق عليك زي ما هي.</div>';
+    });
+  })();
+  </script>
+
 <p style="margin:22px 0 0;padding:14px 16px;background:#f7faf9;border:1px solid rgba(0,0,0,.1);border-radius:12px;font-size:16px">
   عايز تعرف <strong>أسعار الشرائح نفسها</strong> من غير ما تحسب فاتورة؟ <a href="/adawatik/electricity-price.html">شوف شرائح الكهرباء كأرقام</a> — نفس الأرقام اللي الحاسبة بتستخدمها.
 </p>
@@ -77,16 +130,16 @@
   </p>
 
   <h2>الشرائح السبعة: سعر أبريل الرسمي جنب السعر الساري (أغسطس ٢٠٢٦)</h2>
-  <p>الأرقام بالقرش لكل كيلوواط/ساعة. عمود أبريل منقول من جدول الجهاز، وعمود التعريفة السارية (أغسطس ٢٠٢٦) هو نفسه +١٢٪ على كل شريحة ما عدا الأولى اللي اتثبتت.</p>
+  <p>الأرقام بالقرش لكل كيلوواط/ساعة. <b>عمود أبريل منقول حرفيًا من جدول الجهاز</b>، و<b>عمود أغسطس محسوب</b> (+١٢٪ على أبريل، والشريحة الأولى اتثبتت على ٦٨) — مش منشور في جدول رسمي.</p>
   <div style="overflow-x:auto">
   <table style="width:100%;border-collapse:collapse;font-size:15px">
     <thead>
       <tr style="background:#f2f5f4">
         <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">الشريحة (ك.و.س/شهر)</th>
         <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">أبريل ٢٠٢٦ (رسمي)</th>
-        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">السارية (أغسطس ٢٠٢٦)</th>
-        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">خدمة العملاء أبريل</th>
-        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">خدمة العملاء (السارية)</th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">السارية (أغسطس ٢٠٢٦)<br><span style="font-weight:600;font-size:12.5px;color:#8a3b32">محسوب — مش منشور</span></th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">خدمة العملاء أبريل<br><span style="font-weight:600;font-size:12.5px;color:#2f6b5f">منقول</span></th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">خدمة العملاء (السارية)<br><span style="font-weight:600;font-size:12.5px;color:#8a3b32">من إعلان أغسطس — مش من جدول الجهاز</span></th>
       </tr>
     </thead>
     <tbody>
@@ -169,6 +222,27 @@
   </table>
   </div>
   <p style="font-size:14px;color:#4b5b57;margin-top:10px">أرقام أبريل منقولة من نتيجة الآلة كما ظهرت، وأرقام التعريفة السارية محسوبة بنفس التركيبة على الأسعار الجديدة.</p>
+
+  <h2 id="meter">من العداد: إزاي تحوّل قراءة العداد لاستهلاك</h2>
+  <p>الفاتورة مش بتتحسب من القراءة نفسها، بتتحسب من <strong>فرق القراءة</strong> بين آخر قراءتين. لو عدادك عادي (مش كارت):</p>
+  <ol style="line-height:2">
+    <li>اقرا الرقم اللي على العداد دلوقتي (خمس خانات قبل العلامة العشرية عادةً).</li>
+    <li>اطرح منه قراءة الشهر اللي فات — المكتوبة على آخر فاتورة أو في إيصال الشحن.</li>
+    <li>الفرق = استهلاكك بالكيلوواط/ساعة. اكتبه في الحاسبة فوق.</li>
+  </ol>
+  <p style="font-size:15px;color:#4b5b57">لو الفرق سالب (العداد لفّ بعد ٩٩٩٩٩)، أضف ١٠٠٠٠٠ للقراءة الجديدة قبل الطرح. وعداد الكارت بيوريك «الاستهلاك» و«المتبقي» مباشرةً، فخد رقم الاستهلاك زي ما هو.</p>
+
+  <h2 id="residential">القطاع المنزلي: إنت داخل في أنهي تعريفة</h2>
+  <p>الأرقام فوق هي <strong>تعريفة الاستخدامات المنزلية</strong> — البيوت والشقق. لو مكانك بيستخدم في نشاط تجاري أو صناعي أو زراعي، التعريفة مختلفة تمامًا والصفحة دي مش بتحسبها.</p>
+  <p style="font-size:15px;color:#4b5b57">ونفس الشرائح بتتطبّق على العداد العادي وعداد الكارت، والفرق في طريقة الدفع مش في السعر. العداد الكودي (اللي بيتركّب للمباني المخالفة) له تعريفة منفصلة أعلى، ومش داخل في حساب الصفحة دي.</p>
+
+  <h2 id="estimated">الفاتورة التقديرية: ليه بتيجي برقم مش من عدادك</h2>
+  <p>لو الشركة مقدرتش تقرا عدادك في الشهر، بتصدر فاتورة بمتوسط استهلاكك — اسمها «تقديرية». مش رقم عشوائي، بس مش قراءة حقيقية برضه.</p>
+  <ul style="line-height:2">
+    <li>الفاتورة التقديرية بتتصحّح في القراءة اللي بعدها: الفرق بيتسوّى زيادة أو نقص.</li>
+    <li>لو التقدير عالي بشكل مش منطقي، اطلب «قراءة على الطبيعة» من فرع الإيرادات التابع له شركتك (فوق).</li>
+    <li>عشان تحسب فاتورتك المتوقعة بدل التقديرية: اقرا عدادك بنفسك واحسب الفرق في الحاسبة فوق.</li>
+  </ul>
 
   <h2>اللي مش داخل في الحساب</h2>
   <p>الآلة الرسمية نفسها بتقول تحت النتيجة: <strong>«قيمه الفاتوره لا تشمل رسوم النظافه او الدمغات»</strong>. عشان كده إجمالي الحاسبة هنا هو قيمة الاستهلاك + خدمة العملاء بس، وممكن فاتورتك الورقية تزيد عنها برسوم النظافة والدمغات وأي مبالغ أو متأخرات تانية.</p>
