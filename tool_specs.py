@@ -526,52 +526,379 @@ SPECS['appliance-kwh'] = dict(
     test={'in': {'w': 2000, 'h': 2, 'days': 30, 'price': 2.5}, 'expect': '300'})
 
 
+# 2026-12-31 (main): electricity-bill is no longer rebuilt from the shared template.
+# The page outgrew what make_tool.page() emits (six sections, the provenance banner,
+# the national tariff table, the network/fihris blocks), and a regeneration silently
+# reverted that work. The spec now carries the page itself in four blocks, so
+# `python3 make_tool.py electricity-bill` reproduces the served page byte for byte.
+# Verify: the run prints "wrote electricity-bill.html N bytes" and
+#         `git diff --stat electricity-bill.html` comes back empty.
 SPECS['electricity-bill'] = dict(
-    related='<p class="related-math">الرياضيات اللي ورا الحساب ده بتتشرح خطوة بخطوة في منهج خامس ابتدائي: <a href="/khatawat-alsafha/page-40.html">ضرب الأجزاء من عشرة في أجزاء من عشرة | رياضيات خامسة ابتدائي</a> · <a href="/khatawat-alsafha/page-41.html">الدرسان الثاني والثالث، وتقييم أسبوعي (نموذجا أ وب) | رياضيات خامسة ابتدائي</a> · <a href="/khatawat-alsafha/page-42.html">ضرب الكسور العشرية باستخدام نموذج مساحة المستطيل | رياضيات خامسة ابتدائي</a> · <a href="/khatawat-alsafha/page-43.html">ضرب الكسور العشرية حتى جزء من الألف | رياضيات خامسة ابتدائي</a>.</p>',
-    slug='electricity-bill', title='حاسبة فاتورة الكهرباء في مصر بالشرائح — أدواتك · عالم واحد',
-    desc='فاتورة الكهرباء المنزلية بالشرائح الرسمية: الحساب خطوة خطوة على كل شريحة، ومقابل خدمة العملاء، والفرق اللي بتعمله الشريحة اللي بعدها.',
-    crumb='فاتورة الكهرباء', h1='فاتورة الكهرباء المنزلية بالشرائح',
-    lead='الفاتورة مش سعر واحد × عدد الكيلوواط. الشرائح بتتراكم، وفيه نقطة عند 650 كيلوواط بتتغير فيها القاعدة كلها. الحاسبة بتوريك كل شريحة لوحدها وبعدها مقابل خدمة العملاء.',
-    button='احسب الفاتورة', empty_msg='اكتب استهلاك الشهر بالكيلوواط/ساعة.',
-    fields=[('kwh', 'استهلاك الشهر (كيلوواط/ساعة)', '250')],
-    compute="""  var k=v.kwh;
-  if(k<0) return {error:'الاستهلاك لازم يكون صفر أو أكبر.'};
-  if(k>100000) return {error:'الرقم كبير جداً، راجع عدادك.'};
-  var SL=[[0,50,0.68],[50,100,0.78],[100,200,0.95],[200,350,1.55],[350,650,1.95]];
-  function svc(x){ if(x<=50)return 1; if(x<=100)return 2; if(x<=200)return 6; if(x<=350)return 11; if(x<=650)return 15; if(x<=1000)return 25; return 40; }
-  var lines=[], total=0, i;
-  if(k<=650){
-    for(i=0;i<SL.length;i++){
-      var from=SL[i][0], to=SL[i][1], price=SL[i][2];
-      if(k<=from) break;
-      var units=Math.min(k,to)-from;
-      if(units<=0) continue;
-      var cost=units*price;
-      total+=cost;
-      lines.push(nf(units,0)+' ك.و.س × '+nf(price,2)+' = '+nf(cost,2));
-    }
-  } else if(k<=1000){
-    total=k*2.10;
-    lines.push('الاستهلاك فوق 650 ك.و.س، فالفاتورة بتتحسب على '+nf(k,0)+' ك.و.س × 2.10 = '+nf(total,2)+' (مش بالشرائح)');
-  } else {
-    total=k*2.58;
-    lines.push('الاستهلاك فوق 1000 ك.و.س، فالفاتورة بتتحسب على '+nf(k,0)+' ك.و.س × 2.58 = '+nf(total,2)+' (مش بالشرائح)');
+    slug='electricity-bill',
+    build='blocks',
+    dom_test={'kwh': 250, 'expect': '319.60'},
+    pre="""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+
+
+<link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-180.png">
+<meta property="og:image" content="https://msalah3003-blip.github.io/oneworld-explained/brand/8-og-1200x630-032cd484.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+""",
+    head="""<title>حاسبة فاتورة الكهرباء — احسبها بتعريفة أغسطس ٢٠٢٦ السارية في ديسمبر ٢٠٢٦ · أدواتك · عالم واحد</title>
+<meta name="description" content="اكتب استهلاكك بالكيلوواط/ساعة في الشهر واعرف قيمة الفاتورة بتعريفة أغسطس ٢٠٢٦ السارية في ديسمبر ٢٠٢٦، مقسّمة زي آلة جهاز تنظيم مرفق الكهرباء، مع مقابل خدمة العملاء والقفزتين عند ١٠٠ وعند ٦٥٠ كيلوواط.">
+<meta property="og:title" content="فاتورة الكهرباء كام؟ احسبها بتعريفة أغسطس ٢٠٢٦ السارية في ديسمبر ٢٠٢٦">
+<meta property="og:description" content="اكتب استهلاكك بالكيلوواط/ساعة في الشهر واعرف قيمة الفاتورة بتعريفة أغسطس ٢٠٢٦ السارية في ديسمبر ٢٠٢٦، مقسّمة زي آلة جهاز تنظيم مرفق الكهرباء، مع مقابل خدمة العملاء والقفزتين عند ١٠٠ وعند ٦٥٠ كيلوواط.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebApplication","name":"فاتورة الكهرباء كام؟ احسبها بتعريفة أغسطس ٢٠٢٦ السارية في ديسمبر ٢٠٢٦","url":"https://msalah3003-blip.github.io/adawatik/electricity-bill.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"description":"اكتب استهلاكك بالكيلوواط/ساعة في الشهر واعرف قيمة الفاتورة بتعريفة أغسطس ٢٠٢٦ السارية في ديسمبر ٢٠٢٦، مقسّمة زي آلة جهاز تنظيم مرفق الكهرباء، مع مقابل خدمة العملاء والقفزتين عند ١٠٠ وعند ٦٥٠ كيلوواط."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"كل الأدوات","item":"https://msalah3003-blip.github.io/adawatik/"},{"@type":"ListItem","position":2,"name":"فاتورة الكهرباء كام؟ احسبها بتعريفة أغسطس ٢٠٢٦ السارية في ديسمبر ٢٠٢٦","item":"https://msalah3003-blip.github.io/adawatik/electricity-bill.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ليه فاتورتي أعلى من الحاسبة؟","acceptedAnswer":{"@type":"Answer","text":"الأغلب رسوم النظافة والدمغات، أو متأخرات من شهر فات، أو إن الشهر اللي على الفاتورة استهلاكه مختلف عن اللي كتبته."}},{"@type":"Question","name":"العداد الكارت بيحسب بنفس الطريقة؟","acceptedAnswer":{"@type":"Answer","text":"الكارت بيخصم بنفس الشرائح، بس الشريحة بتتحسب على الشهر، فلو الشحن اتقسم على أكتر من شهر الحساب بيختلف."}},{"@type":"Question","name":"أنا عند ٩٨ كيلوواط، أنزل ٩٩ ولا مش مهم؟","acceptedAnswer":{"@type":"Answer","text":"مهم جدًا. تحت ١٠٠ الحساب تراكمي، وعند ١٠١ الشهر كله بيتحسب بسعر أعلى. الفرق 35.78 جنيه."}},{"@type":"Question","name":"الأرقام دي هتفضل صح لحد إمتى؟","acceptedAnswer":{"@type":"Answer","text":"لحد ما الجهاز ينشر تعريفة جديدة. تاريخ التعريفة وتاريخ آخر مراجعة مكتوبين فوق، والصفحة بتتراجع أسبوعيًا."}}]}]}
+</script>
+<link rel="canonical" href="https://msalah3003-blip.github.io/adawatik/electricity-bill.html">
+<link rel="alternate" hreflang="ar" href="https://msalah3003-blip.github.io/adawatik/electricity-bill.html">
+<link rel="alternate" hreflang="x-default" href="https://msalah3003-blip.github.io/adawatik/electricity-bill.html">
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3196295792867801"></script></head>
+""",
+    nav="""<body>
+<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" style="font-weight:700">العربية</span> · <a href="https://msalah3003-blip.github.io/adawatik/en/age.html?lang=en" hreflang="en" lang="en">English</a></nav>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">كل الأدوات</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+    <a href="/adawatik/contact.html">تواصل</a>
+    <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  </nav>
+</div></header>
+
+""",
+    body="""<main><div class="wrap">
+  <p class="crumbs"><a href="/adawatik/">كل الأدوات</a> / فاتورة الكهرباء</p>
+  <h1 style="font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.25">حاسبة فاتورة الكهرباء: احسبها بتعريفة أغسطس&nbsp;٢٠٢٦ السارية في ديسمبر&nbsp;٢٠٢٦</h1>
+  <p class="lead">اكتب استهلاكك بالكيلوواط/ساعة في الشهر، وهتشوف قيمة الاستهلاك مقسّمة عليه، ومقابل خدمة العملاء، والإجمالي، والشريحة اللي استهلاكك وقع فيها. الحساب بيمشي بنفس تركيبة آلة جهاز تنظيم مرفق الكهرباء، بأسعار تعريفة أغسطس ٢٠٢٦ السارية في ديسمبر ٢٠٢٦.</p>
+
+  <p style="margin:14px 0 0;padding:11px 14px;border-radius:10px;background:#fff8e1;border:1px solid #f0d68a;font-size:14.5px;line-height:1.85"><b>مصدر الأرقام:</b> اللي بتحسب بيه هنا هو <b>إعلان أغسطس ٢٠٢٦</b> — <b>التعريفة السارية من أغسطس ٢٠٢٦، ولسه مطبقة في ديسمبر ٢٠٢٦</b> (+١٢٪ على كل شريحة ما عدا الأولى). <b>الجدول الرسمي المنشور على موقع جهاز تنظيم مرفق الكهرباء لسه جدول أبريل ٢٠٢٦</b>، والآلة الرسمية لسه بتحسب بأرقام أبريل. الجدولين جنب بعض تحت.</p>
+
+  <p style="margin:12px 0 0;padding:12px 15px;border-radius:10px;background:#fdecea;border:1px solid #f0b5ae;font-size:15px;line-height:1.85">
+    <b>الصفحة دي أداة تقدير، مش مرجع رسمي.</b> أرقام «أغسطس ٢٠٢٦» <b>محسوبة</b> (+١٢٪ على جدول أبريل الرسمي، والشريحة الأولى مثبّتة) — <b>مش منقولة من جدول رسمي منشور</b>، لأن الجهاز لسه مناشر جدول أغسطس. الرقم المنقول حرفيًا الوحيد على الصفحة هو <b>عمود أبريل ٢٠٢٦</b>.
+  </p>
+
+  <div id="ow-tool">
+    <div class="card calc">
+      <div class="grid">
+        <div class="field">
+          <label for="kwh">الاستهلاك في الشهر (ك.و.س)</label>
+          <input type="number" id="kwh" inputmode="numeric" min="0" max="100000" step="1" placeholder="مثال: 250">
+          <small>الرقم على الفاتورة أو على عداد الكارت: «الاستهلاك» بالكيلوواط/ساعة لشهر كامل.</small>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="go">احسب الفاتورة</button>
+        <button type="button" class="ghost" id="clr">مسح</button>
+      </div>
+      <div class="result" id="out" hidden aria-live="polite"></div>
+    </div>
+  </div><!-- /ow-tool -->
+
+  <p style="margin:16px 0 0;padding:12px 15px;background:#eef6f4;border:1px solid #bfe0d9;border-radius:12px;font-size:15.5px;line-height:1.8">
+    <b>التعريفة موحدة على كل شركات التوزيع — اللي بيختلف اسم الشركة مش السعر.</b>
+    الجدول اللي فوق وطني وبتطبّقه شركات التوزيع التسع كلها. اللي بيتغيّر من منطقة لمنطقة هو
+    <b>اسم الشركة اللي بتحاسبك</b> ومكان فرع الإيرادات، مش سعر الكيلوواط.
+    <span style="display:block;font-size:13.5px;color:#4b5b57;margin-top:6px">
+      المصدر: إعلان تعريفة أغسطس ٢٠٢٦ — «جميع شركات توزيع الكهرباء بدأت تنفيذ الأسعار الجديدة».
+      <a href="https://www.masrawy.com/news/news_egypt/details/2026/8/1/3026311/" target="_blank" rel="noopener">مصراوي، ١ أغسطس ٢٠٢٦</a>.
+      ونطاق كل شركة من صفحة الجهاز الرسمية:
+      <a href="https://egyptera.org/ar/GeographicalScope.aspx" target="_blank" rel="noopener">النطاق الجغرافي لشركات التوزيع — جهاز تنظيم مرفق الكهرباء</a>.
+    </span>
+  </p>
+
+  <h2 id="company">شركة التوزيع بتاعتك: اختار منطقتك</h2>
+  <p>السعر واحد في التلاتة. اللي هيتغيّر هنا هو <strong>اسم الشركة ومناطقها</strong>، عشان تعرف تروح فين لو محتاج فرع إيرادات أو اعتراض على قراءة.</p>
+  <div class="card calc" style="margin-top:10px">
+    <div class="field" style="max-width:420px">
+      <label for="region">منطقتك</label>
+      <select id="region" style="width:100%;padding:12px;border:1px solid #cfd8d5;border-radius:10px;font-size:16px;background:#fff">
+        <option value="">— اختار —</option>
+        <option value="north">شمال القاهرة</option>
+        <option value="south">جنوب القاهرة</option>
+        <option value="delta">جنوب الدلتا</option>
+      </select>
+    </div>
+    <div id="region-out" hidden aria-live="polite" style="margin-top:14px;padding:14px 16px;border:1px solid #dbe4e8;border-radius:12px;background:#fbfdfc;font-size:15.5px;line-height:1.9"></div>
+  </div>
+  <script>
+  (function(){
+    var AREAS = {
+      north: {name:'شركة شمال القاهرة لتوزيع الكهرباء',
+        areas:'أحياء شبرا، الساحل، روض الفرج، الزيتون، الشرابية، حدائق القبة، الزاوية الحمراء، مصر الجديدة، النزهة، شرق وغرب مدينة نصر، عين شمس، السلام، الوايلي، باب الشعرية، مدينة العبور، مدينة القاهرة الجديدة — وجزء من القليوبية: شرق وغرب شبرا الخيمة، الخانكة، مدينة القناطر الخيرية.'},
+      south: {name:'شركة جنوب القاهرة لتوزيع الكهرباء',
+        areas:'أحياء عابدين، غرب القاهرة، وسط القاهرة، منشية ناصر، الموسكي، التبين، حلوان، ١٥ مايو، المعادي، البساتين ودار السلام، السيدة زينب، مصر القديمة، الخليفة والمقطم — والجيزة: العجوزة، الدقي، الهرم، بولاق، العمرانية، شمال وجنوب الجيزة، ٦ أكتوبر، الشيخ زايد، الواحات البحرية، ومراكز ريف الجيزة.'},
+      delta: {name:'شركة جنوب الدلتا لتوزيع الكهرباء',
+        areas:'القليوبية (ما عدا امتداد القاهرة الكبرى)، والمنوفية (ما عدا مدينة السادات والقرى التابعة لها ومركز الخطاطبة)، والغربية.'}
+    };
+    var sel = document.getElementById('region'), out = document.getElementById('region-out');
+    sel.addEventListener('change', function(){
+      var v = AREAS[sel.value];
+      if(!v){ out.hidden = true; out.innerHTML=''; return; }
+      out.hidden = false;
+      out.innerHTML = '<div style="font-weight:800;font-size:17px;margin-bottom:6px">' + v.name + '</div>' +
+        '<div><b>مناطقها:</b> ' + v.areas + '</div>' +
+        '<div style="margin-top:8px;color:#4b5b57">سعر الكيلوواط هو نفسه في كل الشركات — الشرائح فوق تنطبق عليك زي ما هي.</div>';
+    });
+  })();
+  </script>
+
+<p style="margin:22px 0 0;padding:14px 16px;background:#f7faf9;border:1px solid rgba(0,0,0,.1);border-radius:12px;font-size:16px">
+  عايز تعرف <strong>أسعار الشرائح نفسها</strong> من غير ما تحسب فاتورة؟ <a href="/adawatik/electricity-price.html">شوف شرائح الكهرباء كأرقام</a> — نفس الأرقام اللي الحاسبة بتستخدمها.
+</p>
+
+  <p style="margin:18px 0 0;padding:14px 16px;background:#fff8e6;border:1px solid #f0d79a;border-radius:10px;font-size:15px;line-height:1.75">
+    <strong>التعريفة:</strong> أسعار <strong>أغسطس ٢٠٢٦</strong> السارية في ديسمبر ٢٠٢٦ للاستخدامات المنزلية. آخر مراجعة للصفحة: ٣٠ ديسمبر ٢٠٢٦.
+    <br><span style="font-size:14px;color:#6b5a2e">التركيبة (إزاي بنقسم الاستهلاك) من آلة جهاز تنظيم مرفق الكهرباء وحماية المستهلك:
+    <a href="https://egyptera.org/ar/BillCalcApp1/billcalc1.aspx" target="_blank" rel="noopener">صفحة «كيفية حساب الفاتورة»</a>.
+    الأسعار من تعريفة أغسطس ٢٠٢٦ السارية في ديسمبر ٢٠٢٦، المنشورة في أكثر من مصدر. الجهاز نفسه لسه بيعرض أرقام أبريل على الآلة — الصفحة دي أحدث من الآلة الرسمية، وده مكتوب هنا مش مخبّي.</span>
+  </p>
+
+  <h2>الشرائح السبعة: سعر أبريل الرسمي جنب السعر الساري (أغسطس ٢٠٢٦)</h2>
+  <p>الأرقام بالقرش لكل كيلوواط/ساعة. <b>عمود أبريل منقول حرفيًا من جدول الجهاز</b>، و<b>عمود أغسطس محسوب</b> (+١٢٪ على أبريل، والشريحة الأولى اتثبتت على ٦٨) — مش منشور في جدول رسمي.</p>
+  <div style="overflow-x:auto">
+  <table style="width:100%;border-collapse:collapse;font-size:15px">
+    <thead>
+      <tr style="background:#f2f5f4">
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">الشريحة (ك.و.س/شهر)</th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">أبريل ٢٠٢٦ (رسمي)</th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">السارية (أغسطس ٢٠٢٦)<br><span style="font-weight:600;font-size:12.5px;color:#8a3b32">محسوب — مش منشور</span></th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">خدمة العملاء أبريل<br><span style="font-weight:600;font-size:12.5px;color:#2f6b5f">منقول</span></th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">خدمة العملاء (السارية)<br><span style="font-weight:600;font-size:12.5px;color:#8a3b32">من إعلان أغسطس — مش من جدول الجهاز</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">0 – 50</td><td style="padding:9px;border:1px solid #dbe4e8">68</td><td style="padding:9px;border:1px solid #dbe4e8">68</td><td style="padding:9px;border:1px solid #dbe4e8">1</td><td style="padding:9px;border:1px solid #dbe4e8">3</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">51 – 100</td><td style="padding:9px;border:1px solid #dbe4e8">78</td><td style="padding:9px;border:1px solid #dbe4e8">87.36</td><td style="padding:9px;border:1px solid #dbe4e8">2</td><td style="padding:9px;border:1px solid #dbe4e8">6</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">101 – 200</td><td style="padding:9px;border:1px solid #dbe4e8">95</td><td style="padding:9px;border:1px solid #dbe4e8">106.40</td><td style="padding:9px;border:1px solid #dbe4e8">6</td><td style="padding:9px;border:1px solid #dbe4e8">12</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">201 – 350</td><td style="padding:9px;border:1px solid #dbe4e8">155</td><td style="padding:9px;border:1px solid #dbe4e8">173.60</td><td style="padding:9px;border:1px solid #dbe4e8">11</td><td style="padding:9px;border:1px solid #dbe4e8">20</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">351 – 650</td><td style="padding:9px;border:1px solid #dbe4e8">195</td><td style="padding:9px;border:1px solid #dbe4e8">218.40</td><td style="padding:9px;border:1px solid #dbe4e8">15</td><td style="padding:9px;border:1px solid #dbe4e8">50</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">651 – 1000</td><td style="padding:9px;border:1px solid #dbe4e8">210</td><td style="padding:9px;border:1px solid #dbe4e8">235.20</td><td style="padding:9px;border:1px solid #dbe4e8">25</td><td style="padding:9px;border:1px solid #dbe4e8">60</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">أكثر من 1000</td><td style="padding:9px;border:1px solid #dbe4e8">258</td><td style="padding:9px;border:1px solid #dbe4e8">288.96</td><td style="padding:9px;border:1px solid #dbe4e8">40</td><td style="padding:9px;border:1px solid #dbe4e8">100</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>القفزتان اللي بيوجعوا الناس</h2>
+  <p>الاستهلاك مش بيتحرك بنفس الطريقة في كل الشرائح. فيه نقطتين لو عديتهم بكيلوواط واحد، الفاتورة بتقفز قفزة كبيرة، لأن الشهر كله بيتحسب من أول وجديد بسعر أعلى:</p>
+  <div style="display:grid;gap:12px;margin:16px 0">
+    <div style="padding:14px 16px;background:#fdecec;border:1px solid #f0b4b4;border-radius:10px;line-height:1.8">
+      <strong>لما تزيد من ١٠٠ لـ ١٠١ ك.و.س</strong><br>
+      الإجمالي بيطلع من <strong>83.68 جنيه</strong> لـ <strong>119.46 جنيه</strong>، بزيادة <strong>35.78 جنيه</strong> على كيلوواط واحد.
+      <span style="font-size:14px;color:#7a5a5a">(بالأرقام الرسمية بتاعة أبريل: من 75.00 لـ 101.95 جنيه، بزيادة 26.95.)</span>
+    </div>
+    <div style="padding:14px 16px;background:#fdecec;border:1px solid #f0b4b4;border-radius:10px;line-height:1.8">
+      <strong>لما تزيد من ٦٥٠ لـ ٦٥١ ك.و.س</strong><br>
+      الإجمالي بيطلع من <strong>1178.40 جنيه</strong> لـ <strong>1591.15 جنيه</strong>، بزيادة <strong>412.75 جنيه</strong> على كيلوواط واحد.
+      <span style="font-size:14px;color:#7a5a5a">(بالأرقام الرسمية بتاعة أبريل: من 1022.50 لـ 1392.10 جنيه، بزيادة 369.60.)</span>
+    </div>
+  </div>
+  <p>عشان كده لو استهلاكك قريب من ١٠٠ أو من ٦٥٠، كل كيلوواط بيتوفّر قبل الحد ده بيفرق أكتر من أي كيلوواط في أي مكان تاني.</p>
+
+  <h2>إزاي الحساب بيمشي بالظبط</h2>
+  <p>ده مش رأي ولا تقدير. دي التركيبة اللي آلة الجهاز الرسمية بتحسب بيها، واتأكدنا منها بتشغيلها على استهلاكات مختلفة ومقارنة الناتج:</p>
+  <div style="overflow-x:auto">
+  <table style="width:100%;border-collapse:collapse;font-size:15px">
+    <thead><tr style="background:#f2f5f4">
+      <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">الشريحة</th>
+      <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">طريقة الحساب</th>
+    </tr></thead>
+    <tbody>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">0 – 50</td><td style="padding:9px;border:1px solid #dbe4e8">كل كيلوواط بسعر الشريحة الأولى</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">51 – 100</td><td style="padding:9px;border:1px solid #dbe4e8">أول ٥٠ بسعر الأولى + الباقي بسعر التانية</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">101 – 200</td><td style="padding:9px;border:1px solid #dbe4e8"><strong>الشهر كله</strong> بسعر الشريحة التالتة</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">201 – 350</td><td style="padding:9px;border:1px solid #dbe4e8">قيمة ٢٠٠ ك.و.س + الزيادة بسعر الرابعة</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">351 – 650</td><td style="padding:9px;border:1px solid #dbe4e8">قيمة ٣٥٠ ك.و.س + الزيادة بسعر الخامسة</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">651 – 1000</td><td style="padding:9px;border:1px solid #dbe4e8"><strong>الشهر كله</strong> بسعر السادسة</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">أكثر من 1000</td><td style="padding:9px;border:1px solid #dbe4e8"><strong>الشهر كله</strong> بسعر السابعة</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:12px">وبعد قيمة الاستهلاك بيتضاف <strong>مقابل خدمة العملاء</strong>، وهو مبلغ ثابت شهري بيتحدد بالشريحة، مش نسبة من الفاتورة.</p>
+
+  <h2>الجدول اللي جبناه من الآلة الرسمية، جنب حساب التعريفة السارية</h2>
+  <p>شغّلنا آلة الجهاز على ١٢ استهلاك مختلف، ودوّنا الناتج زي ما هو (عمود أبريل)، وجنبه نفس الاستهلاك بأسعار التعريفة السارية (أغسطس ٢٠٢٦):</p>
+  <div style="overflow-x:auto">
+  <table style="width:100%;border-collapse:collapse;font-size:15px">
+    <thead>
+      <tr style="background:#f2f5f4">
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">الاستهلاك</th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">الشريحة</th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">إجمالي أبريل (رسمي)</th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">الإجمالي بالسارية</th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">منه خدمة عملاء (السارية)</th>
+        <th style="text-align:right;padding:10px;border:1px solid #dbe4e8">الفرق</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">50</td><td style="padding:9px;border:1px solid #dbe4e8">0 – 50</td><td style="padding:9px;border:1px solid #dbe4e8">35.00</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>37.00</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">3</td><td style="padding:9px;border:1px solid #dbe4e8">2.00</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">100</td><td style="padding:9px;border:1px solid #dbe4e8">51 – 100</td><td style="padding:9px;border:1px solid #dbe4e8">75.00</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>83.68</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">6</td><td style="padding:9px;border:1px solid #dbe4e8">8.68</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">101</td><td style="padding:9px;border:1px solid #dbe4e8">101 – 200</td><td style="padding:9px;border:1px solid #dbe4e8">101.95</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>119.46</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">12</td><td style="padding:9px;border:1px solid #dbe4e8">17.51</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">150</td><td style="padding:9px;border:1px solid #dbe4e8">101 – 200</td><td style="padding:9px;border:1px solid #dbe4e8">148.50</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>171.60</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">12</td><td style="padding:9px;border:1px solid #dbe4e8">23.10</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">200</td><td style="padding:9px;border:1px solid #dbe4e8">101 – 200</td><td style="padding:9px;border:1px solid #dbe4e8">196.00</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>224.80</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">12</td><td style="padding:9px;border:1px solid #dbe4e8">28.80</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">250</td><td style="padding:9px;border:1px solid #dbe4e8">201 – 350</td><td style="padding:9px;border:1px solid #dbe4e8">278.50</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>319.60</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">20</td><td style="padding:9px;border:1px solid #dbe4e8">41.10</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">350</td><td style="padding:9px;border:1px solid #dbe4e8">201 – 350</td><td style="padding:9px;border:1px solid #dbe4e8">433.50</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>493.20</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">20</td><td style="padding:9px;border:1px solid #dbe4e8">59.70</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">500</td><td style="padding:9px;border:1px solid #dbe4e8">351 – 650</td><td style="padding:9px;border:1px solid #dbe4e8">730.00</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>850.80</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">50</td><td style="padding:9px;border:1px solid #dbe4e8">120.80</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">650</td><td style="padding:9px;border:1px solid #dbe4e8">351 – 650</td><td style="padding:9px;border:1px solid #dbe4e8">1022.50</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>1178.40</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">50</td><td style="padding:9px;border:1px solid #dbe4e8">155.90</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">651</td><td style="padding:9px;border:1px solid #dbe4e8">651 – 1000</td><td style="padding:9px;border:1px solid #dbe4e8">1392.10</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>1591.15</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">60</td><td style="padding:9px;border:1px solid #dbe4e8">199.05</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">1000</td><td style="padding:9px;border:1px solid #dbe4e8">651 – 1000</td><td style="padding:9px;border:1px solid #dbe4e8">2125.00</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>2412.00</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">60</td><td style="padding:9px;border:1px solid #dbe4e8">287.00</td></tr>
+      <tr><td style="padding:9px;border:1px solid #dbe4e8">1200</td><td style="padding:9px;border:1px solid #dbe4e8">أكثر من 1000</td><td style="padding:9px;border:1px solid #dbe4e8">3136.00</td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5"><strong>3568.00</strong></td><td style="padding:9px;border:1px solid #dbe4e8;background:#eef7f5">100</td><td style="padding:9px;border:1px solid #dbe4e8">432.00</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:14px;color:#4b5b57;margin-top:10px">أرقام أبريل منقولة من نتيجة الآلة كما ظهرت، وأرقام التعريفة السارية محسوبة بنفس التركيبة على الأسعار الجديدة.</p>
+
+  <h2 id="meter">من العداد: إزاي تحوّل قراءة العداد لاستهلاك</h2>
+  <p>الفاتورة مش بتتحسب من القراءة نفسها، بتتحسب من <strong>فرق القراءة</strong> بين آخر قراءتين. لو عدادك عادي (مش كارت):</p>
+  <ol style="line-height:2">
+    <li>اقرا الرقم اللي على العداد دلوقتي (خمس خانات قبل العلامة العشرية عادةً).</li>
+    <li>اطرح منه قراءة الشهر اللي فات — المكتوبة على آخر فاتورة أو في إيصال الشحن.</li>
+    <li>الفرق = استهلاكك بالكيلوواط/ساعة. اكتبه في الحاسبة فوق.</li>
+  </ol>
+  <p style="font-size:15px;color:#4b5b57">لو الفرق سالب (العداد لفّ بعد ٩٩٩٩٩)، أضف ١٠٠٠٠٠ للقراءة الجديدة قبل الطرح. وعداد الكارت بيوريك «الاستهلاك» و«المتبقي» مباشرةً، فخد رقم الاستهلاك زي ما هو.</p>
+
+  <h2 id="residential">القطاع المنزلي: إنت داخل في أنهي تعريفة</h2>
+  <p>الأرقام فوق هي <strong>تعريفة الاستخدامات المنزلية</strong> — البيوت والشقق. لو مكانك بيستخدم في نشاط تجاري أو صناعي أو زراعي، التعريفة مختلفة تمامًا والصفحة دي مش بتحسبها.</p>
+  <p style="font-size:15px;color:#4b5b57">ونفس الشرائح بتتطبّق على العداد العادي وعداد الكارت، والفرق في طريقة الدفع مش في السعر. العداد الكودي (اللي بيتركّب للمباني المخالفة) له تعريفة منفصلة أعلى، ومش داخل في حساب الصفحة دي.</p>
+
+  <h2 id="estimated">الفاتورة التقديرية: ليه بتيجي برقم مش من عدادك</h2>
+  <p>لو الشركة مقدرتش تقرا عدادك في الشهر، بتصدر فاتورة بمتوسط استهلاكك — اسمها «تقديرية». مش رقم عشوائي، بس مش قراءة حقيقية برضه.</p>
+  <ul style="line-height:2">
+    <li>الفاتورة التقديرية بتتصحّح في القراءة اللي بعدها: الفرق بيتسوّى زيادة أو نقص.</li>
+    <li>لو التقدير عالي بشكل مش منطقي، اطلب «قراءة على الطبيعة» من فرع الإيرادات التابع له شركتك (فوق).</li>
+    <li>عشان تحسب فاتورتك المتوقعة بدل التقديرية: اقرا عدادك بنفسك واحسب الفرق في الحاسبة فوق.</li>
+  </ul>
+
+  <h2>اللي مش داخل في الحساب</h2>
+  <p>الآلة الرسمية نفسها بتقول تحت النتيجة: <strong>«قيمه الفاتوره لا تشمل رسوم النظافه او الدمغات»</strong>. عشان كده إجمالي الحاسبة هنا هو قيمة الاستهلاك + خدمة العملاء بس، وممكن فاتورتك الورقية تزيد عنها برسوم النظافة والدمغات وأي مبالغ أو متأخرات تانية.</p>
+  <p>الحساب ده للاستخدامات المنزلية بس. المحلات التجارية والعدادات الكودية والجهد المتوسط ليها جداول تانية.</p>
+
+    <div class="faq">
+    <details><summary>ليه فاتورتي أعلى من الحاسبة؟</summary><p>الأغلب رسوم النظافة والدمغات، أو متأخرات من شهر فات، أو إن الشهر اللي على الفاتورة استهلاكه مختلف عن اللي كتبته.</p></details>
+    <details><summary>العداد الكارت بيحسب بنفس الطريقة؟</summary><p>الكارت بيخصم بنفس الشرائح، بس الشريحة بتتحسب على الشهر، فلو الشحن اتقسم على أكتر من شهر الحساب بيختلف.</p></details>
+    <details><summary>أنا عند ٩٨ كيلوواط، أنزل ٩٩ ولا مش مهم؟</summary><p>مهم جدًا. تحت ١٠٠ الحساب تراكمي، وعند ١٠١ الشهر كله بيتحسب بسعر أعلى. الفرق 35.78 جنيه.</p></details>
+    <details><summary>الأرقام دي هتفضل صح لحد إمتى؟</summary><p>لحد ما الجهاز ينشر تعريفة جديدة. تاريخ التعريفة وتاريخ آخر مراجعة مكتوبين فوق، والصفحة بتتراجع أسبوعيًا.</p></details>
+  </div>
+
+  <!-- AD SLOT 1 — فاضي لحد ما zone id يجي من محمد -->
+</div><section class="lesson-links" dir="rtl" lang="ar" style="margin:34px auto 10px;max-width:1080px;padding:20px 22px;border:1px solid #d8d0bf;border-radius:14px;background:#fbf9f4;color:#1d1b16">
+<h2 style="margin:0 0 6px;font-size:1.25rem;color:#1d1b16">درس من منهجك</h2>
+<p style="margin:0 0 12px;color:#4a453a;font-size:.95rem">دروس مراجعة كاملة من منصة ملخّص — شرح متصل، وأسئلة بإجاباتها، واختبار قصير بعد كل درس.</p>
+<ul style="margin:0;padding-inline-start:1.1em;line-height:2;color:#0f5c4a">
+<li><a href="/molakhas/g3-sec/science-math/physics/current-electricity/power-energy.html" style="color:#0f5c4a;text-decoration:underline">القدرة والطاقة الكهربائية: الشغل والقدرة وحساب الاستهلاك</a></li>
+<li><a href="/molakhas/g3-sec/science-math/physics/current-electricity/current-ohm.html" style="color:#0f5c4a;text-decoration:underline">شدة التيار وقانون أوم: العلاقة بين الجهد والمقاومة</a></li>
+<li><a href="/molakhas/g3-sec/science-math/physics/current-electricity/emf-circuit.html" style="color:#0f5c4a;text-decoration:underline">القوة الدافعة الكهربية والدائرة المغلقة</a></li>
+<li><a href="/molakhas/g3-sec/science-math/physics/current-electricity/kirchhoff.html" style="color:#0f5c4a;text-decoration:underline">قانونا كيرشوف لحل دوائر متعددة</a></li>
+<li><a href="/molakhas/g3-sec/science-math/physics/current-electricity/resistivity.html" style="color:#0f5c4a;text-decoration:underline">المقاومة النوعية: عواملها وعلاقتها بالطول والمساحة</a></li>
+<li><a href="/molakhas/g3-sec/science-math/physics/current-electricity/resistors-combo.html" style="color:#0f5c4a;text-decoration:underline">توصيل المقاومات على التوالي والتوازي</a></li>
+</ul>
+</section>
+</main>
+
+<script>
+(function(){
+  var R = [68, 87.36, 106.4, 173.6, 218.4, 235.2, 288.96];
+  var F = [3, 6, 12, 20, 50, 60, 100];
+  var NAMES = ['0 – 50','51 – 100','101 – 200','201 – 350','351 – 650','651 – 1000','أكثر من 1000'];
+  var inp = document.getElementById('kwh'), out = document.getElementById('out');
+
+  function egp(n){ return n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function m(n){ return parseFloat(n.toFixed(4)); }
+
+  function parts(x){
+    var a=R[0]/100, b=R[1]/100, c=R[2]/100, d=R[3]/100, e=R[4]/100, f=R[5]/100, g=R[6]/100;
+    if (x <= 50)  return [[x + ' × ' + R[0] + ' قرش', m(x*a)], 0];
+    if (x <= 100) return [['أول 50 × ' + R[0] + ' قرش', m(50*a)], ['الزيادة ' + (x-50) + ' × ' + R[1] + ' قرش', m((x-50)*b)], 1];
+    if (x <= 200) return [['الشهر كله (' + x + ') × ' + R[2] + ' قرش', m(x*c)], 2];
+    if (x <= 350) return [['قيمة 200 ك.و.س', m(200*c)], ['الزيادة ' + (x-200) + ' × ' + R[3] + ' قرش', m((x-200)*d)], 3];
+    if (x <= 650) return [['قيمة 200 ك.و.س', m(200*c)], ['قيمة 150 ك.و.س', m(150*d)], ['الزيادة ' + (x-350) + ' × ' + R[4] + ' قرش', m((x-350)*e)], 4];
+    if (x <= 1000) return [['الشهر كله (' + x + ') × ' + R[5] + ' قرش', m(x*f)], 5];
+    return [['الشهر كله (' + x + ') × ' + R[6] + ' قرش', m(x*g)], 6];
   }
-  var fee=svc(k);
-  var html='<b>الفاتورة قبل الرسوم الأخرى: '+nf(total+fee,2)+' جنيه</b><br>';
-  for(i=0;i<lines.length;i++) html+=lines[i]+'<br>';
-  html+='مقابل خدمة العملاء: '+nf(fee,2)+' جنيه<br>';
-  if(k>650){
-    var prog=0;
-    for(i=0;i<SL.length;i++){ var u=Math.min(650,SL[i][1])-SL[i][0]; if(u>0) prog+=u*SL[i][2]; }
-    html+='لو استهلكت 650 بالظبط كانت الفاتورة '+nf(prog+15,2)+' جنيه، يعني '+nf(total+fee-(prog+15),2)+' جنيه زيادة';
-  } else {
-    html+='الشريحة اللي بعدها بتبدأ عند '+nf((k<=50?50:(k<=100?100:(k<=200?200:(k<=350?350:650)))),0)+' ك.و.س';
+
+  function calc(){
+    var v = parseFloat(inp.value);
+    if (isNaN(v) || v < 0) { out.hidden = false; out.innerHTML = '<p>اكتب رقم استهلاك صحيح الأول.</p>'; return; }
+    var p = parts(v), bi = p[p.length-1], lines = p.slice(0, p.length-1);
+    var energy = lines.reduce(function(s,l){ return s + l[1]; }, 0);
+    var fee = F[bi];
+    var total = energy + fee;
+    var html = '<div style="font-size:15px;line-height:1.9">' +
+      '<div style="font-size:13px;color:#4b5b57">الشريحة</div>' +
+      '<div style="font-size:20px;font-weight:800;margin:0 0 12px">' + NAMES[bi] + ' ك.و.س</div>';
+    lines.forEach(function(l){
+      html += '<div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #dbe4e8;padding:8px 0"><span>' + l[0] + '</span><span>' + egp(l[1]) + ' جنيه</span></div>';
+    });
+    html += '<div style="display:flex;justify-content:space-between;border-top:1px solid #dbe4e8;padding:8px 0"><span>قيمة الاستهلاك</span><span>' + egp(energy) + ' جنيه</span></div>';
+    html += '<div style="display:flex;justify-content:space-between;border-top:1px solid #dbe4e8;padding:8px 0"><span>مقابل خدمة العملاء</span><span>' + egp(fee) + ' جنيه</span></div>';
+    html += '<div style="display:flex;justify-content:space-between;border-top:2px solid #0f766e;margin-top:6px;padding:10px 0 0;font-size:19px;font-weight:800"><span>الإجمالي</span><span>' + egp(total) + ' جنيه</span></div></div>';
+
+    var note = '';
+    if (v > 100 && v <= 130) note = 'إنت دلوقتي فوق الـ100 بكيلوواط، والشهر كله اتحسب بسعر أعلى. لو نزلت لـ100 أو أقل، الفاتورة تنزل بحوالي ٣٦ جنيه.';
+    else if (v > 650 && v <= 720) note = 'إنت دلوقتي فوق الـ650، والشهر كله اتحسب بسعر أعلى. لو نزلت لـ650 أو أقل، الفاتورة تنزل بحوالي ٤١٣ جنيه.';
+    else if (v > 1000) note = 'أكثر من 1000 ك.و.س، والشهر كله بيتحسب بسعر الشريحة السابعة.';
+    if (note) html += '<p style="margin:10px 0 0;font-size:14px;line-height:1.7;color:#8a4b00;background:#fff8e6;border:1px solid #f0d79a;border-radius:8px;padding:10px 12px">' + note + '</p>';
+
+    html += '<p style="margin:12px 0 0;font-size:13px;color:#4b5b57;line-height:1.7">قبل رسوم النظافة والدمغات وأي مبالغ تانية. الأرقام بتتحسب في متصفحك، مفيش حاجة بتتبعت لأي مكان.</p>';
+    out.hidden = false;
+    out.innerHTML = html;
   }
-  return {html:html};""",
-    sections=sec(
-        'الفاتورة = مجموع (وحدات كل شريحة × سعر الشريحة) + مقابل خدمة العملاء. الشرائح: 0-50 بـ68 قرش، 51-100 بـ78، 101-200 بـ95، 201-350 بـ1.55 جنيه، 351-650 بـ1.95 جنيه. وفوق 650 ك.و.س السعر بيتحسب على كل الاستهلاك: 2.10 جنيه لحد 1000، و2.58 جنيه فوق 1000.',
-        '250 ك.و.س: 50×0.68 = 34، و50×0.78 = 39، و100×0.95 = 95، و50×1.55 = 77.5، يبقى 245.5 جنيه، ومعاهم مقابل خدمة العملاء 11 جنيه = <b>256.50</b> جنيه.',
-        'الأسعار دي للاستخدامات المنزلية من تعريفة أبريل 2026 على موقع جهاز تنظيم مرفق الكهرباء وحماية المستهلك، والحاسبة مش بتحسب التمغات ولا الضريبة ولا أي رسوم تانية على الفاتورة. عند 650 ك.و.س فيه قفزة: الفاتورة بتتغير من شرائح متراكمة لسعر واحد على كل الاستهلاك، وده مش خطأ في الحساب.',
-        '<p>تعريفة أبريل 2026، جدول الاستخدامات المنزلية ومقابل خدمة العملاء: <a href="https://egyptera.org/ar/TarrifApril2026.aspx">جهاز تنظيم مرفق الكهرباء وحماية المستهلك</a> (اتقري 20 ديسمبر 2026). الحساب بيتم في متصفحك.</p>'),
-    test={'in': {'kwh': 250}, 'expect': '256.5'})
+
+  document.getElementById('go').addEventListener('click', calc);
+  document.getElementById('clr').addEventListener('click', function(){ inp.value=''; out.hidden = true; inp.focus(); });
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') calc(); });
+})();
+</script>
+
+
+<footer class="site">
+<div class="wrap wide">
+  <span>أدواتك — حاسبات ومحولات بالعربي.</span>
+  <a href="/adawatik/about.html">عن الموقع</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="/adawatik/contact.html">تواصل</a>
+  <span class="spacer">آخر تحديث: 30 ديسمبر 2026</span>
+</div><!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
+
+<p class="ow-network-link" style="margin:18px 0 0;font-size:14px"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">على رأس كل دقيقة — أخبار مشروحة بالعربي بمصادرها</a></p>
+<p class="twin-blog-link" style="margin:18px 0 0;font-size:14px"><a href="https://adawatik-tools.blogspot.com/">نسخة بلوجر من أدواتك — نفس الأدوات بنفس الشرح</a></p>
+</footer>
+<script src="/adawatik/app.js?v=2"></script>
+
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · <a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">مواقع وقنوات تشرح العلوم والتاريخ والقصص واللغة والتقنية ببساطة، وكل رقم فيه مصدره.</div>
+</div>
+<script src="https://msalah3003-blip.github.io/i18n.js?v=7443d7a2" defer></script>
+<div id="ow-fihris" dir="rtl" style="max-width:860px;margin:28px auto 0;padding:14px 18px 18px;border-top:1px solid #dbe4e8;font:14px/1.9 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#3a4a50;text-align:right">
+<p style="margin:0 0 6px"><strong>اقرأ كذلك:</strong> <a href="https://msalah3003-blip.github.io/adawatik/disclaimer.html" style="color:#2b4a6f">تنبيه — أدواتك</a> · <a href="https://msalah3003-blip.github.io/adawatik/hijri.html" style="color:#2b4a6f">محول التاريخ الهجري والميلادي — أدواتك</a> · <a href="https://msalah3003-blip.github.io/adawatik/leap-year.html" style="color:#2b4a6f">ليه عمرك مش 365 يوم × عدد السنين؟ حكاية السنة الكبيسة · أدواتك</a> · <a href="https://msalah3003-blip.github.io/adawatik/loan.html" style="color:#2b4a6f">حاسبة القسط الشهري للقرض — أدواتك</a></p>
+<p style="margin:0"><a href="https://msalah3003-blip.github.io/adawatik/archive.html" style="color:#2b4a6f">فهرس كل مقالات أدواتك</a> · <a href="https://msalah3003-blip.github.io/" style="color:#2b4a6f">كل المواقع</a></p>
+</div>
+<script src="/ow-rand.js" defer></script>
+<script src="/assets/search.js?v=2" defer></script>
+<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<nav aria-label="فهرس الموقع" style="max-width:820px;margin:24px auto;padding:12px 18px;border-top:1px solid #e5e7eb;font-size:15px"><a href="/adawatik/all-pages.html">كل صفحات الموقع</a></nav>
+<!-- siblings --><div class="siblings" style="margin:0;padding:10px 16px 14px;font-size:13px;line-height:1.7;direction:rtl"><div style="opacity:.75;margin-bottom:4px">اقرأ كمان</div><ul style="margin:0;padding-inline-start:18px"><li style="margin:2px 0"><a href="appliance-kwh.html" style="color:inherit">حاسبة استهلاك الكهرباء لجهاز — أدواتك · عالم واحد</a></li><li style="margin:2px 0"><a href="archive.html" style="color:inherit">فهرس كل المقالات — أدواتك · عالم واحد</a></li><li style="margin:2px 0"><a href="bmi-guide.html" style="color:inherit">إزاي تقرا مؤشر كتلة الجسم: الرقم وحدوده وإمتى ما تعتمدش عليه · أدواتك · عالم واح</a></li></ul></div></body>
+</html>
+""",
+)

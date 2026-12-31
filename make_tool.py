@@ -105,6 +105,33 @@ document.getElementById('go').addEventListener('click',function(){{
     return head + nav + body + scripts
 
 
+def page_blocks(sp):
+    """A page carried whole in the spec (pre + head + nav + body), not rebuilt from the template."""
+    return sp['pre'] + sp['head'] + sp['nav'] + sp['body']
+
+
+def test_dom(sp):
+    """Run the page's own inline script in node behind a tiny DOM shim and check what it prints."""
+    m = None
+    for cand in re.finditer(r'<script>(.*?)</script>', sp['body'], re.S):
+        if "getElementById('kwh')" in cand.group(1):
+            m = cand
+    if not m:
+        return False, 'no inline <script> handling #kwh found in the page body'
+    shim = ("var E={};\n"
+            "function el(id){ if(!E[id]) E[id]={id:id,value:'',innerHTML:'',hidden:true,"
+            "focus:function(){},addEventListener:function(ev,f){this['on'+ev]=f;}}; return E[id]; }\n"
+            "global.document={getElementById:el};\n")
+    drive = ("el('kwh').value=%s;\n" % json.dumps(str(sp['dom_test']['kwh'])) +
+             "E['go'].onclick();\nconsole.log(E['out'].innerHTML);\n")
+    p = subprocess.run(['node', '-e', shim + m.group(1) + drive], capture_output=True, text=True)
+    if p.returncode != 0:
+        return False, 'JS ERROR: ' + p.stderr.strip()[:400]
+    txt = p.stdout.strip()
+    ok = sp['dom_test']['expect'] in txt
+    return ok, re.sub('<[^>]+>', ' ', txt)[:300].replace('  ', ' ')
+
+
 def build(sp, sk):
     def one(f):
         if len(f) > 3 and isinstance(f[3], dict) and f[3].get('options'):
@@ -113,9 +140,12 @@ def build(sp, sk):
                     f'<select id="{f[0]}">{opts}</select></div>')
         return (f'      <div class="field"><label for="{f[0]}">{f[1]}</label>'
                 f'<input type="number" id="{f[0]}" inputmode="decimal" step="any" placeholder="{f[2]}"></div>')
-    fields_html = '\n'.join(one(f) for f in sp['fields'])
-    js = "function compute(v){\n" + sp['compute'] + "\n}\n"
-    html = page(sp, sk, fields_html, js)
+    if sp.get('build') == 'blocks':
+        html = page_blocks(sp)
+    else:
+        fields_html = '\n'.join(one(f) for f in sp['fields'])
+        js = "function compute(v){\n" + sp['compute'] + "\n}\n"
+        html = page(sp, sk, fields_html, js)
     path = os.path.join(HERE, sp['slug'] + '.html')
     # 2026-12-28 (main): a generator must compare its output with the served page
     # before it writes. The template drifted from the pages (rewritten descriptions,
@@ -138,6 +168,8 @@ def build(sp, sk):
 
 
 def test(sp):
+    if sp.get('dom_test'):
+        return test_dom(sp)
     js = "function nf(x,d){ if(!isFinite(x)) return '—'; return Number(x.toFixed(d)).toLocaleString('en-US'); }\n"
     js += "function compute(v){\n" + sp['compute'] + "\n}\n"
     js += "var out=compute(%s);\n" % json.dumps(sp['test']['in'])
