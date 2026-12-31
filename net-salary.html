@@ -14,7 +14,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة الراتب وصافي المرتب بالخطوات — أدواتك · عالم واحد</title>
-<meta name="description" content="من الراتب الإجمالي للصافي اللي بيوصلك: التأمينات والضريبة والخصومات، خطوة خطوة، بالأرقام اللي بتكتبها انت من كشف الراتب بتاعك، والفرق لو التأمينات اتغيرت.">
+<meta name="description" content="من الراتب الإجمالي للصافي: التأمينات بحدود أجر الاشتراك 2026 (2,700–16,700) والضريبة بشرائح قانون 7 لسنة 2024 وإعفاء شخصي 20,000 جنيه، خطوة بخطوة.">
 <meta property="og:title" content="حاسبة الراتب وصافي المرتب بالخطوات">
 <meta property="og:description" content="من الراتب الإجمالي للصافي اللي بيوصلك: التأمينات والضريبة والخصومات، خطوة خطوة، بالأرقام اللي بتكتبها انت من كشف الراتب بتاعك، والفرق لو التأمينات اتغيرت.">
 <meta property="og:type" content="website">
@@ -55,8 +55,7 @@
   <div class="card calc">
     <div class="grid">
       <div class="field"><label for="gross">الراتب الإجمالي</label><input type="number" id="gross" inputmode="decimal" step="any" placeholder="10000"></div>
-      <div class="field"><label for="ins">نسبة التأمينات %</label><input type="number" id="ins" inputmode="decimal" step="any" placeholder="11"></div>
-      <div class="field"><label for="tax">نسبة الضريبة %</label><input type="number" id="tax" inputmode="decimal" step="any" placeholder="10"></div>
+      <div class="field"><label for="ins">نسبة التأمينات %</label><input type="number" id="ins" inputmode="decimal" step="any" placeholder="من كشف المرتب"><small>القيمة الشائعة 11% — <b>مش منشورة كجدول رسمي</b>، فاكتب نسبتك الحقيقية من كشف المرتب.</small></div>
       <div class="field"><label for="other">خصومات تانية بالجنيه</label><input type="number" id="other" inputmode="decimal" step="any" placeholder="0"></div>
     </div>
     <div class="actions"><button type="button" id="go">احسب الصافي</button></div>
@@ -90,20 +89,20 @@
 <!-- ===== نهاية فتح الباقة ===== -->
   <!-- AD SLOT 1 (بعد أول تلت المحتوى) — فاضي لحد ما zone id يجي من محمد -->
 <h2>المعادلة</h2>
-  <p>الصافي = الإجمالي − (الإجمالي × نسبة التأمينات) − (الإجمالي × نسبة الضريبة) − الخصومات التانية.</p>
+  <p>أجر الاشتراك التأميني = الراتب بحد أدنى 2,700 وأقصى 16,700 جنيه شهريًا. التأمينات = أجر الاشتراك × النسبة. صافي الدخل السنوي الخاضع للضريبة = (الراتب × 12) − 20,000 إعفاء شخصي − التأمينات السنوية، ويُقرَّب لأقرب عشرة جنيهات أقل. بعد كده الضريبة بتتحسب على الشرائح: حتى 40,000 صفر · ثم 10% · 15% · 20% · 22.5% · 25% · 27.5% لما يزيد على 1,200,000. الصافي = الإجمالي − التأمينات − الضريبة الشهرية − الخصومات التانية.</p>
   <h2>مثال بالأرقام</h2>
-  <p>إجمالي 10000 بتأمينات 11% وضريبة 10%: التأمينات 1100 والضريبة 1000، والصافي <b>7900</b>.</p>
+  <p>إجمالي 10,000 جنيه وتأمينات 11%: أجر الاشتراك 10,000، التأمينات 1,100 شهريًا (13,200 سنويًا)، الدخل الخاضع للضريبة 120,000 − 20,000 − 13,200 = <b>86,800</b>، والضريبة السنوية 7,110 جنيه (592.5 شهريًا)، والصافي <b>8,307.50</b>.</p>
   <h2>خد بالك</h2>
-  <p>الضريبة مش نسبة واحدة على الراتب: في الغالب شرائح، والشريحة العليا بتتحسب على الجزء اللي فوقها بس. الرقم اللي بتكتبه هنا نسبة تقديرية، والحسبة الحقيقية بتيجي من كشف المرتب. لو مش متأكد من نسبتك، خد النسبة الفعلية من آخر كشف.</p>
+  <p><b>الشرائح من قانون 7 لسنة 2024.</b> <b>حصة التأمينات قابلة للتعديل لأنها مش منشورة كجدول رسمي</b> — الحاسبة مش بتفترضها، بتاخدها منك. ولو كشف مرتبك فيه بدلات أو حصص أو تأمين طبي، ضيفها في «خصومات تانية». التأمينات بتتحسب على أجر الاشتراك مش على الراتب كله: مرتب 30,000 جنيه تأميناته بتتحسب على 16,700 بس.</p>
     <h2>أسئلة شائعة</h2>
   <div class="faq">
-    <details><summary>الضريبة نسبة واحدة على الراتب؟</summary><p>في الغالب شرائح، والشريحة العليا بتتحسب على الجزء اللي فوقها بس. الرقم اللي بتكتبه هنا نسبة تقديرية، والحسبة الحقيقية بتيجي من كشف المرتب.</p></details>
-    <details><summary>أجيب نسبتي منين؟</summary><p>من آخر كشف مرتب، مش من التقدير. لو مش متأكد من نسبتك، خد النسبة الفعلية من الكشف وحطها هنا.</p></details>
-    <details><summary>الصافي بيتحسب إزاي؟</summary><p>الإجمالي − (الإجمالي × نسبة التأمينات) − (الإجمالي × نسبة الضريبة) − الخصومات التانية. ١٠٠٠٠ بتأمينات ١١٪ وضريبة ١٠٪ = ٧٩٠٠ صافي.</p></details>
+    <details><summary>الضريبة نسبة واحدة على الراتب؟</summary><p>لأ، شرائح. أول 40,000 جنيه سنويًا معفاة تمامًا، وفيه إعفاء شخصي 20,000 جنيه بيتخصم قبلها، والنسبة الأعلى بتتطبق على الجزء اللي فوق الشريحة بس.</p></details>
+    <details><summary>التأمينات بتتحسب على الراتب كله؟</summary><p>لأ. بتتحسب على أجر الاشتراك التأميني: الراتب بحد أدنى 2,700 وحد أقصى 16,700 جنيه شهريًا من 1 يناير 2026.</p></details>
+    <details><summary>الصافي بيتحسب إزاي؟</summary><p>الإجمالي − التأمينات − الضريبة الشهرية − الخصومات التانية. مثال: 10,000 بتأمينات 11% = صافي 8,307.50.</p></details>
   </div>
 
 <h2>المصدر</h2>
-  <p>معادلة حسابية بحتة، مفيش جهة مرجعية خارجية. الحساب كله بيتم في متصفحك ومفيش أرقام بتتبعت لأي مكان.</p>
+  <p>شرائح الضريبة والإعفاء الشخصي 20,000 جنيه: <a href="https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf">قانون 7 لسنة 2024</a> (الجريدة الرسمية 21 فبراير 2024) — منشور على موقع مصلحة الضرائب المصرية. حدود أجر الاشتراك التأميني من 1 يناير 2026 (2,700 – 16,700): <a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx">بيان الهيئة القومية للتأمين الاجتماعي 30 نوفمبر 2025</a>. الحساب كله بيتم في متصفحك ومفيش أرقام بتتبعت لأي مكان.</p>
 
 
 <section data-ow-sub="end" class="ow-subscribe" dir="rtl" style="margin:44px 0;padding:38px 26px 34px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)"><p style="margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p><p style="margin:0 0 14px;font-size:34px;line-height:1.25;font-weight:900;color:#fff" data-ow-sub-name>علوم بسيطة</p><p style="margin:0 0 26px;font-size:19px;line-height:1.75;color:#E8EEF2">قناة من قنواتنا على يوتيوب، بتتغير كل زيارة.</p><p style="margin:0"><a data-ow-sub-rand href="https://msalah3003-blip.github.io/go/sub/ulumbasitascience/" target="_blank" rel="noopener" style="display:block;max-width:620px;margin:0 auto;background:#E02B20;color:#fff;font-size:21px;font-weight:900;padding:20px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(224,43,32,.45)">اشترك في القناة على يوتيوب</a></p></section>
@@ -137,20 +136,31 @@
 <script src="/adawatik/app.js?v=2"></script>
 <script>
 function nf(x,d){ if(!isFinite(x)) return '—'; var s=Number(x.toFixed(d)).toLocaleString('en-US'); return s; }
-var IDS=['gross', 'ins', 'tax', 'other'];
+var IDS=['gross', 'ins', 'other'];
 function compute(v){
-  var g=v.gross,i=v.ins,t=v.tax,o=v.other;
+  var g=v.gross,i=v.ins,o=v.other;
   if(g<=0) return {error:'الراتب الإجمالي لازم يكون أكبر من صفر.'};
-  if(i<0||t<0||o<0) return {error:'النسب والخصومات مش بتتقبل سالب.'};
-  if(i+t>=100) return {error:'مجموع النسب وصل 100%، راجع الأرقام.'};
-  var insAmt=g*i/100, taxAmt=g*t/100, net=g-insAmt-taxAmt-o;
-  return {html:'التأمينات: '+nf(insAmt,2)+'<br>الضريبة: '+nf(taxAmt,2)+'<br>خصومات تانية: '+nf(o,2)+'<br>الصافي: <b>'+nf(net,2)+'</b><br>نسبة اللي بيوصلك من الإجمالي: '+nf(net/g*100,1)+'%'};
+  if(!isFinite(i)) return {error:'اكتب نسبة التأمينات من كشف مرتبك.'};
+  if(i<0||o<0) return {error:'النسبة والخصومات مش بتتقبل سالب.'};
+  var IMIN=2700,IMAX=16700,EX=20000;
+  var insurable=Math.min(Math.max(g,IMIN),IMAX);
+  var insAmt=insurable*i/100;
+  var annual=g*12, insY=insAmt*12;
+  var taxable=Math.max(0,annual-EX-insY); taxable=Math.floor(taxable/10)*10;
+  var BR=[[40000,0],[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[1200000,0.25],[1e15,0.275]];
+  var tax=0,prev=0,rows='';
+  for(var k=0;k<BR.length;k++){var cap=BR[k][0],rt=BR[k][1]; if(taxable<=prev) break;
+    var slice=Math.min(taxable,cap)-prev;
+    if(slice>0){var t2=slice*rt; tax+=t2; rows+='<br>'+nf(prev,0)+'–'+nf(Math.min(taxable,cap),0)+' بـ'+nf(rt*100,1)+'% = '+nf(t2,2);}
+    prev=cap;}
+  var taxM=tax/12, net=g-insAmt-taxM-o;
+  return {html:'أجر الاشتراك التأميني: '+nf(insurable,0)+'<br>التأمينات شهريًا: '+nf(insAmt,2)+'<br>الدخل السنوي الخاضع للضريبة: '+nf(taxable,0)+'<br>الضريبة سنويًا: '+nf(tax,2)+' (شهريًا '+nf(taxM,2)+')'+rows+'<br>خصومات تانية: '+nf(o,2)+'<br>الصافي: <b>'+nf(net,2)+'</b><br>نسبة اللي بيوصلك من الإجمالي: '+nf(net/g*100,1)+'%'};
 }
 
 document.getElementById('go').addEventListener('click',function(){
   var A=window.Adawatik, OUT=document.getElementById('out'), v={}, bad=null;
   IDS.forEach(function(id){ var e=document.getElementById(id); var x=parseFloat(e.value); if(!isFinite(x)) bad=id; v[id]=x; });
-  if(bad){ A.showError(OUT,'اكتب الراتب الإجمالي والنسب.'); return; }
+  if(bad){ A.showError(OUT,'اكتب الراتب الإجمالي ونسبة التأمينات — الحاسبة مش بتفترض النسبة.'); return; }
   var r=compute(v);
   if(r.error){ A.showError(OUT,r.error); return; }
   A.showResult(OUT,r.html);
