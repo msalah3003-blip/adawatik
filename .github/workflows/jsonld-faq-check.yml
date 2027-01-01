@@ -1,0 +1,22 @@
+name: jsonld-faq-check
+
+# قاعدة: أي نص أو رقم في FAQPage داخل JSON-LD لازم يطابق الأسئلة المرئية حرفيًا.
+# السبب: 31/12 اتغيّرت حاسبة الراتب المرئية (7,900 → 8,307.50) وفضل الـJSON-LD
+# بيقول الرقم القديم، فجوجل كان هيعرض رقم غلط في نتيجة البحث.
+on:
+  push:
+    paths:
+      - '*.html'
+      - 'check-jsonld-faq.py'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: FAQPage == الأسئلة المرئية
+        run: python3 check-jsonld-faq.py
