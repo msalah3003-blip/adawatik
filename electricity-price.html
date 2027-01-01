@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-updated="2026-12-30" data-checked="">
 <head>
 
 
@@ -100,12 +100,34 @@
   <a href="/adawatik/about.html">عن الموقع</a>
   <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
   <a href="/adawatik/contact.html">تواصل</a>
-  <span class="spacer">آخر تحديث: 30 ديسمبر 2026</span>
+  <span class="spacer">التعريفة سارية من 30 ديسمبر 2026</span>
 </div><!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — فاضي لحد ما zone id يجي من محمد -->
 
 <p class="ow-network-link" style="margin:18px 0 0;font-size:14px"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">على رأس كل دقيقة — أخبار مشروحة بالعربي بمصادرها</a></p>
 <p class="twin-blog-link" style="margin:18px 0 0;font-size:14px"><a href="https://adawatik-tools.blogspot.com/">نسخة بلوجر من أدواتك — نفس الأدوات بنفس الشرح</a></p>
 </footer>
 <script src="/adawatik/app.js?v=2"></script>
+<script>
+/* 2026-01-01: القيمة على الصفحة متخزنة (تعريفة/سعر مقرر)، مش بتتجاب وقت الفتح.
+   البانر بيظهر لو مفيش مراجعة موثقة للمصدر الرسمي خلال 35 يوم، وبيختفي لوحده
+   أول ما data-checked يتكتب بتاريخ المراجعة. تاريخ البناء مش تاريخ المراجعة. */
+(function(){
+  var el=document.documentElement;
+  var checked=el.getAttribute('data-checked')||'';
+  var since=el.getAttribute('data-updated')||'';
+  if(!since) return;
+  var DAY=86400000;
+  var t=checked?Date.parse(checked+'T00:00:00+02:00'):NaN;
+  var stale=isNaN(t)||((Date.now()-t)/DAY>35);
+  if(!stale) return;
+  var d=new Date(since+'T00:00:00+02:00');
+  var ar=d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+  var b=document.createElement('div');
+  b.setAttribute('role','alert');
+  b.style.cssText='background:#fff4e5;border-bottom:2px solid #b26a00;color:#5a3600;padding:10px 16px;font-size:15px;line-height:1.7;text-align:center';
+  b.textContent='القيمة المنشورة هنا سارية من '+ar+' — ولم تُراجع مقابل المصدر الرسمي خلال 35 يوم. راجع المصدر الرسمي قبل ما تعتمد عليها.';
+  document.body.insertBefore(b, document.body.firstChild);
+})();
+</script>
 </body>
 </html>
