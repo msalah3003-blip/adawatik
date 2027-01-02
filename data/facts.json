@@ -124,13 +124,19 @@
    "source_dated": "",
    "last_verified": "2027-01-02",
    "max_age_days": null,
-   "value": "يُجلب حيّ عند التحميل",
+   "value": "يُجلب حيّ عند التحميل (مفيش رقم مخزّن يتقادم)",
    "owner": "agent-01MA2Z0M4H2D0DH17XETQ8BJJV",
-   "note": "live fetch — مفيش تقادم مخزّن",
+   "note": "مستثناة من حد التقادم **بقصد** لأن الرقم بيتجاب حيّ عند التحميل من gold-api + open.er-api. الفحص اليومي بيعمل probe للمصدر: لو رد → نضيف، لو سكت أكتر من live_max_silence_days (٢ يوم) → silent = عيب.",
    "value_hash": "5ce3526c6f61",
    "applier": "agent-01MAQN0BFQZGTQ4FY8KG1AEMK3",
    "mode": "live",
-   "live_max_silence_days": 2
+   "live_max_silence_days": 2,
+   "excluded_on_purpose": true
   }
- ]
+ ],
+ "modes": {
+  "dated": "max_age_days رقم — الصف يتقادم لما العمر يعدّيه.",
+  "live": "mode=live — مفيش رقم مخزّن. الحد هو live_max_silence_days، والفحص بيعمل probe للمصدر. سكوت المصدر = عيب.",
+  "rule": "أي صف جديد لازم owner + applier + source_org + last_verified. صف بلا تاريخ = unknown = عيب."
+ }
 }

@@ -12,10 +12,23 @@
     return p;
   }
 
+  // العمر بيتحسب بتوقيت القاهرة (توقيت الجمهور المستهدف)، مش UTC — عشان اليوم
+  // ما يتقدّمش/يتأخر جزء من اليوم لمستخدم في توقيت مختلف.
+  function cairoDate(offsetDays) {
+    var d = new Date(Date.now() + (offsetDays || 0) * 86400000);
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
+    } catch (e) {
+      return d.toISOString().slice(0, 10);
+    }
+  }
+
   function daysSince(iso) {
+    if (!iso) return null;
     var then = Date.parse(iso + 'T00:00:00Z');
     if (isNaN(then)) return null;
-    var now = Date.now();
+    var now = Date.parse(cairoDate(0) + 'T00:00:00Z');
+    if (isNaN(now)) return null;
     return Math.floor((now - then) / 86400000);
   }
 
@@ -51,8 +64,9 @@
       if (!hit) continue;
       var age = daysSince(f.last_verified);
       if (age === null) continue;
-      if (age > f.max_age_days) render(f, age);
-      return;
+      if (age > f.max_age_days) { render(f, age); return; }
+      // مطابقة وحديثة: نكمّل نشوف لو فيه حقيقة تانية على نفس الصفحة متقادمة.
+      continue;
     }
   }
 
