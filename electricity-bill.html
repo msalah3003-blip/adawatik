@@ -307,8 +307,8 @@
       html += '<div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #dbe4e8;padding:8px 0"><span>' + l[0] + '</span><span>' + egp(l[1]) + ' جنيه</span></div>';
     });
     html += '<div style="display:flex;justify-content:space-between;border-top:1px solid #dbe4e8;padding:8px 0"><span>قيمة الاستهلاك</span><span>' + egp(energy) + ' جنيه</span></div>';
-    html += '<div style="display:flex;justify-content:space-between;border-top:1px solid #dbe4e8;padding:8px 0"><span>مقابل خدمة العملاء</span><span>' + egp(fee) + ' جنيه</span></div>';
-    html += '<div style="display:flex;justify-content:space-between;border-top:2px solid #0f766e;margin-top:6px;padding:10px 0 0;font-size:19px;font-weight:800"><span>الإجمالي</span><span>' + egp(total) + ' جنيه</span></div></div>';
+    html += '<div style="display:flex;justify-content:space-between;border-top:1px solid #dbe4e8;padding:8px 0"><span>مقابل خدمة العملاء <span style="font-size:12px;color:#9a3412;font-weight:600">(يحتاج تأكيدًا من مصدر رسمي)</span></span><span>' + egp(fee) + ' جنيه</span></div>';
+    html += '<div style="display:flex;justify-content:space-between;border-top:2px solid #0f766e;margin-top:6px;padding:10px 0 0;font-size:19px;font-weight:800"><span>الإجمالي</span><span>' + egp(total) + ' جنيه</span></div>'+ '<div style="font-size:12.5px;line-height:1.8;color:#4b5b57;margin-top:10px;border-top:1px dashed #dbe4e8;padding-top:8px">الفرق بين الرقم ده وحاسبة جهاز تنظيم مرفق الكهرباء الرسمية سببه إن حاسبة الجهاز لسه بتعرض تعريفة إبريل ٢٠٢٦، والصفحة دي بتعرض تعريفة أغسطس ٢٠٢٦ (زيادة ١٢٪ مع تثبيت الشريحة الأولى).</div></div>';
 
     var note = '';
     if (v > 100 && v <= 130) note = 'إنت دلوقتي فوق الـ100 بكيلوواط، والشهر كله اتحسب بسعر أعلى. لو نزلت لـ100 أو أقل، الفاتورة تنزل بحوالي ٣٦ جنيه.';
