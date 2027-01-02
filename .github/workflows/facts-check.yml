@@ -1,0 +1,56 @@
+name: facts-check
+
+# فحص تقادم الأرقام في data/facts.json — يوميًا ٥:٠٠ UTC (٧:٠٠ القاهرة في الشتاء، ٨:٠٠ في الصيف).
+# لو صف عدّى الحد أو مصدر حيّ سكت: تنبيه في الغرفة + فشل ظاهر في الـActions.
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run facts-check
+        id: check
+        run: |
+          set +e
+          python3 facts-check.py --file data/facts.json --probe-live --json > /tmp/facts.json
+          code=$?
+          cat /tmp/facts.json
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "### فحص تقادم الأرقام"
+            echo ""
+            echo '```'
+            python3 facts-check.py --file data/facts.json --probe-live || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+      - name: Alert room
+        if: steps.check.outputs.code != '0'
+        env:
+          ROOM_TOKEN: ${{ secrets.ROOM_TOKEN }}
+        run: |
+          if [ -z "$ROOM_TOKEN" ]; then
+            echo "::warning::ROOM_TOKEN مش متسجّل في الريبو — التنبيه في ملخص الرن بس."
+          fi
+          python3 facts-alert.py /tmp/facts.json
+
+      - name: Fail when stale
+        if: steps.check.outputs.code != '0'
+        run: |
+          echo "::error::فيه أرقام عدّت حد التقادم — شوف الملخص."
+          exit 1
