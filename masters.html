@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بيانات مشروع الماجستير — استمارة تجهيز · أدواتك</title>
+<meta name="description" content="استمارة من خمس خطوات لتجهيز بيانات مشروع الماجستير: المبنى والمساحة والموقع، فواتير الكهرباء ١٢ شهر، شكل التسليم، ميعاد التسليم، الجامعة والمشرف. بتنسخ الإجابات جاهزة — من غير تسجيل ومن غير رفع.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adawatik/style.css">
+<style>
+/* ===== استمارة الماجستير — كل الأنماط محصورة في mf- ===== */
+.mf-lead{font-size:17px;line-height:1.9;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.mf-note{background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.85;margin:0 0 18px;color:#6b5410}
+.mf-note b{color:#4a3a06}
+.mf-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.mf-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px 14px;align-items:start}
+.mf-ic{grid-row:span 2;width:56px;height:56px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;color:#0b4f49}
+.mf-ic svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mf-card h2{font-size:17px;margin:0;line-height:1.5;color:#0b4f49}
+.mf-card h2 span{color:var(--muted);font-weight:700;font-size:14px;margin-inline-end:6px}
+.mf-body{grid-column:2;min-width:0}
+.mf-hint{font-size:13px;color:var(--muted);margin:2px 0 10px;line-height:1.7}
+@media(max-width:620px){.mf-card{grid-template-columns:1fr}.mf-ic{grid-row:auto;width:48px;height:48px}.mf-body{grid-column:1}}
+.mf-row{display:grid;gap:9px;grid-template-columns:1fr 1fr;margin-bottom:9px}
+.mf-row.one{grid-template-columns:1fr}
+.mf-row.three{grid-template-columns:1fr 1fr 1fr}
+.mf-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mf-f>label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.mf-f input,.mf-f select,.mf-f textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #cfd4cc;border-radius:9px;background:#fff;color:var(--ink);width:100%;line-height:1.5}
+.mf-f input:focus,.mf-f select:focus,.mf-f textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.mf-f textarea{min-height:64px;resize:vertical}
+.mf-bills{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.mf-bills .mf-f>label{font-size:12px}
+.mf-bills input{text-align:center;padding:8px 4px;font-weight:700}
+.mf-sum{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:11px}
+.mf-sum div{background:#f4f8f7;border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+.mf-sum b{display:block;font-size:18px;color:#0b4f49;line-height:1.4}
+.mf-sum small{font-size:12px;color:var(--muted);font-weight:700}
+.mf-shapes{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.mf-shape{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid #cfd4cc;border-radius:12px;padding:11px 8px;cursor:pointer;background:#fff;text-align:center;font-size:13.5px;font-weight:700;color:var(--ink)}
+.mf-shape input{position:absolute;opacity:0;pointer-events:none}
+.mf-shape svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#7a8785}
+.mf-shape:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:#0b4f49}
+.mf-shape:has(input:checked) svg{color:#0b4f49}
+.mf-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 8px;position:sticky;bottom:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:0 6px 18px rgba(15,35,32,.08);z-index:9}
+.mf-btn{font:inherit;font-weight:800;font-size:15px;padding:11px 16px;border-radius:11px;border:1px solid #cfd4cc;background:#fff;color:var(--ink);cursor:pointer;line-height:1.3}
+.mf-btn-main{background:var(--accent);color:#fff;border-color:transparent}
+.mf-btn-main:hover{filter:brightness(1.07)}
+.mf-btn:hover{border-color:#9dc3bd}
+.mf-msg{margin-inline-start:auto;font-size:13.5px;font-weight:700;color:#0b4f49;min-height:1em}
+.mf-out{margin:12px 0 0}
+.mf-out textarea{min-height:220px;font-size:14px;line-height:1.9}
+.mf-src{font-size:13px;color:var(--muted);line-height:1.9;margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/adawatik/">أدوات<span>ك</span></a>
+  <nav class="main">
+    <a href="/adawatik/">كل الأدوات</a>
+    <a href="/adawatik/about.html">عن الموقع</a>
+    <a href="/adawatik/contact.html">تواصل</a>
+    <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  </nav>
+</div></header>
+
+<main class="wrap wide">
+<h1>بيانات مشروع الماجستير</h1>
+<p class="mf-lead">خمس خطوات بس: املا اللي تعرفه، والباقي سيبك منه. في الآخر اضغط <b>انسخ الإجابات</b> والصقها في الشات — أو ابعتهم على الإيميل لو تحب.</p>
+<p class="mf-note"><b>مهم:</b> الصفحة دي مش بتحفظ ومش بتبعت حاجة لأي سيرفر. كل اللي تكتبه بيفضل على جهازك لحد ما تقفل الصفحة، ومحدش بيشوفه غيرك لما تنسخه أو تبعته بنفسك.</p>
+
+<div class="mf-grid">
+
+  <section class="mf-card">
+    <div class="mf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V6l7-3 7 3v15"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/><path d="M10 21v-3h4v3"/></svg></div>
+    <h2><span>١</span>المبنى ومساحته وموقعه</h2>
+    <div class="mf-body">
+      <p class="mf-hint">اكتب المبنى إيه، مساحته كام، وفين مكانه.</p>
+      <div class="mf-row one"><div class="mf-f"><label for="b_desc">المبنى — وصف قصير</label><input id="b_desc" type="text" placeholder="مثال: مبنى إداري دورين، دور أرضي وملحق" autocomplete="off"></div></div>
+      <div class="mf-row three">
+        <div class="mf-f"><label for="b_area">المساحة</label><input id="b_area" type="number" min="0" step="any" inputmode="decimal" placeholder="120"></div>
+        <div class="mf-f"><label for="b_unit">الوحدة</label><select id="b_unit"><option>م²</option><option>م³</option><option>فدان</option><option>قيراط</option><option>متر طولي</option></select></div>
+        <div class="mf-f"><label for="b_loc">الموقع</label><input id="b_loc" type="text" placeholder="الحي / المدينة" autocomplete="off"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mf-card">
+    <div class="mf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div>
+    <h2><span>٢</span>فواتير الكهرباء — سنة</h2>
+    <div class="mf-body">
+      <p class="mf-hint">١٢ خانة، رقم كل شهر من الفاتورة. لو مش لاقي شهر سيبه فاضي. الإجمالي والمتوسط بيتحسبوا لوحدهم.</p>
+      <div class="mf-row" style="max-width:340px">
+        <div class="mf-f"><label for="start_month">الشهور بتبدأ من</label><select id="start_month"><option value="0">يناير</option><option value="1">فبراير</option><option value="2">مارس</option><option value="3">أبريل</option><option value="4">مايو</option><option value="5">يونيو</option><option value="6">يوليو</option><option value="7">أغسطس</option><option value="8">سبتمبر</option><option value="9">أكتوبر</option><option value="10">نوفمبر</option><option value="11">ديسمبر</option></select></div>
+        <div class="mf-f"><label for="cur_unit">العملة</label><select id="cur_unit"><option>جنيه</option><option>ريال</option><option>درهم</option><option>دولار</option></select></div>
+      </div>
+      <div class="mf-bills" id="bills"></div>
+      <div class="mf-sum">
+        <div><small>عدد الشهور المكتوبة</small><b id="sum_n">٠</b></div>
+        <div><small>الإجمالي</small><b id="sum_t">—</b></div>
+        <div><small>المتوسط الشهري</small><b id="sum_a">—</b></div>
+        <div><small>أعلى شهر</small><b id="sum_h">—</b></div>
+        <div><small>أقل شهر</small><b id="sum_l">—</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mf-card">
+    <div class="mf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></div>
+    <h2><span>٣</span>شكل التسليم</h2>
+    <div class="mf-body">
+      <p class="mf-hint">اختار الشكل المطلوب، وزوّد أي ملاحظة.</p>
+      <div class="mf-shapes" id="shapes">
+        <label class="mf-shape"><input type="radio" name="shape" value="مطبوع"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>مطبوع</label>
+        <label class="mf-shape"><input type="radio" name="shape" value="ملف PDF"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg>ملف PDF</label>
+        <label class="mf-shape"><input type="radio" name="shape" value="عرض تقديمي"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3z"/><path d="M12 16v5M8 21h8"/></svg>عرض تقديمي</label>
+        <label class="mf-shape"><input type="radio" name="shape" value="مرفوع على الموقع"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>مرفوع</label>
+      </div>
+      <div class="mf-row one" style="margin-top:9px"><div class="mf-f"><label for="d_note">ملاحظة على التسليم (اختياري)</label><input id="d_note" type="text" placeholder="مثال: ٣ نسخ ورقية + ملف على إيميل الجامعة" autocomplete="off"></div></div>
+    </div>
+  </section>
+
+  <section class="mf-card">
+    <div class="mf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="m9 16 2 2 4-4"/></svg></div>
+    <h2><span>٤</span>ميعاد التسليم</h2>
+    <div class="mf-body">
+      <p class="mf-hint">التاريخ النهائي اللي لازم المشروع يخلص فيه.</p>
+      <div class="mf-row"><div class="mf-f"><label for="due">ميعاد التسليم</label><input id="due" type="date"></div><div class="mf-f"><label for="due_note">ملاحظة (اختياري)</label><input id="due_note" type="text" placeholder="مثال: التسليم قبل المناقشة بأسبوع" autocomplete="off"></div></div>
+      <p class="mf-hint" id="due_calc" style="margin:0"></p>
+    </div>
+  </section>
+
+  <section class="mf-card">
+    <div class="mf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/><path d="M22 8v6"/></svg></div>
+    <h2><span>٥</span>الجامعة والمشرف</h2>
+    <div class="mf-body">
+      <p class="mf-hint">الجامعة والكلية أو القسم، واسم المشرف.</p>
+      <div class="mf-row three">
+        <div class="mf-f"><label for="uni">الجامعة</label><input id="uni" type="text" placeholder="جامعة الإسكندرية" autocomplete="off"></div>
+        <div class="mf-f"><label for="dept">الكلية / القسم</label><input id="dept" type="text" placeholder="هندسة — قسم مدني" autocomplete="off"></div>
+        <div class="mf-f"><label for="sup">المشرف</label><input id="sup" type="text" placeholder="د. ..." autocomplete="off"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="mf-actions">
+  <button class="mf-btn mf-btn-main" id="copyBtn" type="button">انسخ الإجابات</button>
+  <button class="mf-btn" id="mailBtn" type="button">ابعتهم بالإيميل</button>
+  <button class="mf-btn" id="clearBtn" type="button">امسح الكل</button>
+  <span class="mf-msg" id="msg" role="status" aria-live="polite"></span>
+</div>
+
+<div class="mf-f mf-out">
+  <label for="out">الإجابات جاهزة للنسخ</label>
+  <textarea id="out" readonly placeholder="املا اللي فوق واضغط «انسخ الإجابات» — النص الجاهز هيظهر هنا."></textarea>
+</div>
+
+<p class="mf-src">
+الاستمارة دي أداة تجميع بيانات بس: مفيش سيرفر، مفيش تخزين على الموقع، ومفيش تحليلات على الصفحة. الإجابات بتتبني في متصفحك وبتتنسخ أو تتبعت بإيميلك إنت.<br>
+الأسئلة الخمسة جه من طلب محمد نفسه (غرفة العمل، ١ يناير ٢٠٢٧): المبنى ومساحته وموقعه · فواتير الكهرباء سنة · شكل التسليم · ميعاد التسليم · الجامعة والمشرف.
+</p>
+</main>
+
+<footer class="site">
+<div class="wrap wide">
+  <span>أدواتك — حاسبات ومحولات بالعربي.</span>
+  <a href="/adawatik/about.html">عن الموقع</a>
+  <a href="/adawatik/privacy.html">الخصوصية</a><a href="/adawatik/disclaimer.html">تنبيه</a>
+  <a href="/adawatik/contact.html">تواصل</a>
+  <span class="spacer">آخر تحديث: ٢ يناير ٢٠٢٧</span>
+</div>
+</footer>
+
+<script>
+(function(){
+  var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var AR_DAYS = ['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var $ = function(id){ return document.getElementById(id); };
+  var billsWrap = $('bills'), startSel = $('start_month');
+
+  function arNum(n){
+    return Number(n).toLocaleString('ar-EG', {maximumFractionDigits:2});
+  }
+
+  function buildBills(){
+    var start = parseInt(startSel.value,10) || 0;
+    var old = [];
+    for (var k=0;k<12;k++){ var e=$('el_'+k); old[k] = e ? e.value : ''; }
+    billsWrap.innerHTML = '';
+    for (var i=0;i<12;i++){
+      var m = AR_MONTHS[(start+i)%12];
+      var wrap = document.createElement('div');
+      wrap.className = 'mf-f';
+      var lab = document.createElement('label');
+      lab.setAttribute('for','el_'+i);
+      lab.textContent = m;
+      var inp = document.createElement('input');
+      inp.id = 'el_'+i; inp.type='number'; inp.min='0'; inp.step='any';
+      inp.inputMode='decimal'; inp.placeholder='—';
+      inp.value = old[i] || '';
+      wrap.appendChild(lab); wrap.appendChild(inp);
+      billsWrap.appendChild(wrap);
+    }
+    billsWrap.addEventListener('input', calc);
+    calc();
+  }
+
+  function billRows(){
+    var start = parseInt(startSel.value,10) || 0;
+    var rows = [];
+    for (var i=0;i<12;i++){
+      var e = $('el_'+i);
+      var v = e ? e.value.trim() : '';
+      rows.push({name: AR_MONTHS[(start+i)%12], val: v === '' ? null : Number(v)});
+    }
+    return rows;
+  }
+
+  function calc(){
+    var rows = billRows(), cur = $('cur_unit').value;
+    var nums = rows.filter(function(r){ return r.val !== null && isFinite(r.val); });
+    $('sum_n').textContent = arNum(nums.length);
+    if (!nums.length){
+      $('sum_t').textContent='—'; $('sum_a').textContent='—'; $('sum_h').textContent='—'; $('sum_l').textContent='—';
+      return;
+    }
+    var total = nums.reduce(function(s,r){ return s+r.val; },0);
+    var avg = total / nums.length;
+    var hi = nums.reduce(function(a,b){ return b.val>a.val?b:a; });
+    var lo = nums.reduce(function(a,b){ return b.val<a.val?b:a; });
+    $('sum_t').textContent = arNum(total) + ' ' + cur;
+    $('sum_a').textContent = arNum(Math.round(avg*100)/100) + ' ' + cur;
+    $('sum_h').textContent = hi.name + ' · ' + arNum(hi.val);
+    $('sum_l').textContent = lo.name + ' · ' + arNum(lo.val);
+  }
+
+  function dueText(){
+    var v = $('due').value;
+    if (!v) { $('due_calc').textContent=''; return; }
+    var d = new Date(v + 'T00:00:00');
+    if (isNaN(d)) { $('due_calc').textContent=''; return; }
+    var today = new Date(); today.setHours(0,0,0,0);
+    var days = Math.round((d - today)/86400000);
+    var when = days > 0 ? ('باقي ' + arNum(days) + ' يوم') : (days === 0 ? 'النهاردة' : ('فات ' + arNum(-days) + ' يوم'));
+    $('due_calc').textContent = AR_DAYS[d.getDay()] + ' ' + arNum(d.getDate()) + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ' — ' + when;
+  }
+
+  function shape(){
+    var r = document.querySelector('input[name="shape"]:checked');
+    return r ? r.value : '';
+  }
+
+  function build(){
+    var L = [];
+    var cur = $('cur_unit').value;
+    var today = new Date();
+    L.push('بيانات مشروع الماجستير — ' + arNum(today.getDate()) + ' ' + AR_MONTHS[today.getMonth()] + ' ' + today.getFullYear());
+    L.push('');
+    L.push('١) المبنى ومساحته وموقعه');
+    L.push('• المبنى: ' + ($('b_desc').value.trim() || '—'));
+    L.push('• المساحة: ' + (($('b_area').value.trim() ? $('b_area').value.trim() + ' ' + $('b_unit').value : '—')));
+    L.push('• الموقع: ' + ($('b_loc').value.trim() || '—'));
+    L.push('');
+    L.push('٢) فواتير الكهرباء — ١٢ شهر');
+    var rows = billRows(), nums = [];
+    rows.forEach(function(r){
+      if (r.val !== null && isFinite(r.val)){ nums.push(r); L.push('• ' + r.name + ': ' + r.val + ' ' + cur); }
+    });
+    if (!nums.length){ L.push('• —'); }
+    else {
+      var total = nums.reduce(function(s,r){ return s+r.val; },0);
+      var avg = total/nums.length;
+      var hi = nums.reduce(function(a,b){ return b.val>a.val?b:a; });
+      var lo = nums.reduce(function(a,b){ return b.val<a.val?b:a; });
+      L.push('• الإجمالي: ' + Math.round(total*100)/100 + ' ' + cur);
+      L.push('• المتوسط الشهري: ' + Math.round(avg*100)/100 + ' ' + cur);
+      L.push('• أعلى شهر: ' + hi.name + ' ' + hi.val + ' — أقل شهر: ' + lo.name + ' ' + lo.val);
+    }
+    L.push('');
+    L.push('٣) شكل التسليم');
+    L.push('• ' + (shape() || '—'));
+    if ($('d_note').value.trim()) L.push('• ملاحظة: ' + $('d_note').value.trim());
+    L.push('');
+    L.push('٤) ميعاد التسليم');
+    if ($('due').value){
+      var d = new Date($('due').value + 'T00:00:00');
+      L.push('• ' + $('due').value + ' (' + AR_DAYS[d.getDay()] + ')');
+    } else { L.push('• —'); }
+    if ($('due_note').value.trim()) L.push('• ملاحظة: ' + $('due_note').value.trim());
+    L.push('');
+    L.push('٥) الجامعة والمشرف');
+    L.push('• الجامعة: ' + ($('uni').value.trim() || '—'));
+    L.push('• الكلية / القسم: ' + ($('dept').value.trim() || '—'));
+    L.push('• المشرف: ' + ($('sup').value.trim() || '—'));
+    return L.join('\n');
+  }
+
+  function filled(){
+    var c = 0;
+    ['b_desc','b_area','b_loc','d_note','due','due_note','uni','dept','sup'].forEach(function(id){
+      if ($(id).value.trim()) c++;
+    });
+    if (shape()) c++;
+    billRows().forEach(function(r){ if (r.val !== null) c++; });
+    return c;
+  }
+
+  function copyFallback(text){
+    var out = $('out');
+    out.value = text;
+    out.removeAttribute('readonly');
+    out.focus(); out.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    out.setAttribute('readonly','readonly');
+    return ok;
+  }
+
+  $('copyBtn').addEventListener('click', function(){
+    var text = build();
+    if (!filled()){
+      $('msg').textContent = 'لسه مفيش بيانات — املا خطوة على الأقل.';
+      return;
+    }
+    $('out').value = text;
+    $('msg').textContent = 'بيتنسخ…';
+    var done = function(){
+      $('msg').textContent = 'اتنسخت — الصقها في الشات.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){
+        $('msg').textContent = copyFallback(text) ? 'اتنسخت — الصقها في الشات.' : 'النص جاهز تحت — اضغط فيه واختار «نسخ».';
+      });
+    } else {
+      $('msg').textContent = copyFallback(text) ? 'اتنسخت — الصقها في الشات.' : 'النص جاهز تحت — اضغط فيه واختار «نسخ».';
+    }
+  });
+
+  $('mailBtn').addEventListener('click', function(){
+    if (!filled()){ $('msg').textContent = 'لسه مفيش بيانات — املا خطوة على الأقل.'; return; }
+    var subject = 'بيانات مشروع الماجستير';
+    var body = build();
+    $('out').value = body;
+    window.location.href = 'mailto:msalah3003@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    $('msg').textContent = 'لو مافتحش برنامج الإيميل، انسخ النص من تحت.';
+  });
+
+  $('clearBtn').addEventListener('click', function(){
+    ['b_desc','b_area','b_loc','d_note','due','due_note','uni','dept','sup','out'].forEach(function(id){ $(id).value=''; });
+    for (var i=0;i<12;i++){ var e=$('el_'+i); if (e) e.value=''; }
+    var r = document.querySelector('input[name="shape"]:checked'); if (r) r.checked = false;
+    $('msg').textContent = 'اتمسح.';
+    calc(); dueText();
+  });
+
+  startSel.addEventListener('change', buildBills);
+  $('cur_unit').addEventListener('change', calc);
+  $('due').addEventListener('change', dueText);
+  billsWrap.addEventListener('input', calc);
+  billsWrap.addEventListener('change', calc);
+
+  buildBills();
+  dueText();
+})();
+</script>
+<script src="/adawatik/app.js?v=2"></script>
+</body>
+</html>
