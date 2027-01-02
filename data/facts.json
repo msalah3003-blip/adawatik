@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-02",
+ "facts": [
+  {
+   "key": "currency_cbe",
+   "title": "أسعار صرف البنك المركزي",
+   "pages": [
+    "/adawatik/currency.html",
+    "/adawatik/en/currency.html"
+   ],
+   "source_url": "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates",
+   "source_org": "البنك المركزي المصري",
+   "source_dated": "2026-12-31",
+   "last_verified": "2027-01-02",
+   "max_age_days": 7,
+   "value": "USD 53.2460/53.3837 · EUR 56.3609/56.5173 · GBP 67.6650/67.8774 · SAR 14.1819/14.2224 · AED 14.4954/14.5349 · KWD 171.4847/171.9836 · QAR 14.5644/14.6767",
+   "owner": "publisher-123",
+   "note": "جدول المنشور 31/12/2026",
+   "value_hash": "7fdeec7f8042"
+  },
+  {
+   "key": "tax_bands",
+   "title": "شرائح ضريبة الدخل",
+   "pages": [
+    "/adawatik/net-salary.html"
+   ],
+   "source_url": "https://www.eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf",
+   "source_org": "مصلحة الضرائب المصرية — قانون 151 لسنة 2026 + قانون 7 لسنة 2024",
+   "source_dated": "2026-07-28",
+   "last_verified": "2027-01-02",
+   "max_age_days": 30,
+   "value": "0% حتى 40000 · 10% حتى 55000 · 15% حتى 70000 · 20% حتى 200000 · 22.5% حتى 400000 · 25% فوق كده",
+   "owner": "publisher-123",
+   "note": "قانون 151/2026 عدّل 23/28/31/33/43/46مكرر/50/52/56 — مش المادة 8",
+   "value_hash": "554b745ae2fb"
+  },
+  {
+   "key": "electricity_tariff",
+   "title": "تعريفة الكهرباء المنزلية (أغسطس ٢٠٢٦)",
+   "pages": [
+    "/adawatik/electricity-bill.html"
+   ],
+   "source_url": "https://egyptera.org/ar/BillCalcApp1/billcalc1.aspx",
+   "source_org": "جهاز تنظيم مرفق الكهرباء وحماية المستهلك",
+   "source_dated": "2026-04-01",
+   "last_verified": "2027-01-02",
+   "max_age_days": 30,
+   "value": "R=68 · 87.36 · 106.4 · 173.6 · 218.4 · 235.2 · 288.96 قرش | F=3 · 6 · 12 · 20 · 50 · 60 · 100",
+   "owner": "publisher-123",
+   "note": "آلة الجهاز لسه على تعريفة إبريل ٢٠٢٦؛ أرقامنا = إبريل × ١٫١٢ (زيادة أغسطس)؛ صف الرسوم F غير متحقق من مستند",
+   "value_hash": "8fdcedadd5e3"
+  },
+  {
+   "key": "electricity_prices",
+   "title": "أسعار شرائح الكهرباء (صفحة السعر)",
+   "pages": [
+    "/adawatik/electricity-price.html"
+   ],
+   "source_url": "https://egyptera.org/ar/TarrifArchive.aspx",
+   "source_org": "جهاز تنظيم مرفق الكهرباء وحماية المستهلك",
+   "source_dated": "2026-04-01",
+   "last_verified": "2026-12-31",
+   "max_age_days": 30,
+   "value": "نفس جدول electricity-bill (٧ شرائح + رسوم خدمة)",
+   "owner": "publisher-123",
+   "note": "لم تُعد المطابقة بعد؛ آخر قراءة 31/12/2026",
+   "value_hash": "96f2739f2fc6"
+  },
+  {
+   "key": "butane_prices",
+   "title": "سعر أسطوانة البوتاجاز",
+   "pages": [
+    "/adawatik/butane-cylinder-price.html"
+   ],
+   "source_url": "https://www.petroleum.gov.eg/ar-eg/Pages/HomePage.aspx",
+   "source_org": "وزارة البترول والثروة المعدنية — بيان 10 مارس 2026",
+   "source_dated": "2026-03-10",
+   "last_verified": "2026-12-31",
+   "max_age_days": 30,
+   "value": "12.5 كجم = 275 جنيه · 25 كجم = 550 جنيه",
+   "owner": "publisher-123",
+   "note": "خبر 10/12/2026 قال 300/600؛ المصدر الرسمي 275/550",
+   "value_hash": "ab8971d67f2d"
+  },
+  {
+   "key": "gas_tiers",
+   "title": "شرائح استهلاك الغاز",
+   "pages": [
+    "/adawatik/gas-bill.html"
+   ],
+   "source_url": "",
+   "source_org": "",
+   "source_dated": "",
+   "last_verified": "2026-12-29",
+   "max_age_days": 365,
+   "value": "0–30 · 31–60 · +60 م³ (شرائح بلا أسعار)",
+   "owner": "publisher-123",
+   "note": "الصفحة بتاخد سعر الوحدة من المستخدم؛ مفيش رقم خارجي",
+   "value_hash": "f22cc334b49d"
+  },
+  {
+   "key": "gold_prices",
+   "title": "أسعار الذهب",
+   "pages": [
+    "/adawatik/gold/index.html",
+    "/adawatik/gold/24.html",
+    "/adawatik/gold/22.html",
+    "/adawatik/gold/21.html",
+    "/adawatik/gold/18.html",
+    "/adawatik/gold/14.html",
+    "/adawatik/gold/pound.html",
+    "/adawatik/gold/silver.html",
+    "/adawatik/gold/history.html"
+   ],
+   "source_url": "https://gold-api.com/",
+   "source_org": "gold-api.com + open.er-api",
+   "source_dated": "",
+   "last_verified": "2027-01-02",
+   "max_age_days": null,
+   "value": "يُجلب حيّ عند التحميل",
+   "owner": "publisher-123",
+   "note": "live fetch — مفيش تقادم مخزّن",
+   "value_hash": "5ce3526c6f61"
+  }
+ ]
+}
